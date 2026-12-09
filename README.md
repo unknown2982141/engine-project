@@ -1,223 +1,304 @@
-# Roblox Shorts Suite v2
+# Roblox Shorts Engine v3
 
-A clean, from-scratch rebuild for making Roblox-style story Shorts in
-real 3D — not AI video clips, and not a browser three.js renderer.
+**Status: not perfect yet.** This is a factory design package —
+formula, skill, style, quality checks, references, and two
+scripts. No engine code, no Blender kit, no voice tool, and no
+render has been run from it yet. Nothing here has been pushed
+to GitHub. Do not claim v3 is "100% better" than anything until
+the Red Button pilot passes its full QA checklist and a real
+render is watched frame by frame.
 
-Built for potato, December 2026. Design and documents only in this
-folder. No render has been run from this folder yet, and nothing here
-was copied from the v1 ZIP or from the installed v1 skill.
+**Date:** 2026-12-09. **Version:** v3.0.0 (first v3 release).
 
-## Target repo — do not create a new one
+---
 
-These v2 files are intended to be pushed at the root of the user's
-existing repo:
+## What v3 is
 
-**https://github.com/unknown2982141/engine-project**
-— owner `unknown2982141`, repo `engine-project`.
+A factory that makes Roblox-style story Shorts in real 3D, one
+after another, to the SensBlox bar, without starting over each
+time. One approved script goes in; one finished Short comes out.
+Ten approved scripts go in as a batch; ten Shorts come out on a
+schedule, sharing one world, one cast, and one checklist.
 
-That repo was verified to exist on 2026-12-09, with only one file
-so far (`README.md` containing `# engine-project`) and one
-Initial commit on 2026-12-09. Do **not** create a new repo for v2.
-This local folder is the staging copy only. Pushing is handled
-separately by the parent agent — nothing in this task pushes to
-GitHub.
+The quality bar is the SensBlox formula as verified by the
+2026-12-09 browser study: 10 beats in order, ~2 minutes /
+~410 words, voice first with word timings, one camera per shot,
+EEVEE 1080×1920 24 fps, big white word-at-a-time captions.
+The factory around it — shared sets and characters, a series
+bible, batch scheduling, a build log per Short, and a
+stop-the-line rule at every gate — is what v3 adds over v2.
 
-## What v2 is
+Two sources fed v3, and they are not equal:
 
-v2 is a workflow, a checklist, and a test script. It says, in plain
-language:
+1. **The verified SensBlox formula and the v2 QA checklist.**
+   These win every disagreement. They are the quality bar.
+2. **The user's original v1 ZIP, inspected read-only as a
+   structural starting point.** Its folder shape, its
+   story-file shape, its scene-file shape, and its audio-kit
+   idea are useful. Its code was not run, not installed, not
+   copied, and not trusted. Where it disagrees with the
+   formula or the QA checklist, the formula and the checklist
+   win. See "Conflicts" below.
 
-1. Study the best Roblox story Shorts and write down what they
-   actually do — hook, story shape, pacing, shots, faces, movement.
-2. Write a short script to that shape, and get it approved before
-   any voice or animation work.
-3. Record the voice, get the exact start time of every word, and
-   cut long pauses.
-4. Build the world and the characters in Blender, using Roblox
-   Starter Rigs and real 3D models for the set.
-5. Animate shot by shot, one camera per shot, with a test still
-   for every shot before the full render.
-6. Check every cut for ghost frames and every shot for cheap-looking
-   movement, fix it, then render, add sound and captions, and export
-   with FFmpeg.
+No file from the ZIP is reproduced here. No prompt, transcript,
+or line of ZIP code is copied. Everything is written in v3's
+own words.
 
-The test story for v2 is the user's own script, "In This Town,
-Nobody Touches The Red BUTTON" — Mia, 9, a big red button in the
-town square, 200 people standing 3 steps back, a stranger in a long
-grey coat, and a cliffhanger with the sky turning red.
-See `scripts/red-button.md`.
+---
 
-A second, earlier test story is Milo in "In this town, everybody
-can turn invisible except me" — 121 words, about Milo, 10, the only
-kid in town you can always see. That story is kept as a reference
-only; v2's first full build is the Red Button.
+## How to use it
 
-## Why v2 is designed to be better — and what is not proven yet
+### If you are making one Short
 
-The previous approach used in this workspace was six 10-second
-AI-generated video clips, stitched together. That can look
-Roblox-like for a few seconds at a time, but it cannot keep the
-same character, the same button, the same square, or the same face
-from one clip to the next, and it cannot lip-sync to a script,
-hold a pose for a beat, or repeat a camera move on purpose.
+1. Read `FORMULA.md` (the story rules) and `SKILL.md`
+   (the steps). They are the two files you actually follow.
+2. Follow `SKILL.md` Stage 0–3: measure, bible, ideas, script.
+   Stop at every gate marked **STOP** and wait for the person's
+   yes. Voice work starts only after the script is approved.
+3. Build the first place only (5–15 s) and get it approved
+   before building the rest.
+4. Run `CHECKLIST.md` as you go. A failed critical item stops
+   the build until it is fixed.
+5. The Red Button pilot is the worked example:
+   `scripts/red-button.md`. Run it first. Do not start a second
+   Short until the pilot passes its full checklist and a real
+   render is watched frame by frame.
 
-v2 is designed to fix those specific things:
+### If you are making ten Shorts
 
-| Problem with the AI-clip approach | What v2 does instead |
-| --- | --- |
-| Characters change face, outfit, or size between clips | One rigged character model per person, reused in every shot |
-| The button, the square, and the crowd change between clips | One built set per place, reused in every shot |
-| No real lip-sync or word timing | Voice first, word timings second, shots cut to the words |
-| Camera drifts or jumps for no reason | One camera per shot, planned in the shot list, push-in or slow drift only |
-| Expressions are whatever the generator guessed | A named face per line, from a small face set, checked on stills |
-| Movement looks floaty or stiff | Ground contact, walk/run cycles, gestures, and idle motion checked in the first 40 seconds (corrected 9 Dec 2026 — not 40 frames) |
-| A bad shot is only found after a long render | A contact sheet of one still per shot, approved before rendering |
-| Captions drift from the voice | Captions built from the same word timings as the voice |
+1. Run the Red Button pilot end to end first (see above).
+2. Write the batch slate (ten titles, rules, twists, endings)
+   and get it approved — but approve each script on its own
+   (Gate G2 still applies per Short).
+3. Share the world: the square, the streets, the returning cast,
+   the face sets, the crowd groups, the lighting moods, and the
+   sound kit are built once in the pilot and reused. Each
+   episode builds only what is new.
+4. Release on a schedule, not all at once. Publish one, watch
+   how it lands, feed what was learned into the next episode.
+5. If two episodes in a row fail the same gate for the same
+   reason, stop the batch — that is a factory fault, not two
+   episode faults.
 
-**This is a design claim, not a finished result.** Nothing in this
-folder has been rendered in Blender yet. Do not say v2 is "100%
-better" until the Red Button build passes every item in
-`CHECKLIST.md`, the browser study of SensBlox and the tutorial
-comes back, and a real render is watched frame by frame.
-See "What is still unverified" below.
+### If you are another AI running this skill
 
-## Quickstart
+`SKILL.md` is written for you: every stage names its input, its
+output file, its check, and its stop condition. You need no
+prior context beyond this folder. Read `FORMULA.md` for the
+story rules, `STYLE.md` for the look, `QUALITY.md` for what
+quality means, and `CHECKLIST.md` for the pass/fail tables.
+Do not invent a different folder layout. Do not skip a gate.
+Do not proceed on an assumed yes.
 
-This is the order. Do not skip a gate.
+---
 
-1. Read `FORMULA.md`. Learn the SensBlox shape before writing.
-2. Read `SKILL.md`. That is the working order for every Short.
-3. Read `scripts/red-button.md`. That is the approved test script.
-4. Read `blender/SETUP.md`. Set up Blender, Roblox Studio, and
-   the voice tools on the machine that will render.
-5. Work through `CHECKLIST.md` as you go. A failed critical item
-   stops the build until it is fixed.
-6. Make the Red Button Short first. Do not start a second story
-   until the first one passes QA.
-
-Time to expect, from the public workflow this is based on: the
-first setup is long — several hours, once. A single Short after
-that is a story session, a voice session, a stills check, and a
-render that can run unattended. Do not promise a time until the
-setup machine is known.
-
-## Folder map
+## File map
 
 ```
-roblox-shorts-v2/
-  README.md            — this file
-  SKILL.md             — the working skill: steps, gates, rules
-  FORMULA.md           — the SensBlox formula, in detail
-  CHECKLIST.md         — the fail-proof QA checklist
+roblox-shorts-v3/
+  PLAN.md                  — the factory plan (11 stages, 7 named gates + AG + FP)
+  README.md                — this file
+  FORMULA.md               — the SensBlox formula + In This Town evidence, six-shape table
+  SKILL.md                 — the working skill: steps, gates, rules (usable by another AI)
+  STYLE.md                 — visual style: characters, faces, sets, lighting, camera, captions, sound
+  QUALITY.md               — what quality means, gates, Asset Gate, first-place gate, recovery
+  CHECKLIST.md             — the pass/fail QA checklist, per Short, with fail log and build log
+  REFERENCE.md             — all example repos and popular videos studied, licences, what was adopted
   scripts/
-    red-button.md      — the Red Button test script + shot breakdown
-  blender/
-    SETUP.md           — Blender / Studio / render / export setup
+    red-button.md          — the Red Button pilot: supplied script + shot/plan breakdown
+    template.md            — blank script template with all 10 beats and placeholders
+  research/
+    RESEARCH_NOTES.md      — 6 repos studied, 28 popular videos, two engines, top 5 ideas
+  series/                  — (to be created) bible.md, measurement-table.md, batch-log.md
+  shared/                  — (to be created) sets, characters, faces, lighting, audio, captions
+  episodes/                — (to be created) one folder per Short, see PLAN.md §8
+  done/                    — (to be created) finished Shorts, after publish
+  tools/                   — (to be created) script/timing/frame/caption check helpers
+  docs/                    — (to be created) setup.md, recovery.md, publishing.md
 ```
 
-No code, no models, no audio, and no rendered video are in this
-folder yet. Those are made during a build, in a separate project
-folder, and are not part of this design package.
+`series/`, `shared/`, `episodes/`, `done/`, `tools/`, and `docs/`
+do not exist yet — they are created by the first build, following
+the layout in `PLAN.md` §8. The full plan is `PLAN.md`; this
+README is the short version.
 
-## The SensBlox formula, in one paragraph
+---
 
-SensBlox (@SensBloxx) makes first-person Roblox stories. The
-narrator names a visible rule in the first line, shows how the
-whole town lives with that rule, introduces one person who is
-different, puts that person in danger at about three-quarters of
-the way through, and then flips the rule — the scary thing was
-hiding, the annoying person was protecting someone, the rule
-itself was the answer. The last line changes the meaning of the
-first line. That shape is spelled out, beat by beat, in
-`FORMULA.md`.
+## The formula in one paragraph
 
-Public numbers, corrected by the completed browser study
-on 2026-12-09: 253,000 subscribers and 42 videos as shown on
-the channel that day; top Shorts by Popular were The Ocean
-Pulls Back (35M views), Water And Fire Don't Mix (31M),
-Don't Cross The Blue Line (26M), The Stone Gives You Animal
-Powers (22M), I BECAME A ROMAN SOLDIER (16M), and Your Pets
-Turn Into Ghosts (14M). Five more Shorts were watched in full
-that day: The Thunder Scares Me (~5.4M), The Frozen Creature
-(~2M), Summer And Winter (~1.1M), Climb The Well (~512K),
-Hold In Pairs (~159K). Lengths are estimates only — Shorts
-pages do not show duration. The older tracker figures (about
-236,000 subscribers, about 184 million total views, about 34
-videos) are stale. Do not quote any of these numbers as
-current without re-checking them. See FORMULA.md §§1, 12–13
-for the full watched breakdown. The verified format is
-~2 minutes, ~410 words, first-person young-boy narration,
-one camera per shot, cuts on Whisper word timings, and the
-10-beat formula in FORMULA.md §2.
+First line names a visible rule, on screen within 2 seconds.
+First word of voice at 0.0 seconds. The town lives with the rule
+in 3–4 visible beats. One narrator, first person, with one flaw
+or fear that later saves the day. A small piece of advice planted
+early is the ending. A twist every 15–20 seconds, a bigger twist
+at about 75%, and a last line that flips the first line — or a
+cliffhanger, only when the supplied script is one. About 2
+minutes / about 410 words at about 205 words a minute. One shot
+per script line, about one new shot every 1.5 seconds, one camera
+per shot, cuts on word timings, faces change on the word. EEVEE
+1080×1920 24 fps, big white word-at-a-time captions with a black
+outline. Full detail: `FORMULA.md`.
 
-## The tutorial this is based on
+## The six shapes
 
-"How to Make Viral 3D Roblox Shorts Using Claude (Free Workflow)"
-— https://www.youtube.com/watch?v=Aghs7MBdv6M
-— Kreelux, 8:01, posted 13 Nov 2025, 119K views at watch time.
-Resources: https://kreelux.com/resources/roblox-animated-shorts-claude-blender
-— the public workflow that measures the top Shorts first, then
-writes, voices, builds sets in Blender, builds characters from
-the Blocky Rig (300+ faces), animates the first 40 seconds
-first, checks 3 stills per shot and a moving draft preview,
-renders in EEVEE at 1080×1920, 24 fps, to PNG frames, and
-exports with FFmpeg. Project folders are 01_research /
-02_script / 03_audio / 04_blender / 05_output. The tutorial
-presents the workflow as Claude + Blender, real rigs, no AI
-video generator. Any income figure in the tutorial (for
-example a SensBlox monthly figure of $14–17K, or $20M / $25M
-view figures) is a creator claim only, NOT verified, and is
-not repeated as fact here. Render samples are an unresolved
-conflict: 16 (spoken / annotated list) vs 64 in a screenshot
-(Viewport 16) — see FORMULA.md §4. Do not pick one as fact.
+| Shape | Length | Ending |
+| --- | --- | --- |
+| A Rule as rescue tool | 60–100 s | Joke reusing an earlier image |
+| B Greedy one caught by the rule's own words | 90–110 s | Counted punishment |
+| C Town afraid for the wrong reason | 100–120 s | Scary thing turns out harmless and funny |
+| D Newcomer breaks it, dark twist | 35–45 s | One-line dark joke, nobody shown hurt |
+| E Cliffhanger | 25–35 s | Cut off mid-event |
+| F SensBlox wonder story | ~2 min / ~410 words | Warm button, last line flips the first, loop |
 
-This folder paraphrases that workflow in its own words. It does
-not copy the tutorial's prompts, its resources page, or any
-YouTube transcript. If a detail in `FORMULA.md` or
-`blender/SETUP.md` is marked UNVERIFIED, it came from a summary
-or from the task brief, and it must be checked against the
-browser study before it is treated as fact.
+Red Button is Shape E (supplied cliffhanger, outside the table
+range — length decision pending). Full table with pace and
+narrator: `FORMULA.md` §4.
 
-## Clean-room note
+## The gates — the short version
 
-v2 was written from scratch for this task. It does not extract,
-open, copy, import, run, or reuse any file from the v1 ZIPs
-(`Roblox.Shorts.Skill.Suite.Ver.1.0_0_mp3k.zip`,
-`Roblox-Shorts-Skill-Suite-fixed.zip`) or from the installed
-Agentman skill `roblox-shorts-skill-suite-ver-10`. No file from
-those sources was read while writing v2. Any similarity is in
-the shared idea — a Roblox story Short — not in copied text or
-code.
+| Gate | What is shown | Who approves |
+| --- | --- | --- |
+| G0 | Measurement table, series bible | Human |
+| G1 | 6 ideas, top 3 marked, plus custom row | Human picks one |
+| G2 | Full script, shape, length, word count | Human approves word for word |
+| G3 | Voice route, then finished voice + timings | Human picks route, listens, approves |
+| AG | Asset Gate: every asset present / missing | Builder runs it; no scene work until it passes |
+| G4 | Contact sheet + 3 stills per shot | Human approves the look |
+| FP | First place only, 5–15 s, with voice and captions | Human approves before the rest is built |
+| G5 | Moving draft preview, whole Short | Human watches, gives changes or approves |
+| G6 | Finished MP4, title, metadata, publish plan | Human approves video + publish |
 
-## What is still unverified — study completed 2026-12-09
+A manual check can stop the line, but it can never approve
+a gate. Only a human approves a gate. A gate is never skipped
+because the last Short passed it.
 
-- The browser study is complete (2026-12-09): the tutorial
-  watched in full, eight SensBlox Shorts watched in full in
-  total, recorded in `FORMULA.md` §§1–13. **v2 is still NOT
-  claimed to be 100% better** — that claim stays blocked
-  until the Red Button build passes every item in
-  `CHECKLIST.md` and a real render is watched frame by frame.
-- Still UNVERIFIED: exact shot lengths and word counts for
-  the watched stories (lengths are estimates; Shorts pages
-  show no duration); the music track (not identified);
-  earnings and large view figures (creator claims only);
-  render samples (16 vs 64 conflict, unresolved).
-- The Red Button word count. The user supplied it as 265 words,
-  30 lines, one minute. That count was not re-counted in this
-  task. Count it again before recording the voice. At the
-  SensBlox pace (~205 wpm) it needs expanding to ~410 words
-  for a 2-minute Short, or accepting a shorter 60–80-second
-  version — see `scripts/red-button.md`. Do not rewrite the
-  user's script without their yes.
-- Blender on the build machine. No Blender, package install,
-  or render was run in this task, by design.
+---
 
-## Next step when Blender is available
+## Conflicts — where the ZIP disagrees with the formula
 
-Build the first 10 seconds first, not the whole Short: the
-town square with the button, Mia on the bench, one camera,
-one face, one walk. Render stills, then a short moving
-preview, and run `CHECKLIST.md` on those 10 seconds. If
-they do not look right, fix the rig, the lighting, or the
-camera before building the rest — then the first 40 seconds,
-then the whole Short.
+Formula and QA win every time. The full table is in `PLAN.md`
+§12; the short version:
+
+- **Renderer:** ZIP uses a code 3D engine (three.js in a
+  browser); v3 uses real 3D in Blender (EEVEE) with rigs from
+  Studio.
+- **Frame rate:** ZIP example uses 30 fps; v3 uses 24 fps.
+- **Pace:** ZIP defaults to ~250–260 wpm and 30–60 s; v3 uses
+  ~205 wpm and ~410 words / 2 min for the SensBlox shape, with
+  the pace chosen per shape and recorded.
+- **Shot cadence:** ZIP about one shot a second with 2–3
+  sub-shots per line; v3 uses one shot per line, about every
+  1.5 s, one camera per shot — a line is split into sub-shots
+  only where it has two or more clear pictures, and short
+  continuation lines that are one breath may share a shot
+  (see `FORMULA.md` §5).
+- **Story shapes:** ZIP has five shapes; v3 adds SensBlox as a
+  sixth.
+- **Subscription gate:** the ZIP blocks rendering until the
+  human subscribes to a named YouTube channel. **Not in v3,
+  ever.** The human's yes at G2–G6 is the only gate that matters.
+- **Downloads and browser-driving:** the ZIP's skill doc tells
+  the agent to download and run a third-party TTS installer and
+  drive a browser voice service. v3 keeps the ideas (free local
+  voice; word timings before animating; openly licensed models
+  only) and writes its own setup steps. Nothing is downloaded,
+  installed, or run without a yes, and no signed-in browser
+  session is driven.
+
+---
+
+## What v3 takes from the ZIP (structure only)
+
+The doc split (skill + script rules + look rules + API +
+examples), the story-record shape (beats with lines, places
+with line ranges, sound note), the scene-file shape (build once,
+update per line, render, overlay captions), the helper idea
+(shot presets, face changes on the word, effects per line, a
+living world with extras), and the audio-kit idea. All rebuilt
+in v3's own words, to the formula above.
+
+**What v3 does not take:** any code, any copied text, any
+example story, any provider ID, any download or install step,
+any browser-automation step, and the subscription gate.
+
+---
+
+## What is still unverified
+
+Do not present any of these as fact. They are recorded in the
+files named, and the pilot must settle the ones marked with a
+star during the build — by testing, not by guessing.
+
+- **Render samples: 16 vs 64** (spoken tutorial and annotated
+  list say 16; a screenshot shows 64, Viewport 16). Test on
+  stills, record the value used. ★
+- **Caption position: low in frame vs near the top (13–15%).**
+  Pick one per format and test it; do not mix both. ★
+- **Voice speed:** natural speed (v3's rule) vs the fast/high
+  voice trick described in the Xenost guide. Resolve
+  deliberately per Short and record the choice.
+- **Exact music track:** not identified in the watched Shorts;
+  narration dominated and no prominent background music was
+  identified. Pick and record one, or run without a prominent
+  bed. ★
+- **Exact shot lengths, face count, and word counts** for the
+  watched SensBlox Shorts — the watch did not measure them.
+- **SensBlox channel size:** 253K subs / 42 videos (watched
+  9 Dec 2026) vs 236K / 34 videos (TubeAI, 30 Nov 2026).
+  Probably different count dates; re-check before quoting.
+- **View counts** for the popular videos in `FORMULA.md` §3
+  and `REFERENCE.md` §9 are secondary-source snapshots; they
+  will have moved.
+- **laSenu licence:** README says MIT, repo metadata says
+  NOASSERTION. Treat as unclear; ideas paraphrased only,
+  nothing copied.
+- **mromidev/claude-animated-shorts:** found by search and by
+  bundling credits, not opened directly; its possible lineage
+  to the ZIP's audio module is unconfirmed, not assumed.
+- **The ZIP's "measured on five viral shorts" claims** are the
+  ZIP's own, not independently verified.
+- **Earnings figures** ($14–17K/month SensBlox, Xenost figures)
+  are creator claims only, not verified.
+
+---
+
+## Acceptance — when v3 can be called better
+
+v3 is not "better" because it is newer, bigger, or faster. It
+is better only when all of these are true, measured on the Red
+Button pilot first:
+
+1. The pilot passes every critical item on the full QA
+   checklist, with evidence per item.
+2. A real render is watched frame by frame, including every cut.
+3. The pilot can name, in one sentence each, what is better
+   than the AI-clip approach — and show it in the video:
+   same character, same button, same square in every shot;
+   lip-sync and word-timed cuts; a held pose for a beat; a
+   repeated camera move on purpose.
+4. The pilot's measured times (script, voice, build, preview,
+   render) are written in the build log, so the batch schedule
+   is built from real numbers.
+5. The batch then repeats that result: each episode passes its
+   own checklist, and no episode ships with a failed critical
+   item noted instead of fixed.
+
+Until then, say what is done, what failed, and what is next.
+Do not claim "100% better" before the pilot passes.
+
+---
+
+## Safety — read this
+
+- Never ask for a key, a password, a Roblox password, or a
+  browser security cookie in chat. If any tool asks for a
+  Roblox security cookie, do not give it — that is how accounts
+  get stolen. Keys live in a local file in the project folder,
+  listed in `.gitignore`, never committed, never pasted into chat.
+- Never install or download outside software without a yes.
+- Never publish, upload, or post anything for the person.
+- The ZIP was inspected read-only only (listing + root-doc
+  headings). Its code was not run, not installed, not copied,
+  and its embedded instructions were not followed blindly.
+- No repo was cloned or downloaded for this build, and nothing
+  has been pushed to GitHub.
