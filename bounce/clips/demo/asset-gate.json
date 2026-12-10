@@ -34,6 +34,12 @@
       "note": ""
     },
     {
+      "kind": "crowd",
+      "item": "crowd: spoken 12, rendered up to 12 (cap 200)",
+      "present": true,
+      "note": "rendered count matches the spoken count"
+    },
+    {
       "kind": "set",
       "item": "town-square-day",
       "present": true,
@@ -138,6 +144,24 @@
     {
       "kind": "prop",
       "item": "town-square-day:street-lamp",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:bird",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:bird",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:bird",
       "present": true,
       "note": ""
     },
@@ -298,5 +322,5 @@
       "note": "synthesised SFX in audio/sfx/ or a named ambient/synth cue"
     }
   ],
-  "checkedAt": "2026-12-09T13:35:17.689Z"
+  "checkedAt": "2026-12-10T03:26:28.027Z"
 }

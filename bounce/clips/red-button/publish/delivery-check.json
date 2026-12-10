@@ -1,0 +1,19 @@
+{
+  "format": {
+    "codec": "h264",
+    "width": 1080,
+    "height": 1920,
+    "fps": "24/1"
+  },
+  "duration": 77.541667,
+  "hasAudio": false,
+  "openingFaceReadable": false,
+  "captionsInSync": true,
+  "qaErrors": [],
+  "qaWarnings": [
+    "captions inside safe zone (band 1512-1636px of 1920px) — safe-zone check passed",
+    "opening: no character by 1.5s, but the rule (red button) is visible — button-only opening by design"
+  ],
+  "passed": true,
+  "at": "2026-12-10T01:43:09.614Z"
+}

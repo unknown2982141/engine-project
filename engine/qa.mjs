@@ -17,6 +17,11 @@
 //     word timings (by construction — checked against the plan)
 //   * loudness of the narration, when audio is given (ffmpeg
 //     loudnorm; target -14 LUFS, warn outside -16..-12)
+//   * D5 — a single-letter caption on a rendered frame must read
+//     as a letter: the white pixels in the caption band must form
+//     a blob at least 0.35x as wide as it is tall (a bar is ~0.34;
+//     the serif "I" is ~0.67). Measured on the pixels, not the plan.
+
 // Exit 1 when a hard check fails; warnings are advisory.
 // Small samples, read as tendencies, not laws — the story decides.
 
@@ -118,6 +123,59 @@ export async function qaFrames(framesDir, opts = {}) {
   return { errors, warnings, details };
 }
 
+// D5 on rendered pixels: a single-letter word's caption must
+// read as a letter. For the first frame of each single-letter
+// word, measure the bounding box of white pixels in the caption
+// band (82% height ± a margin). A serif "I" measures ~0.67 wide
+// as it is tall; the old Montserrat bar measured ~0.34. Below
+// 0.35 is a bar, not a letter. White intruders (a pale prop in
+// the band) can only widen the box, so this check fails safe:
+// it catches bars, never a good caption.
+export async function qaSingleLetterCaptions(framesDir, plan) {
+  const errors = [];
+  const warnings = [];
+  const fps = plan.fps || 24;
+  const W = plan.width || 1080;
+  const H = plan.height || 1920;
+  const bandTop = Math.round(H * 0.78);
+  const bandH = Math.round(H * 0.08);
+  const seen = new Set();
+  for (const s of plan.sentences) {
+    for (const w of s.words || []) {
+      const letters = String(w.word).replace(/[^A-Za-z0-9]/g, '');
+      if (letters.length !== 1) continue;
+      const frameNo = Math.floor(w.start * fps) + 1;
+      const file = `frame_${String(frameNo).padStart(6, '0')}.png`;
+      if (seen.has(file)) continue;
+      seen.add(file);
+      const filePath = path.join(framesDir, file);
+      if (!fs.existsSync(filePath)) { warnings.push(`${file}: single-letter caption '${w.word}' has no rendered frame to measure`); continue; }
+      const img = await loadImage(filePath);
+      const c = createCanvas(W, bandH);
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, bandTop, W, bandH, 0, 0, W, bandH);
+      const data = ctx.getImageData(0, 0, W, bandH).data;
+      let minX = W, maxX = -1, minY = bandH, maxY = -1, n = 0;
+      for (let y = 0; y < bandH; y++) {
+        for (let x = 0; x < W; x++) {
+          const i = (y * W + x) * 4;
+          if (data[i] > 220 && data[i + 1] > 220 && data[i + 2] > 220) {
+            n++;
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+      if (n === 0) { warnings.push(`${file}: no white caption pixels in the band for '${w.word}' — cannot verify the letter reads`); continue; }
+      const ratio = (maxX - minX + 1) / (maxY - minY + 1);
+      if (ratio < 0.35) errors.push(`${file}: single-letter caption '${w.word}' is a bar, not a letter (white blob ${maxX - minX + 1}x${maxY - minY + 1}px, ratio ${ratio.toFixed(2)} < 0.35)`);
+    }
+  }
+  return { errors, warnings };
+}
+
 export function qaPlan(plan) {
   const errors = [];
   const warnings = [];
@@ -170,6 +228,9 @@ async function main() {
     const pq = qaPlan(plan);
     errors.push(...pq.errors);
     warnings.push(...pq.warnings);
+    const sl = await qaSingleLetterCaptions(path.resolve(args.frames), plan);
+    errors.push(...sl.errors);
+    warnings.push(...sl.warnings);
   }
   let loud = null;
   if (args.audio && fs.existsSync(path.resolve(args.audio))) {

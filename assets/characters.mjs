@@ -39,7 +39,7 @@ export const PALETTE = {
   mayorNavy: '#1f3864',
   mayorGrey: '#5a5a5a',
   strangerGrey: '#6b7280',
-  strangerCoat: '#4b5563',
+  strangerCoat: '#6b7280', // mid stone grey — the script's "long grey coat". Was #4b5563 (dark stone grey): at night it shaded to near-black and the stranger read as a black monolith filling the two-shot (S53, 2026-12-10). #6b7280 is the hood grey and the BrickColor mapping's "stranger's coat" (rbx/brickcolors.json); it separates from the #38383f night ground in both directions.
   bakerWhite: '#f5f0e6',
   bakerCream: '#efe3c8',
   nedBrown: '#7a5230',
@@ -417,14 +417,20 @@ function seededRandom(seed) {
 
 /**
  * One crowd member. `seed` picks shirt / hair / skin / height.
- * Height varies 1.55–1.9 (adults only — Mia is the only child).
+ * Height varies 1.55–1.9 (adults only — Mia is the only child),
+ * snapped to 5 cm steps: with continuous heights no two members
+ * share a part size, so the shared-geometry cache in
+ * buildCharacterGroup would never hit. 8 height steps keep the
+ * crowd visibly varied while letting 200 members share ~64 box
+ * geometries instead of building ~2,600.
  */
 export function crowdMember(seed = 1) {
   const rnd = seededRandom(seed * 7919 + 13);
   const pick = (arr) => arr[Math.floor(rnd() * arr.length)];
+  const height = Math.round((1.55 + rnd() * 0.35) / 0.05) * 0.05;
   return buildCharacter({
     name: `Crowd ${seed}`,
-    height: 1.55 + rnd() * 0.35,
+    height,
     skin: pick(CROWD_SKINS),
     shirt: pick(CROWD_SHIRTS),
     pants: rnd() > 0.5 ? PALETTE.trousersDark : PALETTE.trousersBlue,
@@ -449,9 +455,89 @@ export function crowd(count = 12) {
 }
 
 // ---------------------------------------------------------------------------
+// Crowd layout — where N people stand so N of them read on camera.
+// ---------------------------------------------------------------------------
+//
+// The old layout put 10 people per row, 1.2 m apart, on an arc of
+// radius 3.2 + row * 1.2. At the old --crowd-max of 40 that was
+// 4 rows; a 200-person crowd would have needed 20 rows out to
+// radius 26 m — off the square, behind the clock tower, and
+// mostly out of frame. The wide camera only ever showed ~30
+// heads (measured with engine/render.mjs analyseShot, 2026-12-10).
+//
+// The new layout packs shoulder-to-shoulder: each row holds as
+// many people as its arc length allows at ~0.62 m spacing, rows
+// 0.85 m apart, so the count grows with the radius. 200 people
+// fit in 10 rows (radius 3.2–10.85 m, back row z ≈ −4.8 m, still
+// on the square and in front of the clock tower at z = −11).
+// Row counts (arc length / 0.62): 9, 11, 14, 16, 19, 21, 24, 26,
+// 29, 31 — cumulative 200 at row 9. Small crowds degrade
+// gracefully: 12 people fill row 0 (9) + the first 3 of row 1.
+// Deterministic: same count → same positions every run.
+export const CROWD_ARC = {
+  angleHalf: 0.9,     // arc half-angle (radians) around the button
+  radius0: 3.2,       // front-row radius (m)
+  rowSpacing: 0.85,   // radius step per row (m)
+  personSpacing: 0.62, // shoulder-to-shoulder along the arc (m)
+  depthSquash: 0.55,  // z is compressed so the arc reads as a line, not a ring
+  zOffset: 1.2,       // arc centre z
+};
+
+/** Positions for a crowd of `count` people: [{ position, rotationY }]. */
+export function layoutCrowd(count = 12) {
+  const spots = [];
+  let row = 0;
+  while (spots.length < count) {
+    const radius = CROWD_ARC.radius0 + row * CROWD_ARC.rowSpacing;
+    const arcLen = 2 * CROWD_ARC.angleHalf * radius;
+    const perRow = Math.max(1, Math.floor(arcLen / CROWD_ARC.personSpacing));
+    for (let col = 0; col < perRow && spots.length < count; col++) {
+      const angle = perRow === 1 ? 0
+        : -CROWD_ARC.angleHalf + (col / (perRow - 1)) * 2 * CROWD_ARC.angleHalf;
+      const x = Math.sin(angle) * radius;
+      const z = -Math.cos(angle) * radius * CROWD_ARC.depthSquash + CROWD_ARC.zOffset;
+      // Keep-out lane behind the button: nobody stands directly
+      // behind the dome (|x| < 0.9, z in [-1.5, 0.5]), or their head
+      // occludes the dome in the south wides (final-render f1770).
+      // Skipped spots are made up in later rows; total count is kept.
+      if (Math.abs(x) < 0.9 && z > -1.5 && z < 0.5) continue;
+      spots.push({ position: [x, 0, z], rotationY: Math.atan2(-x, 2 - z) });
+    }
+    row++;
+    if (row > 60) break; // safety: never loop forever on a huge count
+  }
+  return spots;
+}
+
+// ---------------------------------------------------------------------------
 // three.js bridge (renderer passes its THREE in — this file has no
 // hard dependency on three, so it stays importable for tests)
 // ---------------------------------------------------------------------------
+//
+// Instancing (shared geometry + materials): a 200-person crowd is
+// 200 groups × ~13 box meshes. Building a fresh BoxGeometry and
+// MeshStandardMaterial per part per person is ~2,600 geometries
+// and ~2,600 materials per scene — the old code did exactly that,
+// which is why the crowd was capped at 40. R6 parts repeat the
+// same few sizes and colours, so geometries are cached by size
+// and materials by colour and shared across every character in
+// the process. The rasteriser only reads geometry.parameters, so
+// sharing is safe even though disposeScene() disposes them (a
+// dispose here only drops GL buffers that are never uploaded).
+// Per-character cost after sharing: mesh objects only.
+const GEOMETRY_CACHE = new Map();
+const MATERIAL_CACHE = new Map();
+function sharedBoxGeometry(THREE, w, h, d) {
+  const key = `${w.toFixed(4)}|${h.toFixed(4)}|${d.toFixed(4)}`;
+  let g = GEOMETRY_CACHE.get(key);
+  if (!g) { g = new THREE.BoxGeometry(w, h, d); GEOMETRY_CACHE.set(key, g); }
+  return g;
+}
+function sharedMaterial(THREE, color) {
+  let m = MATERIAL_CACHE.get(color);
+  if (!m) { m = new THREE.MeshStandardMaterial({ color, roughness: 0.7 }); MATERIAL_CACHE.set(color, m); }
+  return m;
+}
 
 /**
  * Turn a character spec into a THREE.Group of Box meshes.
@@ -467,16 +553,16 @@ export function buildCharacterGroup(THREE, spec, opts = {}) {
   group.name = spec.name;
   for (const part of spec.parts) {
     const [w, h, d] = part.size;
-    const geometry = new THREE.BoxGeometry(w, h, d);
+    const geometry = sharedBoxGeometry(THREE, w, h, d);
     let material;
     if (part.name === 'head' && opts.faceTexture) {
       // Face on +Z only; plain skin on the other five faces.
-      const skin = new THREE.MeshStandardMaterial({ color: part.color, roughness: 0.7 });
+      const skin = sharedMaterial(THREE, part.color);
       const face = new THREE.MeshStandardMaterial({ map: opts.faceTexture, roughness: 0.7 });
       // BoxGeometry material order: +x, -x, +y, -y, +z, -z.
       material = [skin, skin, skin, skin, face, skin];
     } else {
-      material = new THREE.MeshStandardMaterial({ color: part.color, roughness: 0.7 });
+      material = sharedMaterial(THREE, part.color);
     }
     const mesh = new THREE.Mesh(geometry, material);
     mesh.position.set(part.position[0], part.position[1], part.position[2]);

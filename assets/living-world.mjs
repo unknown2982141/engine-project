@@ -28,14 +28,14 @@ export const HIDUP_RULES = [
   { id: 'blinking', name: 'Blinking', rule: 'Eyes close for 0.12 s every 2.5–4.5 s per character (seeded). No blinks on a gasp or a whisper close-up.' },
   { id: 'reaction-delay', name: 'Reaction delays', rule: 'Crowd reactions spread 0.03 s per person from the front row back. A 200-person gasp takes ~1 s to roll through the crowd, not one frame.' },
   { id: 'ambient', name: 'Ambient motion', rule: 'Trees sway ±2°, fountain runs (day/night sets), birds drift. Something is always moving, however small.' },
-  { id: 'camera-breath', name: 'Breathing camera', rule: 'Camera position drifts ±0.02 m on a 4 s period. No static shot: every hold creeps or breathes.' },
+  { id: 'camera-breath', name: 'Breathing camera', rule: 'Camera position drifts ±0.10 m lateral / ±0.05 m vertical on a 4 s period. No static shot: every hold creeps or breathes. (Was ±0.02 m — measured 2026-12-10: at that amplitude the 0.5 s lag diff between word changes was 0.26-0.29, under QA\'s 0.5 frozen threshold, so static wide shots read as frozen. ±0.10 m moves ~15 px at 1080x1920 over 0.5 s: a gentle handheld feel, not a shake.)' },
   { id: 'prop-continuity', name: 'Prop-state continuity', rule: 'Props remember state across beats. Fountain: running in day/night, stopped in red-sky and after the "fountain stops" line. Clock: hands move forward only, 5:55 → 6:00. Sign: hung once, stays hung.' },
 ];
 
 // Deliberate silence beats: the only moments allowed to feel
 // dead with the sound off. Every other 3-second window must
 // have visible motion (breathing counts).
-export const SILENCE_BEATS = [22, 23]; // Red Button shots: fountain stops, held breath
+export const SILENCE_BEATS = [22, 23]; // Red Button lines: fountain stops, held breath
 
 // --- helpers (pure, deterministic) ---------------------------------------
 
@@ -80,23 +80,27 @@ export function reactionDelay(index) {
 /**
  * Ambient motion at time t: tree sway (radians), fountain
  * column height factor (1 = running, 0 = stopped), bird drift.
+ * Birds oscillate ±3.5 m around their placed centre (a 20 m
+ * sawtooth loop walks them out of a 9:16 frame within a second).
  */
 export function ambientMotion(t, { fountainRunning = true } = {}) {
   return {
     treeSway: Math.sin(t * 0.8) * 0.035, // ±2°
     fountain: fountainRunning ? 0.8 + 0.2 * Math.sin(t * 2.1) : 0,
-    birdDrift: (t * 0.5) % 20, // metres along a slow loop
+    birdDrift: Math.sin(t * 0.15) * 3.5, // metres from the placed centre
   };
 }
 
 /**
  * Breathing camera: tiny positional offset at time t, metres.
- * Add to the camera position; never more than ±0.02 m.
+ * Add to the camera position; never more than ±0.10 m lateral /
+ * ±0.05 m vertical. (Was ±0.02 m — too small to register on
+ * QA's 54x96 downsampled frozen check; see rule 5 above.)
  */
 export function cameraBreath(t) {
   return {
-    x: Math.sin(t * (Math.PI * 2 / 4.0)) * 0.02,
-    y: Math.sin(t * (Math.PI * 2 / 4.0) + 1.3) * 0.012,
+    x: Math.sin(t * (Math.PI * 2 / 4.0)) * 0.10,
+    y: Math.sin(t * (Math.PI * 2 / 4.0) + 1.3) * 0.05,
     z: 0,
   };
 }
@@ -104,21 +108,43 @@ export function cameraBreath(t) {
 /**
  * Prop state for a shot: what the world remembers.
  * @param {string} setId — town-square-day | -night | -red-sky
- * @param {number} shotId — shot number (Red Button numbering)
- * @returns {{ fountainRunning, clockHour, clockMinute, signHung }}
- * Clock: 5:55 through the day, 5:59 from the hum (shot 20),
- * 6:00 from the strike (shot 28). Hands move forward only.
+ * @param {number} line — script line number (1-based). The old
+ *   30-line plan had one shot per line, so its shot ids ARE line
+ *   numbers; the 63-shot plan carries `line` on every sentence
+ *   (tools/convert_red_button.py) — keying off `line` keeps the
+ *   thresholds true after the re-split. Callers without a line
+ *   pass the sentence id instead (demo/test plans: ids 1..10,
+ *   all before every threshold, so defaults apply).
+ * @returns the effective prop state for the line: fountain,
+ *   lights, sky, wind, birds, clock hands, sign. Clock:
+ *   5:55 through the day, 5:59 from the hum (line 20), 6:00
+ *   from the strike (line 28). Hands move forward only.
+ *   Fountain: running in day/night until line 22 ("The fountain
+ *   stops") and stopped ever after, including red-sky. Lights
+ *   flicker only on line 21 ("The lights flicker, one street at
+ *   a time"). Wind and birds stop on line 22. Sky turns red on
+ *   line 29 (the set switches to red-sky there too — both
+ *   mechanisms agree, the set is the lighting, this is the state).
  */
-export function propStateAt(setId, shotId = 1) {
-  const signHung = shotId >= 6; // the baker hangs it in shot 6
+export function propStateAt(setId, line = 1) {
+  const signHung = line >= 6; // the baker hangs it in line 6
   let hour = 5, minute = 55;
-  if (shotId >= 28) { hour = 6; minute = 0; }
-  else if (shotId >= 20) { minute = 59; }
+  if (line >= 28) { hour = 6; minute = 0; }
+  else if (line >= 20) { minute = 59; }
+  const fountainStopped = setId === 'town-square-red-sky' || line >= 22;
   return {
-    fountainRunning: setId !== 'town-square-red-sky' && shotId < 22,
+    // Back-compat fields (the renderer used to read these only).
+    fountainRunning: !fountainStopped,
     clockHour: hour,
     clockMinute: minute,
     signHung,
+    // Full prop state (PROP_STATES in assets/props.mjs).
+    fountain: fountainStopped ? 'stopped' : 'running',
+    lights: line === 21 ? 'flicker' : 'on',
+    sky: setId === 'town-square-red-sky' ? 'red'
+      : setId === 'town-square-night' ? 'night' : 'day',
+    wind: line >= 22 ? 'stopped' : 'blowing',
+    birds: line >= 22 ? 'stopped' : 'drifting',
   };
 }
 

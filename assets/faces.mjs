@@ -404,9 +404,16 @@ export function drawFace(ctx, name, w, h, opts = {}) {
     ctx.globalAlpha = 1;
   }
   if (face.shadow > 0) {
-    // Hood shadow: a dark wash over the top two-thirds of the face.
-    ctx.fillStyle = `rgba(10, 10, 20, ${face.shadow})`;
-    ctx.fillRect(0, 0, w, h * 0.72);
+    // Hood shadow: a dark wash over the top of the face, fading
+    // out by ~78% of the height. The old hard-edged rect (dark
+    // to 72%, skin below) read at medium distance as an
+    // unexplained tan band across the lower half of the Stranger's
+    // head (S53, 2026-12-10); a gradient reads as a shadow.
+    const grad = ctx.createLinearGradient(0, 0, 0, h * 0.78);
+    grad.addColorStop(0, `rgba(10, 10, 20, ${face.shadow})`);
+    grad.addColorStop(1, 'rgba(10, 10, 20, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h * 0.78);
   }
   ctx.restore();
   return face;

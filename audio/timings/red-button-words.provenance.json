@@ -1,0 +1,10 @@
+{
+  "file": "red-button-words.json",
+  "method": "MEASURED with 2-word repair (see repair_note)",
+  "model": "faster-whisper base (word_timestamps=True, cpu int8), unprompted run on audio/narration.mp3",
+  "source": "measured from audio/narration.mp3 with faster-whisper word alignment",
+  "words": 265,
+  "duration_s": 74.24,
+  "warning": "",
+  "repair_note": "Whisper dropped 2 unstressed words on the pitch-shifted voice: 'In' (start) and 'That' (before 'never'). Both words are in the audio (Kokoro synthesised them from the script). A control run on the unshifted segment A recovered both: 'That' [23.42, 23.60] immediately before 'never', and 'In' co-articulated with 'this' inside the measured first span [0.0, 0.14]. Repair: 'That' placed [never_start-0.18, never_start] (0.18s = its measured duration in the unshifted run); 'In' [0.0, 0.06] with 'this' re-started at 0.06 (the 0.0-0.14 span itself is measured). An initial_prompt run was tried and REJECTED: it skipped the first ~9s of audio (224 words). A faster-whisper small model run was abandoned: the model download stalled at 2.2 MB through the egress proxy. All other 263 words are directly measured; script spellings (digits, grey) applied after the 265=265 alignment check passed."
+}

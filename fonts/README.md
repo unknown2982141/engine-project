@@ -1,12 +1,13 @@
 # fonts/ — caption fonts
 
-## Fonts included (all SIL Open Font License 1.1 — see LICENSE.txt)
+## Fonts included (3 × SIL Open Font License 1.1 + 1 × Bitstream Vera — see LICENSE.txt)
 
 | Font | File | Role | Verified |
 | --- | --- | --- | --- |
 | **Montserrat ExtraBold** (weight 800) | `Montserrat-ExtraBold.ttf` (183,604 bytes) | **Primary caption font.** Clean geometric sans, heavy weight reads at a glance — the SensBlox-style word-at-a-time look. | Licence `OFL` in google/fonts `ofl/montserrat/METADATA.pb`; OFL.txt fetched and word-identical to the text in `LICENSE.txt`. |
 | **Fredoka SemiBold** (weight 600) | `Fredoka-SemiBold.ttf` (48,768 bytes) | **Alternate / display font.** Rounded, friendly — good for the sign ("Stay 3 steps back."), numbers shown big on screen (200, One/Two/Three), or title cards. | Licence `OFL` in google/fonts `ofl/fredoka/METADATA.pb`; OFL.txt fetched and word-identical to `LICENSE.txt`. |
 | **Noto Sans ExtraBold** (weight 800) | `NotoSans-ExtraBold.ttf` (515,984 bytes) | **Fallback.** System font (`fonts-noto-core`), same OFL-1.1 licence. Use it if the other two are ever missing. | Debian copyright states OFL-1.1; OFL text in `LICENSE.txt` copied from it. |
+| **DejaVu Serif Bold** | `DejaVuSerif-Bold.ttf` (356,668 bytes) | **Single-letter captions only.** A plain-stem sans "I" (Montserrat, DejaVu Sans) reads as a white bar at 120 px; DejaVu Serif Bold's "I" has top/bottom bars (58 px wide at 124 px, ratio 0.47) and reads unambiguously as the letter. The renderer (`captionStyleFor` in `engine/render.mjs`) switches narrow single letters to this font automatically. | **Bitstream Vera licence** (not OFL) — full text in `LICENSE.txt` §4. Copied from the system font `/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf`. |
 
 Both Google Fonts files are the **latin-subset static instances**
 served by Google Fonts for the requested weight — enough for every
@@ -46,7 +47,7 @@ One `drawtext` per word, enabled only during that word's timing
 window (`enable='between(t,START,END)'`), driven by
 `audio/timings/red-button-words.json`. Verified working on this
 machine (ffmpeg 8.1.2 with libfreetype): a test frame renders
-correctly with all three fonts.
+correctly with all four fonts.
 
 ## Fallback if a font file is missing
 
@@ -63,4 +64,4 @@ Keep the same size (120), colour (white) and outline (black,
 borderw 8) — only the font file changes. Do **not** silently swap in
 an unverified font from the internet: if a font's licence cannot be
 verified as open (OFL or equivalent), do not bundle it; use one of
-the three fonts in this folder instead.
+the four fonts in this folder instead.

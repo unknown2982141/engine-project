@@ -45,10 +45,18 @@ Music sits −20 dB under the voice in the mix (see below).
 # 1. Pick a voice (reports which providers are usable)
 python audio_tools/tts.py
 
-# 2. Narrate the Red Button pilot (free edge-tts default)
+# 2. Narrate the Red Button pilot (free edge-tts default;
+#    in this VM use --provider kokoro — edge-tts is installed
+#    but its WebSocket handshake is blocked by the egress proxy)
 python audio_tools/narrate.py \
-  --script <path-to>/roblox-shorts-v3/scripts/red-button.md \
-  --markdown --name red-button
+  --script scripts/red-button.md \
+  --markdown --name red-button --provider kokoro
+
+# 2b. Real word timings from the real narration (do this after
+#     every re-narration; the pacing-model estimates drift)
+python tools/whisper_timings.py --audio audio/narration.mp3 \
+  --name red-button --model base \
+  --script scripts/red-button.md --markdown
 
 # 3. Mix it (music bed + SFX cues from the timings)
 python audio_tools/mix.py --name red-button
@@ -62,6 +70,68 @@ python audio_tools/mix.py --name red-button
 | edge-tts (Microsoft voices) | free, no account | `pip install edge-tts`, internet | good — the default |
 | Kokoro | free, offline | `pip install kokoro` | good |
 | ElevenLabs 11v3 | free ~10 min/month | `ELEVENLABS_API_KEY` + a real voice id | best (SensBlox setting) |
+
+`make_voice.py` passes an egress proxy to edge-tts when one is
+configured (`HTTPS_PROXY` / `https_proxy` env vars — aiohttp does
+not read them on its own). Without that, synthesis on a
+proxy-only network fails at the TLS handshake.
+
+**Status in this VM (checked 2026-12-10):** edge-tts 7.4.2 is
+installed system-wide (`pip install --break-system-packages
+edge-tts`; plain `pip install --user` does not work here because
+`PYTHONNOUSERSITE=1` is set, so user site-packages are invisible
+to `python3`). Synthesis still fails in this VM: the egress proxy
+lets the TLS tunnel through, but the WebSocket handshake to
+Microsoft's speech endpoint fails deterministically
+(`WSServerHandshakeError: 101, Invalid connection header`) — the
+proxy does not pass the WebSocket upgrade through. So edge-tts
+is installed but unusable *in this VM*; it should work on a
+normal network. **Kokoro is the free voice that runs here:**
+Kokoro 0.9.4 + torch 2.15.0+cpu installed and verified — the full
+Red Button narration (`audio/narration.mp3`, 74.025 s) was
+synthesised with it. No ElevenLabs key is configured (`keys.env`
+absent).
+
+Install commands that worked in this VM (2026-12-10; the gotchas
+are VM-specific, so they are recorded here rather than left to
+rediscovery):
+```sh
+# CPU-only torch first: the default torch wheel pulls ~2 GB of
+# CUDA libs; the CPU wheel is ~190 MB. --ignore-installed is
+# needed because pip cannot uninstall the Debian-packaged
+# typing_extensions (no RECORD file).
+TMPDIR=/home/hatch/.pip-tmp PIP_CACHE_DIR=/home/hatch/.pip-cache \
+  pip3 install --break-system-packages \
+  --ignore-installed typing_extensions \
+  --index-url https://download.pytorch.org/whl/cpu torch
+# Kokoro itself (needs ~1 GB; TMPDIR must have room — /tmp here
+# is a 512 MB tmpfs and the first attempt died with "No space
+# left on device" on the torch wheel).
+TMPDIR=/home/hatch/.pip-tmp PIP_CACHE_DIR=/home/hatch/.pip-cache \
+  pip3 install --break-system-packages \
+  --ignore-installed typing_extensions --ignore-installed idna kokoro
+# Kokoro 0.9.4 pulls numpy 2.5.5, which breaks the Debian scipy
+# 1.11.4 (numpy.Inf removed) — upgrade scipy, and add soundfile,
+# which Kokoro's synthesis path imports but its package does not
+# declare:
+TMPDIR=/home/hatch/.pip-tmp PIP_CACHE_DIR=/home/hatch/.pip-cache \
+  pip3 install --break-system-packages \
+  --ignore-installed typing_extensions --ignore-installed idna \
+  "scipy>=1.14" soundfile
+# Kokoro's first run downloads the model (~327 MB, hexgrad/
+# Kokoro-82M) from HuggingFace, then its English G2P tries to
+# `spacy download en_core_web_sm` — which shells out to pip and
+# dies on PEP 668 in this VM. Install the model directly:
+TMPDIR=/home/hatch/.pip-tmp PIP_CACHE_DIR=/home/hatch/.pip-cache \
+  PIP_BREAK_SYSTEM_PACKAGES=1 python3 -m spacy download en_core_web_sm
+# Whisper word timings (tools/whisper_timings.py):
+TMPDIR=/home/hatch/.pip-tmp PIP_CACHE_DIR=/home/hatch/.pip-cache \
+  pip3 install --break-system-packages \
+  --ignore-installed typing_extensions --ignore-installed idna \
+  faster-whisper "av==12.3.0"
+# av 19.x removed the metadata_errors kwarg faster-whisper 1.2.1
+# passes to av.open; av 12.3.0 accepts it.
+```
 
 Honest note: none of the three ships a real child voice. Each profile
 in `voice.py` is the closest young-male voice on that provider. If you
@@ -116,34 +186,48 @@ the narrator's voice for a character. `make_voice.py` / `narrate.py`
 still synthesize narration only; wiring dialogue synthesis to these
 profiles is still to do.
 
-## Timings are estimates
+## Timings: measured for Red Button, estimates elsewhere
 
 `narrate.py` writes word timings from a pacing model (205 wpm,
-word length + sentence/comma pauses), not from the audio. Replace
-them with real Whisper word alignment before the final render — see
-`audio/timings/README.md` for the exact command.
+word length + sentence/comma pauses), not from the audio. For Red
+Button those estimates have been **replaced with real
+faster-whisper word alignment** on the real narration
+(`tools/whisper_timings.py`, 265 words, 0.0–73.3 s, provenance
+`MEASURED`) — the estimates drifted up to 5.4 s from the real
+times. Any other story's timings are still estimates until the
+same step runs on its narration; re-run `whisper_timings.py`
+after every re-narration. See `audio/timings/README.md`.
 
 ## Music and SFX in the mix
 
 - Music: `audio/music.mp3` (your instrumental, if dropped in) —
-  otherwise the generated placeholder `audio/music-bed.wav`, looped
-  at −20 dB and ducked to −28 dB over the last 10 seconds.
-  `mix.py` prefers `audio/music.mp3` when present. Music is
-  mandatory in every video and must be CC0, synthesised, your own,
-  or licensed — never commercial or ripped game audio. The generated
-  bed is a synth placeholder, not a real track.
+  otherwise the generated placeholder `audio/music-bed.wav`
+  (32 s, C–Am–F–G, loopable — regenerate/verify with
+  `tools/make_music_bed.py`), looped at −20 dB and ducked to
+  −28 dB over the last 10 seconds. `mix.py` prefers
+  `audio/music.mp3` when present. Music is mandatory in every
+  video and must be CC0, synthesised, your own, or licensed —
+  never commercial or ripped game audio. The generated bed is a
+  synth placeholder, not a real track.
 - SFX: `audio/sfx/*.wav`, placed at cue times. Default cues are
   derived from the timings file (footsteps on "One"/"Two"/"Three",
-  bell on "strike", gasp on "gasps", drone on "red"). Override with
-  a cues JSON file: `--cues audio/cues/red-button.json`, format
+  bell on "strike", gasp on "gasps" — now the layered
+  `gasp-crowd.wav`, generated by `tools/make_gasp.py` — drone on
+  "red"). Override with a cues JSON file:
+  `--cues audio/cues/red-button.json`, format
   `[{"sfx": "clock-bell.wav", "at": 74.5, "gain_db": -6}]`.
 - Loudness: after the mix, `mix.py` measures the file with ffmpeg
-  `loudnorm` and normalises it to −14 LUFS (single-pass, linear;
-  the MP3 is re-encoded once, with a small quality cost).
-  `--target-lufs -16` uses the bottom of the laSenu range;
-  `--no-loudnorm` skips the step. If ffmpeg has no loudnorm filter,
-  the step prints a warning and leaves the mix as-is — the target is
-  then unverified and no loudness number is claimed. See `mix.py`
-  (`measure_loudness`, `normalize_loudness`).
+  `loudnorm` and normalises it to −14 LUFS. Real narration is
+  peaky, so a plain single-pass linear loudnorm cannot always
+  reach the target (Red Button: −16.69 LUFS) — `normalize_loudness`
+  tries single-pass first, then limiter + two-pass dynamic
+  loudnorm, gentlest first (Red Button landed at −14.24 LUFS,
+  true peak −1.72 dBTP, with a −16 dB limiter), and says plainly
+  when no candidate lands within 0.7 LUFS. `--target-lufs -16`
+  uses the bottom of the laSenu range; `--no-loudnorm` skips the
+  step. If ffmpeg has no loudnorm filter, the step prints a warning
+  and leaves the mix as-is — the target is then unverified and no
+  loudness number is claimed. See `mix.py` (`measure_loudness`,
+  `normalize_loudness`).
 - No narration yet? `mix.py` falls back to the silent
   `audio/narration-placeholder.mp3` so the mix graph can be tested.

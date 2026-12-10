@@ -1,0 +1,9 @@
+{
+  "file": "test-story-words.json",
+  "method": "ESTIMATED",
+  "model": "pacing model, 110 wpm (deliberately slow test pace, not SensBlox pace)",
+  "source": "audio_tools/narrate.py estimate_timings \u2014 NOT measured from audio",
+  "words": 9,
+  "duration_s": 4.9,
+  "warning": "ESTIMATED timings \u2014 captions cut on them will drift from a real voice. Replace with real Whisper word alignment (or edge-tts WordBoundary events) on the real narration before the final render."
+}

@@ -2,1326 +2,1326 @@
   {
     "word": "In",
     "start": 0.0,
-    "end": 0.215
+    "end": 0.06
   },
   {
     "word": "this",
-    "start": 0.215,
-    "end": 0.477
+    "start": 0.06,
+    "end": 0.14
   },
   {
     "word": "town",
-    "start": 0.477,
-    "end": 0.739
+    "start": 0.14,
+    "end": 0.38
   },
   {
     "word": "there",
-    "start": 0.803,
-    "end": 1.088
+    "start": 0.38,
+    "end": 0.58
   },
   {
     "word": "is",
-    "start": 1.088,
-    "end": 1.303
+    "start": 0.58,
+    "end": 0.72
   },
   {
     "word": "one",
-    "start": 1.303,
-    "end": 1.542
+    "start": 0.72,
+    "end": 0.88
   },
   {
     "word": "big",
-    "start": 1.542,
-    "end": 1.781
+    "start": 0.88,
+    "end": 1.12
   },
   {
     "word": "red",
-    "start": 1.781,
-    "end": 2.02
+    "start": 1.12,
+    "end": 1.34
   },
   {
     "word": "button",
-    "start": 2.02,
-    "end": 2.328
+    "start": 1.34,
+    "end": 1.68
   },
   {
     "word": "It",
-    "start": 2.518,
-    "end": 2.734
+    "start": 2.06,
+    "end": 2.14
   },
   {
     "word": "sits",
-    "start": 2.734,
-    "end": 2.996
+    "start": 2.14,
+    "end": 2.22
   },
   {
     "word": "on",
-    "start": 2.996,
-    "end": 3.211
+    "start": 2.22,
+    "end": 2.38
   },
   {
     "word": "a",
-    "start": 3.211,
-    "end": 3.403
+    "start": 2.38,
+    "end": 2.48
   },
   {
     "word": "pole",
-    "start": 3.403,
-    "end": 3.665
+    "start": 2.48,
+    "end": 2.62
   },
   {
     "word": "in",
-    "start": 3.665,
-    "end": 3.881
+    "start": 2.62,
+    "end": 2.82
   },
   {
     "word": "the",
-    "start": 3.881,
-    "end": 4.12
+    "start": 2.82,
+    "end": 2.9
   },
   {
     "word": "middle",
-    "start": 4.12,
-    "end": 4.428
+    "start": 2.9,
+    "end": 3.06
   },
   {
     "word": "of",
-    "start": 4.428,
-    "end": 4.644
+    "start": 3.06,
+    "end": 3.2
   },
   {
     "word": "the",
-    "start": 4.644,
-    "end": 4.882
+    "start": 3.2,
+    "end": 3.26
   },
   {
     "word": "square",
-    "start": 4.882,
-    "end": 5.191
+    "start": 3.26,
+    "end": 3.5
   },
   {
     "word": "Once",
-    "start": 5.381,
-    "end": 5.643
+    "start": 4.04,
+    "end": 4.14
   },
   {
     "word": "a",
-    "start": 5.643,
-    "end": 5.835
+    "start": 4.14,
+    "end": 4.26
   },
   {
     "word": "year",
-    "start": 5.835,
-    "end": 6.097
+    "start": 4.26,
+    "end": 4.4
   },
   {
     "word": "at",
-    "start": 6.16,
-    "end": 6.376
+    "start": 4.54,
+    "end": 4.56
   },
   {
     "word": "exactly",
-    "start": 6.376,
-    "end": 6.708
+    "start": 4.56,
+    "end": 4.94
   },
   {
     "word": "6",
-    "start": 6.708,
-    "end": 6.9
+    "start": 4.94,
+    "end": 5.2
   },
   {
     "word": "o'clock",
-    "start": 6.9,
-    "end": 7.232
+    "start": 5.2,
+    "end": 5.5
   },
   {
     "word": "everyone",
-    "start": 7.295,
-    "end": 7.65
+    "start": 5.5,
+    "end": 6.0
   },
   {
     "word": "gathers",
-    "start": 7.65,
-    "end": 7.982
+    "start": 6.0,
+    "end": 6.34
   },
   {
     "word": "around",
-    "start": 7.982,
-    "end": 8.29
+    "start": 6.34,
+    "end": 6.66
   },
   {
     "word": "it",
-    "start": 8.29,
-    "end": 8.505
+    "start": 6.66,
+    "end": 6.88
   },
   {
     "word": "Nobody",
-    "start": 8.696,
-    "end": 9.004
+    "start": 7.16,
+    "end": 7.38
   },
   {
     "word": "presses",
-    "start": 9.004,
-    "end": 9.336
+    "start": 7.38,
+    "end": 7.72
   },
   {
     "word": "it",
-    "start": 9.336,
-    "end": 9.551
+    "start": 7.72,
+    "end": 7.98
   },
   {
     "word": "Nobody",
-    "start": 9.741,
-    "end": 10.05
+    "start": 8.24,
+    "end": 8.44
   },
   {
     "word": "even",
-    "start": 10.05,
-    "end": 10.312
+    "start": 8.44,
+    "end": 8.74
   },
   {
     "word": "leans",
-    "start": 10.312,
-    "end": 10.597
+    "start": 8.74,
+    "end": 9.0
   },
   {
     "word": "on",
-    "start": 10.597,
-    "end": 10.812
+    "start": 9.0,
+    "end": 9.16
   },
   {
     "word": "the",
-    "start": 10.812,
-    "end": 11.051
+    "start": 9.16,
+    "end": 9.26
   },
   {
     "word": "pole",
-    "start": 11.051,
-    "end": 11.313
+    "start": 9.26,
+    "end": 9.48
   },
   {
     "word": "The",
-    "start": 11.503,
-    "end": 11.742
+    "start": 9.92,
+    "end": 10.0
   },
   {
     "word": "mayor",
-    "start": 11.742,
-    "end": 12.027
+    "start": 10.0,
+    "end": 10.2
   },
   {
     "word": "wears",
-    "start": 12.027,
-    "end": 12.312
+    "start": 10.2,
+    "end": 10.56
   },
   {
     "word": "gloves",
-    "start": 12.312,
-    "end": 12.621
+    "start": 10.56,
+    "end": 10.82
   },
   {
     "word": "just",
-    "start": 12.621,
-    "end": 12.883
+    "start": 10.82,
+    "end": 11.06
   },
   {
     "word": "to",
-    "start": 12.883,
-    "end": 13.098
+    "start": 11.06,
+    "end": 11.2
   },
   {
     "word": "walk",
-    "start": 13.098,
-    "end": 13.36
+    "start": 11.2,
+    "end": 11.38
   },
   {
     "word": "past",
-    "start": 13.36,
-    "end": 13.622
+    "start": 11.38,
+    "end": 11.66
   },
   {
     "word": "it",
-    "start": 13.622,
-    "end": 13.838
+    "start": 11.66,
+    "end": 11.88
   },
   {
     "word": "The",
-    "start": 14.028,
-    "end": 14.267
+    "start": 12.26,
+    "end": 12.34
   },
   {
     "word": "baker",
-    "start": 14.267,
-    "end": 14.552
+    "start": 12.34,
+    "end": 12.54
   },
   {
     "word": "hangs",
-    "start": 14.552,
-    "end": 14.837
+    "start": 12.54,
+    "end": 12.84
   },
   {
     "word": "a",
-    "start": 14.837,
-    "end": 15.029
+    "start": 12.84,
+    "end": 12.96
   },
   {
     "word": "sign",
-    "start": 15.029,
-    "end": 15.291
+    "start": 12.96,
+    "end": 13.24
   },
   {
     "word": "Stay",
-    "start": 15.355,
-    "end": 15.617
+    "start": 13.68,
+    "end": 13.9
   },
   {
     "word": "3",
-    "start": 15.617,
-    "end": 15.809
+    "start": 13.9,
+    "end": 14.16
   },
   {
     "word": "steps",
-    "start": 15.809,
-    "end": 16.094
+    "start": 14.16,
+    "end": 14.44
   },
   {
     "word": "back",
-    "start": 16.094,
-    "end": 16.356
+    "start": 14.44,
+    "end": 14.74
   },
   {
     "word": "Kids",
-    "start": 16.546,
-    "end": 16.808
+    "start": 15.24,
+    "end": 15.44
   },
   {
     "word": "learn",
-    "start": 16.808,
-    "end": 17.093
+    "start": 15.44,
+    "end": 15.62
   },
   {
     "word": "to",
-    "start": 17.093,
-    "end": 17.309
+    "start": 15.62,
+    "end": 15.78
   },
   {
     "word": "count",
-    "start": 17.309,
-    "end": 17.594
+    "start": 15.78,
+    "end": 15.96
   },
   {
     "word": "those",
-    "start": 17.594,
-    "end": 17.879
+    "start": 15.96,
+    "end": 16.16
   },
   {
     "word": "steps",
-    "start": 17.879,
-    "end": 18.164
+    "start": 16.16,
+    "end": 16.42
   },
   {
     "word": "before",
-    "start": 18.164,
-    "end": 18.473
+    "start": 16.42,
+    "end": 16.74
   },
   {
     "word": "they",
-    "start": 18.473,
-    "end": 18.735
+    "start": 16.74,
+    "end": 16.9
   },
   {
     "word": "learn",
-    "start": 18.735,
-    "end": 19.02
+    "start": 16.9,
+    "end": 17.1
   },
   {
     "word": "to",
-    "start": 19.02,
-    "end": 19.235
+    "start": 17.1,
+    "end": 17.3
   },
   {
     "word": "read",
-    "start": 19.235,
-    "end": 19.497
+    "start": 17.3,
+    "end": 17.5
   },
   {
     "word": "Grandpa",
-    "start": 19.688,
-    "end": 20.019
+    "start": 18.22,
+    "end": 18.36
   },
   {
     "word": "Ned",
-    "start": 20.019,
-    "end": 20.258
+    "start": 18.36,
+    "end": 18.74
   },
   {
     "word": "says",
-    "start": 20.258,
-    "end": 20.52
+    "start": 18.74,
+    "end": 18.98
   },
   {
     "word": "the",
-    "start": 20.52,
-    "end": 20.759
+    "start": 18.98,
+    "end": 19.16
   },
   {
     "word": "button",
-    "start": 20.759,
-    "end": 21.067
+    "start": 19.16,
+    "end": 19.36
   },
   {
     "word": "is",
-    "start": 21.067,
-    "end": 21.283
+    "start": 19.36,
+    "end": 19.48
   },
   {
     "word": "100",
-    "start": 21.283,
-    "end": 21.521
+    "start": 19.48,
+    "end": 19.8
   },
   {
     "word": "years",
-    "start": 21.521,
-    "end": 21.807
+    "start": 19.8,
+    "end": 20.02
   },
   {
     "word": "old",
-    "start": 21.807,
-    "end": 22.045
+    "start": 20.02,
+    "end": 20.34
   },
   {
     "word": "He",
-    "start": 22.235,
-    "end": 22.451
+    "start": 20.64,
+    "end": 20.78
   },
   {
     "word": "also",
-    "start": 22.451,
-    "end": 22.713
+    "start": 20.78,
+    "end": 21.04
   },
   {
     "word": "says",
-    "start": 22.713,
-    "end": 22.975
+    "start": 21.04,
+    "end": 21.26
   },
   {
     "word": "nobody",
-    "start": 22.975,
-    "end": 23.283
+    "start": 21.26,
+    "end": 21.52
   },
   {
     "word": "remembers",
-    "start": 23.283,
-    "end": 23.661
+    "start": 21.52,
+    "end": 21.94
   },
   {
     "word": "what",
-    "start": 23.661,
-    "end": 23.923
+    "start": 21.94,
+    "end": 22.2
   },
   {
     "word": "it",
-    "start": 23.923,
-    "end": 24.139
+    "start": 22.2,
+    "end": 22.3
   },
   {
     "word": "does",
-    "start": 24.139,
-    "end": 24.401
+    "start": 22.3,
+    "end": 22.46
   },
   {
     "word": "That",
-    "start": 24.591,
-    "end": 24.853
+    "start": 23.28,
+    "end": 23.46
   },
   {
     "word": "never",
-    "start": 24.853,
-    "end": 25.138
+    "start": 23.46,
+    "end": 23.74
   },
   {
     "word": "stopped",
-    "start": 25.138,
-    "end": 25.47
+    "start": 23.74,
+    "end": 24.02
   },
   {
     "word": "anyone",
-    "start": 25.47,
-    "end": 25.778
+    "start": 24.02,
+    "end": 24.34
   },
   {
     "word": "from",
-    "start": 25.778,
-    "end": 26.04
+    "start": 24.34,
+    "end": 24.52
   },
   {
     "word": "being",
-    "start": 26.04,
-    "end": 26.325
+    "start": 24.52,
+    "end": 24.66
   },
   {
     "word": "afraid",
-    "start": 26.325,
-    "end": 26.634
+    "start": 24.66,
+    "end": 24.92
   },
   {
     "word": "of",
-    "start": 26.634,
-    "end": 26.849
+    "start": 24.92,
+    "end": 25.08
   },
   {
     "word": "it",
-    "start": 26.849,
-    "end": 27.065
+    "start": 25.08,
+    "end": 25.24
   },
   {
     "word": "People",
-    "start": 27.255,
-    "end": 27.563
+    "start": 25.56,
+    "end": 25.72
   },
   {
     "word": "cross",
-    "start": 27.563,
-    "end": 27.849
+    "start": 25.72,
+    "end": 25.98
   },
   {
     "word": "the",
-    "start": 27.849,
-    "end": 28.087
+    "start": 25.98,
+    "end": 26.16
   },
   {
     "word": "street",
-    "start": 28.087,
-    "end": 28.396
+    "start": 26.16,
+    "end": 26.38
   },
   {
     "word": "so",
-    "start": 28.396,
-    "end": 28.611
+    "start": 26.38,
+    "end": 26.56
   },
   {
     "word": "their",
-    "start": 28.611,
-    "end": 28.897
+    "start": 26.56,
+    "end": 26.7
   },
   {
     "word": "shadows",
-    "start": 28.897,
-    "end": 29.228
+    "start": 26.7,
+    "end": 26.96
   },
   {
     "word": "won't",
-    "start": 29.228,
-    "end": 29.513
+    "start": 26.96,
+    "end": 27.34
   },
   {
     "word": "touch",
-    "start": 29.513,
-    "end": 29.799
+    "start": 27.34,
+    "end": 27.54
   },
   {
     "word": "it",
-    "start": 29.799,
-    "end": 30.014
+    "start": 27.54,
+    "end": 27.74
   },
   {
     "word": "Then",
-    "start": 30.204,
-    "end": 30.466
+    "start": 27.74,
+    "end": 28.16
   },
   {
     "word": "there",
-    "start": 30.466,
-    "end": 30.751
+    "start": 28.16,
+    "end": 28.3
   },
   {
     "word": "is",
-    "start": 30.751,
-    "end": 30.967
+    "start": 28.3,
+    "end": 28.46
   },
   {
     "word": "Mia",
-    "start": 30.967,
-    "end": 31.206
+    "start": 28.46,
+    "end": 28.6
   },
   {
     "word": "She",
-    "start": 31.396,
-    "end": 31.635
+    "start": 29.0,
+    "end": 29.1
   },
   {
     "word": "is",
-    "start": 31.635,
-    "end": 31.85
+    "start": 29.1,
+    "end": 29.24
   },
   {
     "word": "9",
-    "start": 31.85,
-    "end": 32.042
+    "start": 29.24,
+    "end": 29.42
   },
   {
     "word": "years",
-    "start": 32.042,
-    "end": 32.327
+    "start": 29.42,
+    "end": 29.64
   },
   {
     "word": "old",
-    "start": 32.327,
-    "end": 32.566
+    "start": 29.64,
+    "end": 29.92
   },
   {
     "word": "Mia",
-    "start": 32.756,
-    "end": 32.995
+    "start": 30.2,
+    "end": 30.34
   },
   {
     "word": "is",
-    "start": 32.995,
-    "end": 33.211
+    "start": 30.34,
+    "end": 30.46
   },
   {
     "word": "the",
-    "start": 33.211,
-    "end": 33.449
+    "start": 30.46,
+    "end": 30.54
   },
   {
     "word": "only",
-    "start": 33.449,
-    "end": 33.711
+    "start": 30.54,
+    "end": 30.76
   },
   {
     "word": "kid",
-    "start": 33.711,
-    "end": 33.95
+    "start": 30.76,
+    "end": 31.0
   },
   {
     "word": "who",
-    "start": 33.95,
-    "end": 34.189
+    "start": 31.0,
+    "end": 31.14
   },
   {
     "word": "isn't",
-    "start": 34.189,
-    "end": 34.474
+    "start": 31.14,
+    "end": 31.4
   },
   {
     "word": "scared",
-    "start": 34.474,
-    "end": 34.782
+    "start": 31.4,
+    "end": 31.74
   },
   {
     "word": "She",
-    "start": 34.972,
-    "end": 35.211
+    "start": 32.1,
+    "end": 32.3
   },
   {
     "word": "sits",
-    "start": 35.211,
-    "end": 35.473
+    "start": 32.3,
+    "end": 32.42
   },
   {
     "word": "on",
-    "start": 35.473,
-    "end": 35.689
+    "start": 32.42,
+    "end": 32.56
   },
   {
     "word": "the",
-    "start": 35.689,
-    "end": 35.927
+    "start": 32.56,
+    "end": 32.66
   },
   {
     "word": "bench",
-    "start": 35.927,
-    "end": 36.213
+    "start": 32.66,
+    "end": 32.86
   },
   {
     "word": "beside",
-    "start": 36.213,
-    "end": 36.521
+    "start": 32.86,
+    "end": 33.18
   },
   {
     "word": "it",
-    "start": 36.521,
-    "end": 36.737
+    "start": 33.18,
+    "end": 33.34
   },
   {
     "word": "every",
-    "start": 36.737,
-    "end": 37.022
+    "start": 33.34,
+    "end": 33.56
   },
   {
     "word": "afternoon",
-    "start": 37.022,
-    "end": 37.4
+    "start": 33.56,
+    "end": 34.04
   },
   {
     "word": "She",
-    "start": 37.59,
-    "end": 37.829
+    "start": 34.44,
+    "end": 34.56
   },
   {
     "word": "waves",
-    "start": 37.829,
-    "end": 38.114
+    "start": 34.56,
+    "end": 34.82
   },
   {
     "word": "at",
-    "start": 38.114,
-    "end": 38.329
+    "start": 34.82,
+    "end": 34.96
   },
   {
     "word": "it",
-    "start": 38.329,
-    "end": 38.545
+    "start": 34.96,
+    "end": 35.08
   },
   {
     "word": "She",
-    "start": 38.735,
-    "end": 38.974
+    "start": 35.3,
+    "end": 35.44
   },
   {
     "word": "says",
-    "start": 38.974,
-    "end": 39.236
+    "start": 35.44,
+    "end": 35.58
   },
   {
     "word": "good",
-    "start": 39.236,
-    "end": 39.498
+    "start": 35.58,
+    "end": 35.78
   },
   {
     "word": "morning",
-    "start": 39.498,
-    "end": 39.829
+    "start": 35.78,
+    "end": 36.1
   },
   {
     "word": "to",
-    "start": 39.829,
-    "end": 40.045
+    "start": 36.1,
+    "end": 36.34
   },
   {
     "word": "it",
-    "start": 40.045,
-    "end": 40.26
+    "start": 36.34,
+    "end": 36.5
   },
   {
     "word": "The",
-    "start": 40.451,
-    "end": 40.689
+    "start": 36.88,
+    "end": 36.96
   },
   {
     "word": "town",
-    "start": 40.689,
-    "end": 40.951
+    "start": 36.96,
+    "end": 37.16
   },
   {
     "word": "thinks",
-    "start": 40.951,
-    "end": 41.26
+    "start": 37.16,
+    "end": 37.4
   },
   {
     "word": "she",
-    "start": 41.26,
-    "end": 41.498
+    "start": 37.4,
+    "end": 37.62
   },
   {
     "word": "is",
-    "start": 41.498,
-    "end": 41.714
+    "start": 37.62,
+    "end": 37.74
   },
   {
     "word": "a",
-    "start": 41.714,
-    "end": 41.906
+    "start": 37.74,
+    "end": 37.82
   },
   {
     "word": "little",
-    "start": 41.906,
-    "end": 42.215
+    "start": 37.82,
+    "end": 37.96
   },
   {
     "word": "strange",
-    "start": 42.215,
-    "end": 42.546
+    "start": 37.96,
+    "end": 38.32
   },
   {
     "word": "Mia",
-    "start": 42.736,
-    "end": 42.975
+    "start": 38.82,
+    "end": 38.92
   },
   {
     "word": "thinks",
-    "start": 42.975,
-    "end": 43.284
+    "start": 38.92,
+    "end": 39.1
   },
   {
     "word": "the",
-    "start": 43.284,
-    "end": 43.522
+    "start": 39.1,
+    "end": 39.32
   },
   {
     "word": "button",
-    "start": 43.522,
-    "end": 43.831
+    "start": 39.32,
+    "end": 39.52
   },
   {
     "word": "looks",
-    "start": 43.831,
-    "end": 44.116
+    "start": 39.52,
+    "end": 39.76
   },
   {
     "word": "lonely",
-    "start": 44.116,
-    "end": 44.424
+    "start": 39.76,
+    "end": 40.14
   },
   {
     "word": "On",
-    "start": 44.615,
-    "end": 44.83
+    "start": 40.68,
+    "end": 40.82
   },
   {
     "word": "the",
-    "start": 44.83,
-    "end": 45.069
+    "start": 40.82,
+    "end": 40.88
   },
   {
     "word": "last",
-    "start": 45.069,
-    "end": 45.331
+    "start": 40.88,
+    "end": 41.16
   },
   {
     "word": "night",
-    "start": 45.331,
-    "end": 45.616
+    "start": 41.16,
+    "end": 41.32
   },
   {
     "word": "of",
-    "start": 45.616,
-    "end": 45.831
+    "start": 41.32,
+    "end": 41.44
   },
   {
     "word": "the",
-    "start": 45.831,
-    "end": 46.07
+    "start": 41.44,
+    "end": 41.5
   },
   {
     "word": "year",
-    "start": 46.07,
-    "end": 46.332
+    "start": 41.5,
+    "end": 41.66
   },
   {
     "word": "the",
-    "start": 46.395,
-    "end": 46.634
+    "start": 41.76,
+    "end": 41.82
   },
   {
     "word": "square",
-    "start": 46.634,
-    "end": 46.943
+    "start": 41.82,
+    "end": 42.04
   },
   {
     "word": "fills",
-    "start": 46.943,
-    "end": 47.228
+    "start": 42.04,
+    "end": 42.36
   },
   {
     "word": "up",
-    "start": 47.228,
-    "end": 47.443
+    "start": 42.36,
+    "end": 42.56
   },
   {
     "word": "200",
-    "start": 47.633,
-    "end": 47.872
+    "start": 42.98,
+    "end": 43.26
   },
   {
     "word": "people",
-    "start": 47.872,
-    "end": 48.181
+    "start": 43.26,
+    "end": 43.68
   },
   {
     "word": "stand",
-    "start": 48.181,
-    "end": 48.466
+    "start": 43.68,
+    "end": 43.9
   },
   {
     "word": "exactly",
-    "start": 48.466,
-    "end": 48.798
+    "start": 43.9,
+    "end": 44.4
   },
   {
     "word": "3",
-    "start": 48.798,
-    "end": 48.99
+    "start": 44.4,
+    "end": 44.64
   },
   {
     "word": "steps",
-    "start": 48.99,
-    "end": 49.275
+    "start": 44.64,
+    "end": 44.88
   },
   {
     "word": "back",
-    "start": 49.275,
-    "end": 49.537
+    "start": 44.88,
+    "end": 45.28
   },
   {
     "word": "shoulder",
-    "start": 49.6,
-    "end": 49.955
+    "start": 45.52,
+    "end": 45.66
   },
   {
     "word": "to",
-    "start": 49.955,
-    "end": 50.171
+    "start": 45.66,
+    "end": 45.92
   },
   {
     "word": "shoulder",
-    "start": 50.171,
-    "end": 50.526
+    "start": 45.92,
+    "end": 46.18
   },
   {
     "word": "The",
-    "start": 50.716,
-    "end": 50.955
+    "start": 46.96,
+    "end": 47.24
   },
   {
     "word": "clock",
-    "start": 50.955,
-    "end": 51.24
+    "start": 47.24,
+    "end": 47.4
   },
   {
     "word": "tower",
-    "start": 51.24,
-    "end": 51.525
+    "start": 47.4,
+    "end": 47.68
   },
   {
     "word": "begins",
-    "start": 51.525,
-    "end": 51.833
+    "start": 47.68,
+    "end": 47.96
   },
   {
     "word": "to",
-    "start": 51.833,
-    "end": 52.049
+    "start": 47.96,
+    "end": 48.24
   },
   {
     "word": "hum",
-    "start": 52.049,
-    "end": 52.288
+    "start": 48.24,
+    "end": 48.34
   },
   {
     "word": "The",
-    "start": 52.478,
-    "end": 52.716
+    "start": 48.76,
+    "end": 48.98
   },
   {
     "word": "lights",
-    "start": 52.716,
-    "end": 53.025
+    "start": 48.98,
+    "end": 49.18
   },
   {
     "word": "flicker",
-    "start": 53.025,
-    "end": 53.357
+    "start": 49.18,
+    "end": 49.56
   },
   {
     "word": "one",
-    "start": 53.42,
-    "end": 53.659
+    "start": 49.56,
+    "end": 49.76
   },
   {
     "word": "street",
-    "start": 53.659,
-    "end": 53.967
+    "start": 49.76,
+    "end": 50.06
   },
   {
     "word": "at",
-    "start": 53.967,
-    "end": 54.183
+    "start": 50.06,
+    "end": 50.18
   },
   {
     "word": "a",
-    "start": 54.183,
-    "end": 54.375
+    "start": 50.18,
+    "end": 50.28
   },
   {
     "word": "time",
-    "start": 54.375,
-    "end": 54.637
+    "start": 50.28,
+    "end": 50.54
   },
   {
     "word": "The",
-    "start": 54.827,
-    "end": 55.066
+    "start": 50.78,
+    "end": 50.9
   },
   {
     "word": "fountain",
-    "start": 55.066,
-    "end": 55.421
+    "start": 50.9,
+    "end": 51.1
   },
   {
     "word": "stops",
-    "start": 55.421,
-    "end": 55.706
+    "start": 51.1,
+    "end": 51.44
   },
   {
     "word": "The",
-    "start": 55.896,
-    "end": 56.135
+    "start": 51.72,
+    "end": 51.82
   },
   {
     "word": "wind",
-    "start": 56.135,
-    "end": 56.397
+    "start": 51.82,
+    "end": 51.98
   },
   {
     "word": "stops",
-    "start": 56.397,
-    "end": 56.682
+    "start": 51.98,
+    "end": 52.36
   },
   {
     "word": "Even",
-    "start": 56.872,
-    "end": 57.134
+    "start": 52.72,
+    "end": 52.9
   },
   {
     "word": "the",
-    "start": 57.134,
-    "end": 57.373
+    "start": 52.9,
+    "end": 53.06
   },
   {
     "word": "birds",
-    "start": 57.373,
-    "end": 57.658
+    "start": 53.06,
+    "end": 53.24
   },
   {
     "word": "stop",
-    "start": 57.658,
-    "end": 57.92
+    "start": 53.24,
+    "end": 53.6
   },
   {
     "word": "All",
-    "start": 58.11,
-    "end": 58.349
+    "start": 54.1,
+    "end": 54.32
   },
   {
     "word": "200",
-    "start": 58.349,
-    "end": 58.587
+    "start": 54.32,
+    "end": 54.7
   },
   {
     "word": "people",
-    "start": 58.587,
-    "end": 58.896
+    "start": 54.7,
+    "end": 55.02
   },
   {
     "word": "hold",
-    "start": 58.896,
-    "end": 59.158
+    "start": 55.02,
+    "end": 55.26
   },
   {
     "word": "their",
-    "start": 59.158,
-    "end": 59.443
+    "start": 55.26,
+    "end": 55.38
   },
   {
     "word": "breath",
-    "start": 59.443,
-    "end": 59.752
+    "start": 55.38,
+    "end": 55.56
   },
   {
     "word": "together",
-    "start": 59.752,
-    "end": 60.106
+    "start": 55.56,
+    "end": 56.0
   },
   {
     "word": "Mia",
-    "start": 60.297,
-    "end": 60.535
+    "start": 56.0,
+    "end": 56.44
   },
   {
     "word": "walks",
-    "start": 60.535,
-    "end": 60.821
+    "start": 56.44,
+    "end": 56.72
   },
   {
     "word": "forward",
-    "start": 60.821,
-    "end": 61.152
+    "start": 56.72,
+    "end": 57.14
   },
   {
     "word": "One",
-    "start": 61.342,
-    "end": 61.581
+    "start": 57.14,
+    "end": 57.6
   },
   {
     "word": "step",
-    "start": 61.581,
-    "end": 61.843
+    "start": 57.6,
+    "end": 57.94
   },
   {
     "word": "Two",
-    "start": 62.033,
-    "end": 62.272
+    "start": 58.18,
+    "end": 58.42
   },
   {
     "word": "steps",
-    "start": 62.272,
-    "end": 62.557
+    "start": 58.42,
+    "end": 58.72
   },
   {
     "word": "Three",
-    "start": 62.747,
-    "end": 63.032
+    "start": 58.96,
+    "end": 59.14
   },
   {
     "word": "steps",
-    "start": 63.032,
-    "end": 63.318
+    "start": 59.14,
+    "end": 59.58
   },
   {
     "word": "A",
-    "start": 63.508,
-    "end": 63.7
+    "start": 59.86,
+    "end": 60.1
   },
   {
     "word": "stranger",
-    "start": 63.7,
-    "end": 64.055
+    "start": 60.1,
+    "end": 60.46
   },
   {
     "word": "in",
-    "start": 64.055,
-    "end": 64.27
+    "start": 60.46,
+    "end": 60.64
   },
   {
     "word": "a",
-    "start": 64.27,
-    "end": 64.463
+    "start": 60.64,
+    "end": 60.72
   },
   {
     "word": "long",
-    "start": 64.463,
-    "end": 64.725
+    "start": 60.72,
+    "end": 61.04
   },
   {
     "word": "grey",
-    "start": 64.725,
-    "end": 64.987
+    "start": 61.04,
+    "end": 61.32
   },
   {
     "word": "coat",
-    "start": 64.987,
-    "end": 65.249
+    "start": 61.32,
+    "end": 61.64
   },
   {
     "word": "kneels",
-    "start": 65.249,
-    "end": 65.557
+    "start": 61.64,
+    "end": 61.96
   },
   {
     "word": "beside",
-    "start": 65.557,
-    "end": 65.865
+    "start": 61.96,
+    "end": 62.22
   },
   {
     "word": "her",
-    "start": 65.865,
-    "end": 66.104
+    "start": 62.22,
+    "end": 62.48
   },
   {
     "word": "He",
-    "start": 66.294,
-    "end": 66.51
+    "start": 62.8,
+    "end": 62.88
   },
   {
     "word": "whispers",
-    "start": 66.51,
-    "end": 66.865
+    "start": 62.88,
+    "end": 63.2
   },
   {
     "word": "It",
-    "start": 66.928,
-    "end": 67.144
+    "start": 63.6,
+    "end": 63.74
   },
   {
     "word": "must",
-    "start": 67.144,
-    "end": 67.406
+    "start": 63.74,
+    "end": 63.9
   },
   {
     "word": "be",
-    "start": 67.406,
-    "end": 67.621
+    "start": 63.9,
+    "end": 64.08
   },
   {
     "word": "pressed",
-    "start": 67.621,
-    "end": 67.953
+    "start": 64.08,
+    "end": 64.34
   },
   {
     "word": "before",
-    "start": 67.953,
-    "end": 68.261
+    "start": 64.34,
+    "end": 64.68
   },
   {
     "word": "the",
-    "start": 68.261,
-    "end": 68.5
+    "start": 64.68,
+    "end": 64.86
   },
   {
     "word": "last",
-    "start": 68.5,
-    "end": 68.762
+    "start": 64.86,
+    "end": 65.1
   },
   {
     "word": "bell",
-    "start": 68.762,
-    "end": 69.024
+    "start": 65.1,
+    "end": 65.42
   },
   {
     "word": "Not",
-    "start": 69.214,
-    "end": 69.453
+    "start": 65.66,
+    "end": 65.76
   },
   {
     "word": "one",
-    "start": 69.453,
-    "end": 69.691
+    "start": 65.76,
+    "end": 65.98
   },
   {
     "word": "second",
-    "start": 69.691,
-    "end": 70.0
+    "start": 65.98,
+    "end": 66.3
   },
   {
     "word": "later",
-    "start": 70.0,
-    "end": 70.285
+    "start": 66.3,
+    "end": 66.66
   },
   {
     "word": "Everyone",
-    "start": 70.475,
-    "end": 70.83
+    "start": 66.98,
+    "end": 67.36
   },
   {
     "word": "gasps",
-    "start": 70.83,
-    "end": 71.115
+    "start": 67.36,
+    "end": 67.9
   },
   {
     "word": "as",
-    "start": 71.115,
-    "end": 71.331
+    "start": 67.9,
+    "end": 68.06
   },
   {
     "word": "the",
-    "start": 71.331,
-    "end": 71.57
+    "start": 68.06,
+    "end": 68.2
   },
   {
     "word": "clock",
-    "start": 71.57,
-    "end": 71.855
+    "start": 68.2,
+    "end": 68.36
   },
   {
     "word": "begins",
-    "start": 71.855,
-    "end": 72.163
+    "start": 68.36,
+    "end": 68.68
   },
   {
     "word": "to",
-    "start": 72.163,
-    "end": 72.379
+    "start": 68.68,
+    "end": 68.9
   },
   {
     "word": "strike",
-    "start": 72.379,
-    "end": 72.687
+    "start": 68.9,
+    "end": 69.12
   },
   {
     "word": "6",
-    "start": 72.687,
-    "end": 72.879
+    "start": 69.12,
+    "end": 69.58
   },
   {
     "word": "Mia",
-    "start": 73.07,
-    "end": 73.308
+    "start": 70.02,
+    "end": 70.12
   },
   {
     "word": "reaches",
-    "start": 73.308,
-    "end": 73.64
+    "start": 70.12,
+    "end": 70.42
   },
   {
     "word": "out",
-    "start": 73.64,
-    "end": 73.879
+    "start": 70.42,
+    "end": 70.64
   },
   {
     "word": "her",
-    "start": 73.879,
-    "end": 74.117
+    "start": 70.64,
+    "end": 70.72
   },
   {
     "word": "hand",
-    "start": 74.117,
-    "end": 74.379
+    "start": 70.72,
+    "end": 71.06
   },
   {
     "word": "and",
-    "start": 74.443,
-    "end": 74.681
+    "start": 71.06,
+    "end": 71.36
   },
   {
     "word": "the",
-    "start": 74.681,
-    "end": 74.92
+    "start": 71.36,
+    "end": 71.48
   },
   {
     "word": "whole",
-    "start": 74.92,
-    "end": 75.205
+    "start": 71.48,
+    "end": 71.64
   },
   {
     "word": "sky",
-    "start": 75.205,
-    "end": 75.444
+    "start": 71.64,
+    "end": 71.92
   },
   {
     "word": "turns",
-    "start": 75.444,
-    "end": 75.729
+    "start": 71.92,
+    "end": 72.32
   },
   {
     "word": "red",
-    "start": 75.729,
-    "end": 75.968
+    "start": 72.32,
+    "end": 72.6
   },
   {
     "word": "but",
-    "start": 76.158,
-    "end": 76.397
+    "start": 73.14,
+    "end": 73.32
   },
   {
     "word": "someone",
-    "start": 76.397,
-    "end": 76.729
+    "start": 73.32,
+    "end": 73.6
   },
   {
     "word": "pressed",
-    "start": 76.729,
-    "end": 77.06
+    "start": 73.6,
+    "end": 73.9
   },
   {
     "word": "it",
-    "start": 77.06,
-    "end": 77.276
+    "start": 73.9,
+    "end": 74.04
   },
   {
     "word": "first",
-    "start": 77.276,
-    "end": 77.561
+    "start": 74.04,
+    "end": 74.24
   }
 ]

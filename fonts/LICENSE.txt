@@ -1,10 +1,15 @@
-FONTS — LICENCES (all SIL Open Font License 1.1)
-================================================
+FONTS — LICENCES (three SIL Open Font License 1.1, one Bitstream Vera)
+========================================================================
 
-This folder holds three open-licensed fonts. All three are licensed
+This folder holds four open-licensed fonts. Three are licensed
 under the SIL Open Font License, Version 1.1 (OFL-1.1), and the full
 licence text (identical for all three — verified word-identical
 against the upstream OFL.txt for Montserrat and Fredoka) follows below.
+
+The fourth, DejaVu Serif Bold, is licensed under the Bitstream Vera
+licence (see section 4 below — copyright (c) 2003 Bitstream, Inc.,
+DejaVu changes in the public domain; redistribution allowed with
+the copyright and permission notices included, which this file is).
 
 1. Montserrat ExtraBold (PRIMARY caption font)
    File: Montserrat-ExtraBold.ttf (183,604 bytes)
@@ -31,6 +36,20 @@ against the upstream OFL.txt for Montserrat and Fredoka) follows below.
    Source: system package fonts-noto-core,
    /usr/share/fonts/truetype/noto/NotoSans-ExtraBold.ttf
    Upstream: https://github.com/googlei18n/noto-fonts
+
+4. DejaVu Serif Bold (SINGLE-LETTER caption font — NOT OFL)
+   File: DejaVuSerif-Bold.ttf (356,668 bytes)
+   Copyright: (c) 2003 by Bitstream, Inc. All Rights Reserved.
+   Bitstream Vera is a trademark of Bitstream, Inc.
+   DejaVu changes are in the public domain.
+   Source: system package fonts-dejavu-core,
+   /usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf
+   Upstream: https://dejavu-fonts.github.io/
+   Licence: Bitstream Vera (full text at the end of this file).
+   Role: only the single-letter caption "I" — Montserrat's "I" is a
+   plain stem that reads as a white bar at caption size, while
+   DejaVu Serif Bold's "I" has top and bottom bars and reads as a
+   letter. Added 2026-12-10 (QA defect D5).
 
 Licence summary (OFL-1.1): each font may be used, studied, modified
 and redistributed freely as long as it is not sold by itself. It may
@@ -157,3 +176,50 @@ INCIDENTAL, OR CONSEQUENTIAL DAMAGES,
 WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
 ARISING FROM, OUT OF THE USE OR INABILITY TO USE
 THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+
+BITSTREAM VERA LICENCE (DejaVu Serif Bold only)
+================================================
+
+Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved.
+Bitstream Vera is a trademark of Bitstream, Inc.
+DejaVu changes are in the public domain.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the fonts accompanying this license ("Fonts") and associated documentation
+files (the "Font Software"), to reproduce and distribute the Font Software,
+including without limitation the rights to use, copy, merge, publish,
+distribute, and/or sell copies of the Font Software, and to permit persons to
+whom the Font Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright and trademark notices and this permission notice shall be
+included in all copies of one or more of the Font Software typefaces.
+
+The Font Software may be modified, altered, or added to, and in particular
+the designs of glyphs or characters in the Fonts may be modified and
+additional glyphs or characters may be added to the Fonts, only if the fonts
+are renamed to names not containing either the words "Bitstream" or the word
+"Vera".
+
+This License becomes null and void to the extent applicable to Fonts or Font
+Software that has been modified and is distributed under the "Bitstream Vera"
+names.
+
+The Font Software may be sold as part of a larger software package but no
+copy of one or more of the Font Software typefaces may be sold by itself.
+
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT,
+TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL BITSTREAM OR THE GNOME
+FOUNDATION BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY
+GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN
+AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR
+INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT
+SOFTWARE.
+
+Except as contained in this notice, the names of Gnome, the Gnome Foundation,
+and Bitstream Inc., shall not be used in advertising or otherwise to promote
+the sale, use or other dealings in this Font Software without prior written
+authorization from the Gnome Foundation or Bitstream Inc., respectively. For
+further information, contact: fonts at gnome dot org.

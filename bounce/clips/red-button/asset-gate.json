@@ -2,13 +2,7 @@
   "clip": "red-button",
   "verdict": "pass",
   "missing": [],
-  "advisoryMissing": [
-    {
-      "kind": "narration",
-      "item": "narration.mp3",
-      "note": "no narration audio — the final MP4 will be silent until voice is added"
-    }
-  ],
+  "advisoryMissing": [],
   "items": [
     {
       "kind": "character",
@@ -119,6 +113,12 @@
       "note": ""
     },
     {
+      "kind": "crowd",
+      "item": "crowd: spoken 200, rendered up to 200 (cap 200)",
+      "present": true,
+      "note": "rendered count matches the spoken count"
+    },
+    {
       "kind": "set",
       "item": "town-square-day",
       "present": true,
@@ -223,6 +223,24 @@
     {
       "kind": "prop",
       "item": "town-square-day:street-lamp",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:bird",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:bird",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:bird",
       "present": true,
       "note": ""
     },
@@ -451,8 +469,8 @@
     {
       "kind": "narration",
       "item": "narration.mp3",
-      "present": false,
-      "note": "no narration audio — the final MP4 will be silent until voice is added"
+      "present": true,
+      "note": ""
     },
     {
       "kind": "music-bed",
@@ -569,5 +587,5 @@
       "note": "synthesised SFX in audio/sfx/ or a named ambient/synth cue"
     }
   ],
-  "checkedAt": "2026-12-09T13:31:57.163Z"
+  "checkedAt": "2026-12-10T03:26:27.477Z"
 }

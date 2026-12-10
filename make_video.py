@@ -151,7 +151,10 @@ def cmd_voice(args):
                         "--name", args.name, "--provider", args.provider,
                         "--audio-out", str(audio_out), "--timings-out", str(timings_out)], cwd=str(ROOT))
     if r.returncode != 0 or not audio_out.exists():
-        print("  [voice] no TTS provider produced audio (edge-tts/kokoro not installed, no ElevenLabs key?)")
+        print("  [voice] TTS synthesis failed — no usable provider, or the")
+        print("  [voice] provider's service was unreachable (edge-tts needs")
+        print("  [voice] its speech endpoint, Kokoro needs its package,")
+        print("  [voice] ElevenLabs needs a key). See audio_tools/README.md.")
         print("  [voice] writing silent narration.mp3 of the target duration as a placeholder — replace it with real voice")
         target = args.target or (json.loads(timings_out.read_text())[-1]["end"] if timings_out.exists() else 30)
         run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",

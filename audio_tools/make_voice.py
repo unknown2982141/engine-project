@@ -54,6 +54,23 @@ def _read_text(args: argparse.Namespace) -> str:
     return " ".join(lines)
 
 
+def _proxy_from_env() -> str | None:
+    """Egress proxy from the environment, if one is configured.
+
+    aiohttp (which edge-tts uses) does not read proxy env vars on
+    its own, so without this the synthesis tries a direct
+    connection — which fails on networks that only allow egress
+    through a proxy (in this VM: direct egress is blocked, the
+    TLS handshake fails with SSL WRONG_VERSION_NUMBER). Returns
+    None when no proxy is configured; the value is never logged.
+    """
+    for name in ("HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy"):
+        value = os.environ.get(name)
+        if value:
+            return value
+    return None
+
+
 def _synthesize_edge_tts(text: str, voice_id: str, settings: dict, out: str) -> None:
     try:
         import edge_tts  # type: ignore
@@ -61,7 +78,8 @@ def _synthesize_edge_tts(text: str, voice_id: str, settings: dict, out: str) -> 
         async def _run() -> None:
             communicate = edge_tts.Communicate(
                 text, voice_id, rate=settings["rate"],
-                pitch=settings["pitch"], volume=settings["volume"])
+                pitch=settings["pitch"], volume=settings["volume"],
+                proxy=_proxy_from_env())
             await communicate.save(out)
 
         asyncio.run(_run())
@@ -71,7 +89,10 @@ def _synthesize_edge_tts(text: str, voice_id: str, settings: dict, out: str) -> 
     # Fall back to the edge-tts command-line tool.
     cmd = ["edge-tts", "--voice", voice_id, "--rate", settings["rate"],
            "--pitch", settings["pitch"], "--volume", settings["volume"],
-           "--file", out, "--text", text]
+           "--write-media", out, "--text", text]
+    proxy = _proxy_from_env()
+    if proxy:
+        cmd += ["--proxy", proxy]
     subprocess.run(cmd, check=True)
 
 
@@ -94,6 +115,21 @@ def _synthesize_kokoro(text: str, voice_id: str, settings: dict, out: str) -> No
     with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
         sf.write(tmp.name, audio, 24000)
         tmp_wav = tmp.name
+    # Optional pitch shift (settings["pitch_semitones"], default 0):
+    # ffmpeg rubberband, duration-preserving. Used by the narrator
+    # profile (af_bella +4 semitones, the closest free approximation
+    # to a young storyteller — a pitch-shifted adult female voice,
+    # NOT a real child voice; Kokoro ships no child voice).
+    # The shift is applied to the WAV before MP3 encoding.
+    shift = settings.get("pitch_semitones", 0) or 0
+    if shift:
+        shifted = tmp_wav + ".shifted.wav"
+        factor = 2 ** (float(shift) / 12.0)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", tmp_wav,
+                        "-af", f"rubberband=pitch={factor:.4f}",
+                        shifted], check=True)
+        os.unlink(tmp_wav)
+        tmp_wav = shifted
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", tmp_wav,
                     "-codec:a", "libmp3lame", "-b:a", "128k", out], check=True)
     os.unlink(tmp_wav)

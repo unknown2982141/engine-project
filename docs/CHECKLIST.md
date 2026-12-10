@@ -233,6 +233,34 @@ what failed, and what is next.**
 
 ---
 
+## Gate 14 — Opus-5.5 evidence bar (measurable; see `QUALITY.md` §14)
+
+A Short is **not finished** until every item below passes with
+evidence from the current run — a file, a command, a frame
+number. A number copied from an earlier report is not
+evidence; re-measure it.
+
+| # | Check | Critical? | Result | Evidence |
+| --- | --- | --- | --- | --- |
+| 14.1 | `python3 setup_check.py` on a clean checkout: exit 0, `READY` | Yes | | Command + output |
+| 14.2 | `python3 make_video.py demo`: wall < 2 min, exit 0, 314 frames, 1080×1920/24fps MP4, QA 0 errors | Yes | | Wall time, exit code, `ffprobe` of `out.mp4` |
+| 14.3 | Red Button full render, high profile: all 1861 frames complete, no OOM kill, max RSS < 1 GB | Yes | | Render log tail, frame count, max RSS |
+| 14.4 | Stitched MP4: 1080×1920/24fps, 77.56 s ± 0.1 s, plays; not silent when narration exists | Yes | | `ffprobe`, file size |
+| 14.5 | Lint on the shipped plan: 0 errors; every warning listed, each fixed or logged with a reason | Yes | | Lint output, warning list |
+| 14.6 | Asset Gate on the shipped plan: verdict `pass`, 0 blocking misses; advisories listed by name | Yes | | Gate output, item count |
+| 14.7 | QA on the rendered frames: 0 errors; every frozen-run warning named with frame range and justified | Yes | | QA report JSON |
+| 14.8 | Captions never cover a face: 0 lint `caption band overlaps a head` warnings, and no inspected frame shows a caption over a face | Yes | | Lint output + frame table |
+| 14.9 | No floating characters: feet/shoes on the ground in every inspected frame where feet should show | Yes | | Frame table |
+| 14.10 | No unprojectable heads: 0 lint `head cannot be projected` errors | Yes | | Lint output |
+| 14.11 | Crowd count honest: rendered count equals the spoken count, OR the cap is logged in the run output and stated in the QA report (e.g. "200 spoken, 40 visible, cap `--crowd-max 40`") | Yes | | Render log line + QA report |
+| 14.12 | Prop states change on the word: every line naming a prop-state change has a matching `propStates` entry, and the rendered frames show the change | Yes | | Plan grep + frame table |
+| 14.13 | No placeholder presented as finished: placeholder/silent narration or synth bed is labelled placeholder in every report; the Short is not called "finished" while it uses one | Yes | | Audio inventory |
+| 14.14 | Frame inspection: ≥ 10 frames watched across demo + pilot, including crowd, Mia on the bench, the stranger, and the red-sky finale; every defect listed with a frame number | Yes | | Frame-inspection table |
+| 14.15 | No "perfect" / "100% better" claim unless 14.1–14.14 all pass AND the full final render was watched frame by frame at the cuts | Yes | | Verdict line |
+| 14.16 | Every number in the QA report cites the file and command that produced it, with the date; unverified numbers (render samples 16 vs 64; SensBlox earnings $14–17K/month) are marked UNVERIFIED, never stated as fact | Yes | | QA report citations |
+
+---
+
 ## Fail log
 
 Use this table for every failure, so the same failure is not

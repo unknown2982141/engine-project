@@ -1,0 +1,9 @@
+{
+  "file": "timings.json",
+  "method": "ESTIMATED",
+  "model": "pacing model, 205 wpm (word length + sentence/comma pauses, scaled to word count / wpm)",
+  "source": "audio_tools/narrate.py estimate_timings \u2014 NOT measured from audio",
+  "words": 6,
+  "duration_s": 1.756,
+  "warning": "ESTIMATED timings \u2014 captions cut on them will drift from a real voice. Replace with real Whisper word alignment (or edge-tts WordBoundary events) on the real narration before the final render."
+}

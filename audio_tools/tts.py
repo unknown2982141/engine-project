@@ -50,7 +50,7 @@ class VoiceChoice:
 # what each voice is meant to sound like.
 DEFAULT_VOICES = {
     Provider.EDGE_TTS: "en-US-ChristopherNeural",
-    Provider.KOKORO: "am_adam",
+    Provider.KOKORO: "af_bella",
     Provider.ELEVENLABS: "11v3-young-boy",  # placeholder id: set a real
     # ElevenLabs voice id in voice.py / keys.env; see voice.py.
 }

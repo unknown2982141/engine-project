@@ -29,8 +29,11 @@ edge-tts (free default, Microsoft voices, no account):
     Rate: +5% (matches the ElevenLabs speed 1.05); pitch: +0 Hz.
 
 Kokoro (free, offline):
-    am_adam — young adult male. Alternatives: am_michael, am_eric.
-    Speed: 1.05.
+    af_bella — young female, speed 1.2, +4 semitones rubberband pitch
+    shift (median F0 260 Hz on the Red Button sample, 2026-12-10).
+    Previous default am_adam (young adult male, median F0 133 Hz) is
+    kept as the backup narration at audio/narration-am_adam-20261210.mp3.
+    Alternatives: am_michael, am_eric (the Stranger's dialogue voice).
 
 Usage:
     from voice import narrator_profile
@@ -59,8 +62,13 @@ Per-character dialogue voices (bungrahman idea, our own profiles):
     voice plus a faster, higher read, the Stranger's is a slower,
     lower read. Never claim the dialogue was voiced by distinct
     actors. make_voice.py / narrate.py still synthesize narration
-    only; the profiles below are the table a dialogue step calls —
-    wiring dialogue synthesis to them is still to do.
+    only; the profiles below are the table a dialogue step calls.
+    For Red Button, the Stranger's whisper IS wired:
+    tools/make_dialogue_narration.py synthesizes the narration in
+    the narrator voice, the Stranger's two quoted sentences in
+    am_eric (slow, quiet), and stitches them — see audio/VOICE_PLAN.md
+    for which lines are dialogue vs narration. General multi-voice
+    dialogue for other stories is still to do.
 """
 
 from __future__ import annotations
@@ -123,9 +131,19 @@ EDGE_TTS_DEFAULT = {
 }
 
 # --- Kokoro: free offline --------------------------------------------------
+# Narrator default (chosen 2026-12-10, measured — see audio/VOICE_PLAN.md):
+# af_bella at speed 1.2, pitch-shifted +4 semitones with ffmpeg rubberband
+# (duration-preserving). Median F0 260 Hz on the Red Button sample, vs
+# 133 Hz for the old am_adam narrator and 207 Hz for af_bella unshifted —
+# the closest free offline approximation to a young storyteller / child
+# voice (a 9-year-old reads ~250-280 Hz). It is a pitch-shifted
+# young-adult female voice, NOT a real child voice: Kokoro ships no
+# child voice, edge-tts's child voice is unreachable in this VM, and
+# ElevenLabs has no key configured. Never present it as ElevenLabs 11v3.
 KOKORO_DEFAULT = {
-    "speed": 1.05,
+    "speed": 1.2,
     "lang_code": "a",  # American English
+    "pitch_semitones": 4,  # rubberband pitch shift, applied by make_voice.py
 }
 
 _DEFAULTS = {
@@ -133,7 +151,10 @@ _DEFAULTS = {
                    "in ELEVENLABS_VOICE_ID; see module docstring."),
     "edge-tts": ("en-US-ChristopherNeural", "Microsoft en-US-ChristopherNeural "
                  "(young adult male, free, no account)."),
-    "kokoro": ("am_adam", "Kokoro am_adam (young adult male, free offline)."),
+    "kokoro": ("af_bella", "Kokoro af_bella (young female, free offline), "
+               "speed 1.2, +4 semitones rubberband pitch shift — closest "
+               "free approximation to a young storyteller; NOT a real "
+               "child voice (Kokoro ships none)."),
 }
 
 _SETTINGS = {
@@ -189,7 +210,7 @@ CHARACTER_PROFILES: dict[str, CharacterProfile] = {
              "in Red Button; see narrator_profile, not this row, for "
              "synthesis — this row exists only for name lookup).",
         edge_voice="en-US-ChristopherNeural",
-        rate="+5%", pitch="+0Hz", kokoro_voice="am_adam"),
+        rate="+5%", pitch="+0Hz", kokoro_voice="af_bella"),
     "Mia": CharacterProfile(
         name="Mia",
         role="Hero, 9 years old, the only kid who isn't scared of the "

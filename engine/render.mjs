@@ -37,7 +37,7 @@
 //
 // Usage:
 //   node engine/render.mjs --story <plan.json> --out <frames-dir>
-//       [--width 1080 --height 1920 --fps 24] [--crowd-max 40]
+//       [--width 1080 --height 1920 --fps 24] [--crowd-max 200]
 //       [--debug] [--check]
 //   node engine/render.mjs --story <plan.json> --check   (validate only)
 //
@@ -53,11 +53,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import {
-  buildCharacter, buildNamed, buildCharacterGroup, crowd as buildCrowd, CHARACTERS,
+  buildCharacter, buildNamed, buildCharacterGroup, crowd as buildCrowd, layoutCrowd, CHARACTERS,
 } from '../assets/characters.mjs';
 import { faceFor, isFace, drawFace, FACE_NAMES } from '../assets/faces.mjs';
-import { buildProp, buildPropGroup } from '../assets/props.mjs';
-import { getSet, getCameraPreset, CAMERA_PRESETS } from '../assets/sets.mjs';
+import { buildProp, buildPropGroup, lampFlickerFactor, lampGlowColor, PROP_STATES } from '../assets/props.mjs';
+import { getSet, getCameraPreset, CAMERA_PRESETS, CROWD, PROP_STATE_DEFAULTS } from '../assets/sets.mjs';
+import { propStateAt, cameraBreath } from '../assets/living-world.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -86,6 +87,49 @@ for (const p of ['/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf']) {
   if (CAPTION_FONT === 'sans-serif' && fs.existsSync(p)) {
     try { GlobalFonts.registerFromPath(p, 'CaptionFallback'); CAPTION_FONT = 'CaptionFallback'; } catch { /* ignore */ }
   }
+}
+// Single-letter caption font (D5): Montserrat's "I" is a plain
+// stem — at caption size it reads as a white vertical bar, not a
+// letter, and the old 1.6x horizontal stretch did not fix it
+// (measured 2026-12-10: 42 px wide at 124 px, ratio 0.34; at 1.6x
+// still a bar). DejaVu Serif Bold's "I" has top and bottom bars
+// and reads as a letter at 1.0x (58 px, ratio 0.47 — verified by
+// rendering all four variants). Bundled in fonts/ (Bitstream Vera
+// licence — see fonts/LICENSE.txt §4). System copy is the fallback.
+export let CAPTION_SERIF_AVAILABLE = false;
+for (const p of [path.join(ROOT, 'fonts', 'DejaVuSerif-Bold.ttf'), '/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf']) {
+  if (fs.existsSync(p)) {
+    try { GlobalFonts.registerFromPath(p, 'CaptionSerif'); CAPTION_SERIF_AVAILABLE = true; break; } catch { /* keep looking */ }
+  }
+}
+
+// Caption draw style for one word, from its measured width in the
+// caption font at `size` px. Returns { font, scaleX }. A one-letter
+// word whose glyph is a narrow stem (width < 0.5x the font size —
+// in practice the word "I") gets the serif font so it reads as a
+// letter; without the serif font it keeps the old 1.6x stretch.
+// Every other word draws in the caption font at 1.0x. Shared by
+// the burned-in render, engine/captions.mjs and the lint check, so
+// all three agree on what a caption looks like.
+// The width/ratio bar is 0.40: a rendered single-letter caption
+// narrower than that is a bar, not a letter (lint errors below it).
+export const CAPTION_MIN_WIDTH_RATIO = 0.4;
+export function captionStyleFor(word, widthPx, sizePx) {
+  const letters = String(word || '').replace(/[^A-Za-z0-9]/g, '');
+  if (letters.length === 1 && widthPx < 0.5 * sizePx) {
+    if (CAPTION_SERIF_AVAILABLE) return { font: 'CaptionSerif', scaleX: 1 };
+    return { font: CAPTION_FONT, scaleX: 1.6 };
+  }
+  return { font: CAPTION_FONT, scaleX: 1 };
+}
+
+// Shared caption measurement, so lint measures words with the same
+// fonts as the render instead of guessing widths.
+const _measureCanvas = createCanvas(16, 16);
+const _measureCtx = _measureCanvas.getContext('2d');
+export function measureCaptionWord(word, sizePx, font = CAPTION_FONT) {
+  _measureCtx.font = `800 ${sizePx}px ${font}, sans-serif`;
+  return _measureCtx.measureText(word).width;
 }
 
 // ---------------------------------------------------------------------------
@@ -125,7 +169,7 @@ function parseArgs(argv) {
 function usage() {
   console.log(`Usage:
   node engine/render.mjs --story <plan.json> --out <frames-dir>
-      [--width 1080 --height 1920 --fps 24] [--crowd-max 40] [--debug]
+      [--width 1080 --height 1920 --fps 24] [--crowd-max 200] [--debug]
       [--profile draft|standard|high|ultra] [--supersample 1.5]
       [--until <seconds>] [--gate <clip-dir>]
   node engine/render.mjs --story <plan.json> --check`);
@@ -175,6 +219,35 @@ export function parseWhoStandsWhere(text, plan) {
     }
   }
   return { characters, crowd };
+}
+
+// ---------------------------------------------------------------------------
+// Prop states — the world remembers (HIDUP rule 6).
+//
+// Plan-level resolver: set default (PROP_STATE_DEFAULTS in
+// assets/sets.mjs) -> the sentence's own `propStates` (the plan is
+// the story's memory: a stopped fountain stays stopped because
+// every later sentence carries it, see tools/convert_red_button.py).
+// The per-line living-world rule (assets/living-world.mjs
+// propStateAt: clock hands, fountain/wind/birds by line) is folded
+// in separately by resolveScenePropStates below, which is what
+// buildSentenceScene uses; this resolver stays story-agnostic.
+// Values: see PROP_STATES in assets/props.mjs.
+// ---------------------------------------------------------------------------
+export function resolvePropStates(sentence) {
+  const defaults = PROP_STATE_DEFAULTS[sentence.set] || {};
+  return { ...defaults, ...(sentence.propStates || {}) };
+}
+
+// The set a sentence renders under. `propStates.sky === 'red'`
+// re-lights the whole square under the red-sky setup (same props,
+// red-sky lights/ground/sky) — a lighting change on the word,
+// not a filter added after the render. Any other sky value keeps
+// the sentence's own set.
+export function effectiveSet(sentence) {
+  const states = resolvePropStates(sentence);
+  if (states.sky === 'red' && sentence.set !== 'town-square-red-sky') return getSet('town-square-red-sky');
+  return getSet(sentence.set);
 }
 
 export function normalisePlan(raw) {
@@ -253,11 +326,21 @@ export function validatePlan(plan) {
     if (s.words && Math.abs(s.words.length - textWords) > 0) {
       warnings.push(`${label}: ${s.words.length} timed words vs ${textWords} words in text`);
     }
+    // Prop states: an unknown key or value is a typo that would
+    // silently do nothing — fail loudly instead.
+    for (const [k, v] of Object.entries(s.propStates || {})) {
+      if (!PROP_STATES[k]) warnings.push(`${label}: unknown prop state '${k}' (ignored — see PROP_STATES in assets/props.mjs)`);
+      else if (!PROP_STATES[k].includes(v)) errors.push(`${label}: prop state ${k}='${v}' is not one of ${PROP_STATES[k].join(', ')}`);
+    }
   }
   // Contiguity: gaps hold the previous shot, overlaps cut early — warn either way.
+  // Only gaps over 0.25 s warn: a shorter hold is a normal breath
+  // pause between script lines (the Red Button timings put ~0.19 s
+  // between lines), and warning on every one drowned the real
+  // warnings. The error threshold for a pause is 1.0 s (lint).
   const sorted = [...plan.sentences].sort((a, b) => a.start - b.start);
   for (let i = 1; i < sorted.length; i++) {
-    if (sorted[i].start > sorted[i - 1].end + 0.001) {
+    if (sorted[i].start > sorted[i - 1].end + 0.25) {
       warnings.push(`gap ${(sorted[i].start - sorted[i - 1].end).toFixed(2)}s between sentences ${sorted[i - 1].id} and ${sorted[i].id} (previous shot holds)`);
     }
     if (sorted[i].start < sorted[i - 1].end - 0.001) {
@@ -381,11 +464,40 @@ export function mapAction(action) {
 // crowd sentence — a 63-shot plan has 35 crowd shots.
 const notedCrowdCaps = new Set();
 
+// Effective prop state for this sentence: set default ->
+// living-world propStateAt(line) -> sentence propStates.
+// A state the story sets (fountain stops, sky turns red) stays
+// set afterwards — props remember their state across beats
+// (HIDUP rule 6). Stored on the scene for poseScene/renderFrame.
+// Named resolveScenePropStates (not resolvePropStates) because
+// the exported resolvePropStates(sentence) above is the
+// plan+defaults-only resolver used by effectiveSet; this one
+// additionally folds in the per-line living-world rule (clock
+// hands, fountain/wind/birds by line) and the set object.
+function resolveScenePropStates(sentence, set) {
+  const line = sentence.line ?? sentence.id ?? 1;
+  const fromWorld = propStateAt(set.id, line);
+  const merged = {
+    ...(PROP_STATE_DEFAULTS[set.id] || {}),
+    fountain: fromWorld.fountain,
+    lights: fromWorld.lights,
+    sky: fromWorld.sky,
+    wind: fromWorld.wind,
+    birds: fromWorld.birds,
+    clockHour: fromWorld.clockHour,
+    clockMinute: fromWorld.clockMinute,
+    ...(sentence.propStates || {}),
+  };
+  return merged;
+}
+
 function buildSentenceScene(plan, sentence, opts) {
   const set = getSet(sentence.set);
   const scene = new THREE.Scene();
   scene.userData.set = set;
   scene.userData.sentence = sentence;
+  scene.userData.propStates = resolveScenePropStates(sentence, set);
+  const propStates = scene.userData.propStates;
 
   // Real three.js lights (they drive the shading step below).
   for (const l of set.lights || []) {
@@ -418,16 +530,34 @@ function buildSentenceScene(plan, sentence, opts) {
 
   // Set props (same placements in every mood — the button is
   // always at (0,0,0); only the lighting changes). Prop-state
-  // continuity: the fountain runs iff the set says so, and a
+  // continuity: the fountain runs iff the effective state says
+  // so (set default -> line -> sentence propStates), the clock
+  // hands move forward only (5:55 -> 5:59 -> 6:00), and a
   // pressed button stays pressed (see sentence.propStates).
+  let lampIndex = 0;
   for (const placement of set.props || []) {
     try {
       const opts = { ...(placement.opts || {}) };
-      if (placement.prop === 'fountain') opts.running = set.fountainRunning !== false;
+      if (placement.prop === 'fountain') opts.running = propStates.fountain !== 'stopped';
+      if (placement.prop === 'clock-tower') { opts.hour = propStates.clockHour; opts.minute = propStates.clockMinute; }
       const spec = buildProp(placement.prop, opts);
       const group = buildPropGroup(THREE, spec);
       group.position.set(...(placement.position || [0, 0, 0]));
       group.rotation.y = placement.rotationY || 0;
+      if (placement.prop === 'street-lamp') {
+        // Each lamp's glow sphere gets its own material instance
+        // (buildPropGroup builds fresh materials per prop), so
+        // poseScene can dim one lamp at a time for the flicker
+        // without dimming the others or the house windows.
+        group.traverse((m) => {
+          if (m.isMesh && meshColor(m) === '#ffe9a8') group.userData.glowMesh = m;
+        });
+        group.userData.lampIndex = lampIndex++;
+      }
+      if (placement.prop === 'bird') {
+        group.userData.basePosition = group.position.clone();
+        group.userData.birdSeed = Math.abs(Math.sin(group.position.x * 12.9 + group.position.z * 78.2)) * 20;
+      }
       if (sentence.propStates?.button === 'pressed' && placement.prop === 'red-button-pole') {
         // The dome sinks: every red button mesh drops 0.1m.
         group.traverse((m) => {
@@ -472,9 +602,12 @@ function buildSentenceScene(plan, sentence, opts) {
     placeCharacter(spec, c);
   }
   if (sentence.crowd && (sentence.crowd.count || 0) > 0) {
-    const max = opts.crowdMax ?? 40;
+    // Cap: assets/sets.mjs CROWD (default 200, hard cap 200).
+    // --crowd-max overrides the default per run but never exceeds
+    // the hard cap — the square only holds 200 in the layout arc.
+    const max = Math.min(opts.crowdMax ?? CROWD.defaultMax, CROWD.maxVisible);
     const count = Math.min(sentence.crowd.count, max);
-    const variants = buildCrowd(12);
+    const variants = buildCrowd(CROWD.variants);
     // A hero standing in front of the crowd arc (Mia walking to
     // the button) has the arc's centre members directly behind her
     // head from a south camera, and their faces tile over hers.
@@ -484,24 +617,41 @@ function buildSentenceScene(plan, sentence, opts) {
     const lanePresets = ['low', 'close', 'closeHands', 'medium'];
     const heroPos = lanePresets.includes(sentence.camera?.preset)
       ? (sentence.characters || [])[0]?.position : null;
-    for (let i = 0; i < count; i++) {
-      const row = Math.floor(i / 10);
-      const col = i % 10;
-      const angle = -0.9 + (col / 9) * 1.8; // arc facing the button
-      const radius = 3.2 + row * 1.2;
-      const x = Math.sin(angle) * radius;
-      const z = -Math.cos(angle) * radius * 0.55 + 1.2;
+    // The fountainClose camera sits 7 m south of the fountain
+    // looking north, and the crowd arc passes right across that
+    // sightline: in a fountainClose shot the fountain hid behind
+    // a wall of people (measured 2026-12-10: frame 1335 showed
+    // crowd faces and a house roof, no fountain at all). Keep a
+    // 1.3 m corridor clear on the camera–fountain axis, only in
+    // fountainClose shots — the same lane idea as the hero lane.
+    const fountainSpot = (set.props || []).find((p) => p.prop === 'fountain');
+    const fountainClose = (sentence.camera?.preset) === 'fountainClose' && fountainSpot;
+    // Shoulder-to-shoulder arc (assets/characters.mjs
+    // layoutCrowd): rows grow with the radius, so 200 people fit
+    // on the square instead of needing 20 rows out past the tower.
+    const spots = layoutCrowd(count);
+    let placed = 0;
+    for (let i = 0; i < spots.length; i++) {
+      const { position: [x, , z], rotationY } = spots[i];
       if (heroPos && Math.abs(x - heroPos[0]) < 1.0 && z < heroPos[2]) continue;
+      if (fountainClose && Math.abs(x - fountainSpot.position[0]) < 1.3
+        && z > fountainSpot.position[2] - 0.5 && z < fountainSpot.position[2] + 4.5) continue;
       const spec = variants[i % variants.length];
       const g = placeCharacter(spec, {
-        position: [x, 0, z], rotationY: Math.atan2(-x, 2 - z),
+        position: [x, 0, z], rotationY,
       });
       g.userData.crowdFace = sentence.crowd.face || 'worried';
       g.userData.crowdIndex = i;
+      placed++;
     }
+    // Exact counts, on the scene for analyseShot / the manifest:
+    // spoken = what the story says, rendered = members actually
+    // placed (lane skips in person shots remove a few), cap = the
+    // --crowd-max / CROWD cap in force.
+    scene.userData.crowd = { spoken: sentence.crowd.count, rendered: placed, cap: max };
     if (sentence.crowd.count > max && !notedCrowdCaps.has(`${sentence.crowd.count}>${max}`)) {
       notedCrowdCaps.add(`${sentence.crowd.count}>${max}`);
-      console.log(`  [note] crowd ${sentence.crowd.count} in story, rendering ${max} visible (cap --crowd-max)`);
+      console.log(`  [note] crowd ${sentence.crowd.count} in story, rendering ${placed} placed (cap ${max})`);
     }
   }
   return scene;
@@ -537,7 +687,7 @@ function applyPose(entry, t, sentence) {
   };
   const actionText = String(placement.action || sentence.action || 'idle').toLowerCase();
   const action = mapAction(placement.action || sentence.action || 'idle');
-  const bob = Math.sin(phase * 2.2) * 0.012; // idle breathing
+  const bob = Math.sin(phase * 2.2) * 0.02; // idle breathing (was 0.012 — too small to read as motion between word changes; see the frozen-shot note at the breathing camera)
   // Sitting: hips rest on the seat (top y = 0.49), so the drop is
   // hip height minus seat height — proportional to the character.
   // The old fixed -0.32 sank Mia (hip 0.43 m) 0.32 m into the
@@ -578,8 +728,17 @@ function applyPose(entry, t, sentence) {
   } else if (action === 'sit') {
     sitBody();
   } else if (action === 'reach') {
+    // Reach for the button, not at the viewer: the character
+    // faces the camera (south) and the button stands to their
+    // right (west), so the right arm raises sideways-up toward
+    // it (rotation.z, like the wave/gasp sideways raises — the
+    // sign is load-bearing: -1.9 points the hand west-up at the
+    // button, +1.9 points it east-up away from it, verified by
+    // rendering both, 2026-12-10). The old rotation.x = -1.5
+    // swung the arm straight at the camera and foreshortened it
+    // to a stub — the reach never read (shot 60, 2026-12-10).
     const arm = mesh('rightArm');
-    if (arm) { arm.rotation.x = -1.5; pivotArm(arm); }
+    if (arm) { arm.rotation.z = -1.9; arm.rotation.x = -0.2; pivotArm(arm); }
     group.position.y = bob;
   } else if (action === 'kneel') {
     group.scale.y = 0.68;
@@ -627,9 +786,38 @@ export function poseScene(scene, sentence, t) {
     }
     entry.group.userData.currentFace = face;
   }
+  const propStates = scene.userData.propStates || {};
   scene.traverse((obj) => {
-    if (obj.isGroup && obj.userData.propSpec?.name === 'tree') {
-      obj.rotation.z = Math.sin(t * 0.8 + obj.position.x) * 0.02; // wind
+    if (!obj.isGroup) return;
+    const propName = obj.userData.propSpec?.name;
+    if (propName === 'tree') {
+      // Wind: trees sway ±2° while it blows, and go dead still
+      // when the story says the wind stops (line 22).
+      obj.rotation.z = propStates.wind === 'stopped' ? 0 : Math.sin(t * 0.8 + obj.position.x) * 0.02;
+    } else if (propName === 'bird') {
+      // Birds drift across the sky as a slow oscillation (±3.5 m
+      // around their placed centre, 0.15 rad/s, seeded phase) —
+      // never a sawtooth loop: a 20 m loop walks a bird out of
+      // the 9:16 frame within a second and teleports it back.
+      // When the story says the birds stop they hang frozen
+      // mid-air. Night/red-sky sets have no birds at all — they
+      // are gone, not frozen.
+      if (propStates.birds === 'stopped') {
+        obj.position.x = obj.userData.basePosition.x;
+      } else {
+        obj.position.x = obj.userData.basePosition.x
+          + Math.sin(t * 0.15 + (obj.userData.birdSeed || 0)) * 3.5;
+      }
+    } else if (propName === 'street-lamp' && obj.userData.glowMesh) {
+      // Lights: on, off, or flicker — one street at a time.
+      // Each lamp's glow material is its own instance (see
+      // buildSentenceScene), so dimming one never dims the others.
+      let factor = 1;
+      if (propStates.lights === 'off') factor = 0;
+      else if (propStates.lights === 'flicker') {
+        factor = lampFlickerFactor(obj.userData.lampIndex || 0, t, sentence.start);
+      }
+      obj.userData.glowMesh.material.color.set(lampGlowColor(factor));
     }
   });
   scene.updateMatrixWorld(true);
@@ -647,7 +835,16 @@ const MIN_STANDOFF = {
   // Measured to the head centre; the face plane sits ~0.2 m
   // closer, so 1.9 m keeps even the tallest head (0.42 m) under
   // lint's 60%-of-frame error at a 50 mm lens.
-  close: 1.9, closeHands: 1.9, medium: 2.3, low: 4.0, // low is 4.0 so a crowd standing behind the hero reads as a crowd, not a wall of giant faces looming over her head
+  close: 1.9, medium: 2.3, low: 4.0, // low is 4.0 so a crowd standing behind the hero reads as a crowd, not a wall of giant faces looming over her head
+  // closeHands aims at the hands, not the head: at 50 mm the
+  // horizontal coverage is ~0.27 m per metre of distance, and
+  // both gloves (outer edge at ±0.49 m for an adult) need ~1.3 m
+  // of coverage for a comfortable margin, so 4.8 m. At 1.9 m the
+  // hands sat below the frame (shot 11: the mayor's face and a
+  // sliver of glove at the bottom edge); at 3.3 m they were
+  // clipped at the frame edges; at 4.3 m with the old sideways
+  // preset they still touched the edges (2026-12-10).
+  closeHands: 4.8,
   // `signClose` must fit the whole 1.35 m board in a 9:16 frame:
   // at a 50 mm lens the horizontal coverage is only
   // 2 * dist * tan(13.5°) * 9/16 ≈ 0.27 * dist, so 3.6 m showed
@@ -660,9 +857,15 @@ const MIN_STANDOFF = {
 function personSubject(entry, presetName) {
   const headTop = entry.spec.anchors?.headTop || 1.7;
   const p = entry.group.position;
-  // `low` frames the whole body from the feet up; every other
+  // `low` frames the whole body from the feet up; `closeHands`
+  // frames the hands — the gloves, the reaching hand. Aiming at
+  // the head (the old behaviour) put the hands below the frame:
+  // shot 11 was a close-up of the mayor's worried face with a
+  // sliver of glove at the bottom edge (2026-12-10). Every other
   // person preset frames the head.
-  const y = presetName === 'low' ? Math.max(0.5, headTop * 0.45) : headTop * 0.82;
+  const y = presetName === 'low' ? Math.max(0.5, headTop * 0.45)
+    : presetName === 'closeHands' ? (entry.spec.anchors?.handY ?? headTop * 0.5)
+    : headTop * 0.82;
   return { pos: [p.x, y, p.z], minDist: MIN_STANDOFF[presetName] || 2.0, person: true };
 }
 function placeSubject(setId, presetName) {
@@ -731,17 +934,30 @@ export function setupShotCamera(scene, sentence, t, W, H) {
   // both fit (QA: the stranger's medium had Mia half out of
   // frame — 1.23 m of horizontal coverage for two people 0.7 m
   // apart). Close-ups stay on the subject; medium is the
-  // two-shot size.
+  // two-shot size. The pull-back is sized on BOTH axes: the old
+  // width-only formula (spread + 0.9) left the 1.9 m stranger
+  // filling ~67% of frame height as a near-black slab while Mia
+  // (1.2 m) was dwarfed (S53, 2026-12-10). The taller body must
+  // also fit inside ~58% of frame height, so the distance is the
+  // larger of the width need and the height need. A kneeling
+  // character counts at 0.68x height (the kneel pose's scale.y).
   let twoShot = null;
   if (subject && subject.person && presetName === 'medium' && subjectEntry) {
     const other = scene.userData.characters.find((e) => e.group.userData.crowdFace === undefined && e !== subjectEntry);
     if (other) {
       const s2 = personSubject(other, presetName);
       const spread = Math.hypot(s2.pos[0] - subject.pos[0], s2.pos[2] - subject.pos[2]);
-      const need = (spread + 0.9) / (2 * Math.tan((fov * Math.PI) / 360) * (W / H));
+      const needW = (spread + 0.9) / (2 * Math.tan((fov * Math.PI) / 360) * (W / H));
+      const effH = (e) => {
+        const h = e.spec.anchors?.headTop || 1.7;
+        const act = mapAction(e.placement.action || '');
+        return act === 'kneel' ? h * 0.68 : h;
+      };
+      const tallerH = Math.max(effH(subjectEntry), effH(other));
+      const needH = (tallerH / 0.58) / (2 * Math.tan((fov * Math.PI) / 360));
       twoShot = {
         pos: [(subject.pos[0] + s2.pos[0]) / 2, (subject.pos[1] + s2.pos[1]) / 2, (subject.pos[2] + s2.pos[2]) / 2],
-        minDist: need,
+        minDist: Math.max(needW, needH),
       };
     }
   }
@@ -797,8 +1013,16 @@ export function setupShotCamera(scene, sentence, t, W, H) {
     }
   }
   if (camPos[1] < 0.3) camPos[1] = 0.3; // never under the floor
-  camPos[0] += Math.sin(t * 1.1) * 0.03; // breathing camera
-  camPos[1] += Math.sin(t * 0.9 + 1) * 0.02;
+  // HIDUP breathing camera (assets/living-world.mjs cameraBreath):
+  // ±0.10 m lateral / ±0.05 m vertical. The old inline ±0.03 m was
+  // too small to register on QA's 54x96 downsampled frozen check —
+  // measured 2026-12-10, the 0.5 s lag diff between word changes
+  // was 0.26-0.29, under the 0.5 threshold, so static wide shots
+  // read as frozen. ±0.10 m moves ~15 px at 1080x1920 over 0.5 s:
+  // a gentle handheld feel, not a shake.
+  const breath = cameraBreath(t);
+  camPos[0] += breath.x;
+  camPos[1] += breath.y;
   camera.position.set(...camPos);
   camera.lookAt(new THREE.Vector3(...target));
   camera.updateMatrixWorld(true);
@@ -887,8 +1111,40 @@ function projectPoint(v3, camera, W, H) {
   return { x: ((ndc.x + 1) / 2) * W, y: ((1 - ndc.y) / 2) * H, depth: -cs.z };
 }
 
-function drawSky(ctx, set, W, H, t) {
-  const mood = set.mood || 'day';
+// Clip a polygon (view-space points, z negative in front) to the
+// near plane, Sutherland–Hodgman. Without this, any polygon with
+// a corner behind the camera was dropped whole — and the 28 m
+// ground box straddles every camera, so the ground NEVER rendered
+// and every character's feet stood on sky (measured 2026-12-10:
+// the wide frame's lower half is sky gradient, not stone).
+// Clipping keeps the in-front part of the polygon.
+function clipNearPlane(pts, near = 0.1) {
+  const out = [];
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i], b = pts[(i + 1) % pts.length];
+    const aIn = a.z <= -near, bIn = b.z <= -near;
+    if (aIn) out.push(a);
+    if (aIn !== bIn) {
+      const k = (-near - a.z) / (b.z - a.z);
+      out.push(new THREE.Vector3(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, -near));
+    }
+  }
+  return out;
+}
+
+// Project a view-space point (already through matrixWorldInverse).
+function projectViewPoint(v3, camera, W, H) {
+  if (v3.z > -0.05) return null; // behind the camera
+  const ndc = v3.clone().applyMatrix4(camera.projectionMatrix);
+  return { x: ((ndc.x + 1) / 2) * W, y: ((1 - ndc.y) / 2) * H, depth: -v3.z };
+}
+
+function drawSky(ctx, set, W, H, t, moodOverride) {
+  // The sky turns red on Mia reaching out (line 29): the sentence
+  // propStates.sky drives the sky colour, so the red sky is a
+  // world state, not a filter. 'red' is the prop-state name for
+  // the 'red-sky' set mood.
+  const mood = moodOverride === 'red' ? 'red-sky' : moodOverride || set.mood || 'day';
   let top, bottom;
   if (mood === 'night') { top = '#0d1526'; bottom = '#27355c'; }
   else if (mood === 'red-sky') { top = '#b01a1a'; bottom = '#ff8a5c'; }
@@ -909,7 +1165,9 @@ function drawSky(ctx, set, W, H, t) {
     }
     ctx.globalAlpha = 1;
     ctx.fillStyle = '#f4ead0';
-    ctx.beginPath(); ctx.arc(W * 0.8, H * 0.12, 46, 0, Math.PI * 2); ctx.fill();
+    // Moon at H*0.09 (not 0.12): the house roof at [9,0,-6] cuts the
+    // moon in fountainClose when it sits lower (final-render f1234).
+    ctx.beginPath(); ctx.arc(W * 0.8, H * 0.09, 46, 0, Math.PI * 2); ctx.fill();
   } else if (mood === 'day') {
     ctx.fillStyle = '#fff6c8';
     ctx.beginPath(); ctx.arc(W * 0.78, H * 0.11, 52, 0, Math.PI * 2); ctx.fill();
@@ -969,7 +1227,6 @@ function renderFrame(plan, sceneCache, sentence, t, W, H, opts = {}) {
   // at frame 1624. Reusing one canvas makes long renders flat.
   const canvas = opts.canvas || createCanvas(W, H);
   const ctx = canvas.getContext('2d');
-  drawSky(ctx, set, W, H, t);
 
   let scene = sceneCache.get(sentence.id ?? sentence.start);
   if (!scene) {
@@ -977,12 +1234,20 @@ function renderFrame(plan, sceneCache, sentence, t, W, H, opts = {}) {
     sceneCache.set(sentence.id ?? sentence.start, scene);
   }
   poseScene(scene, sentence, t); // poses, faces, HIDUP motion
+  // The sky is drawn first (background), but its colour comes
+  // from the scene's prop state — so the scene is built and
+  // posed before the sky is painted, not after.
+  drawSky(ctx, set, W, H, t, scene.userData.propStates?.sky);
   const { camera } = setupShotCamera(scene, sentence, t, W, H);
 
   // Lighting for the shading step (from the set's real lights).
+  // The effective mood follows the prop state (red sky), not just
+  // the set id, so a sky override re-lights the shading too.
+  const effMood = scene.userData.propStates?.sky === 'red' ? 'red-sky'
+    : scene.userData.propStates?.sky || set.mood;
   const sunDir = scene.userData.sunDir || new THREE.Vector3(0.4, 0.8, 0.3).normalize();
   const sunI = scene.userData.sunIntensity ?? 1.2;
-  const ambient = set.mood === 'night' ? 0.42 : set.mood === 'red-sky' ? 0.55 : 0.62;
+  const ambient = effMood === 'night' ? 0.42 : effMood === 'red-sky' ? 0.55 : 0.62;
   const camPosV = camera.position.clone();
 
   // Collect drawable polygons + ellipses.
@@ -995,14 +1260,25 @@ function renderFrame(plan, sceneCache, sentence, t, W, H, opts = {}) {
     const isCharPart = !!obj.parent?.userData?.characterSpec;
     for (const poly of polys) {
       const world = poly.pts.map(([x, y, z]) => tmp.set(x, y, z).clone().applyMatrix4(obj.matrixWorld));
-      const proj = world.map((v) => projectPoint(v, camera, W, H));
-      if (proj.some((p) => !p)) continue;
       // Backface cull: skip faces pointing away from the camera.
       const a = world[0], b = world[1], c = world[2];
       const n = new THREE.Vector3().subVectors(b, a).cross(new THREE.Vector3().subVectors(c, a)).normalize();
       const centre = world.reduce((s, v) => s.add(v), new THREE.Vector3()).multiplyScalar(1 / world.length);
       if (n.dot(new THREE.Vector3().subVectors(camPosV, centre)) <= 0.01) continue;
-      const depth = proj.reduce((s, p) => s + p.depth, 0) / proj.length;
+      // Clip to the near plane instead of dropping the polygon
+      // when a corner is behind the camera (see clipNearPlane).
+      const view = world.map((v) => v.clone().applyMatrix4(camera.matrixWorldInverse));
+      const clipped = clipNearPlane(view);
+      if (clipped.length < 3) continue;
+      const proj = clipped.map((v) => projectViewPoint(v, camera, W, H));
+      if (proj.some((p) => !p)) continue;
+      // Depth: the FARTHEST projected point. The old average
+      // depth made the ground plane (spanning 0.1–24 m) sort in
+      // front of distant characters standing on it and paint over
+      // their legs; the farthest point sorts the ground behind
+      // everything standing on it — the correct painter's order
+      // for a floor.
+      const depth = Math.max(...proj.map((p) => p.depth));
       const lambert = Math.max(0, n.dot(sunDir));
       let factor = ambient + (sunI * 0.45) * lambert;
       if (isCharPart) factor += 0.10; // the warm light per character
@@ -1018,7 +1294,7 @@ function renderFrame(plan, sceneCache, sentence, t, W, H, opts = {}) {
         factor *= 1 + (h - 0.5) * 0.08;
         if (n.y < -0.2) bounceTint = set.ground.color;
       }
-      items.push({ kind: 'poly', pts: proj, color, factor, depth, warm: set.mood === 'day' ? 1 : 0, bounceTint });
+      items.push({ kind: 'poly', pts: proj, color, factor, depth, warm: effMood === 'day' ? 1 : 0, bounceTint });
     }
     for (const el of ellipses) {
       const centreW = tmp.set(...el.center).clone().applyMatrix4(obj.matrixWorld);
@@ -1059,8 +1335,7 @@ function renderFrame(plan, sceneCache, sentence, t, W, H, opts = {}) {
   // Faces are drawn far -> near by head depth: without the sort,
   // a crowd member standing behind the hero painted their face
   // OVER the hero's (the face pass used build order, not depth).
-  const faceDraws = [];
-  for (const entry of scene.userData.characters) {
+  const faceDraws = [];  for (const entry of scene.userData.characters) {
     const head = entry.group.getObjectByName('head');
     if (!head) continue;
     const spec = entry.spec;
@@ -1082,8 +1357,42 @@ function renderFrame(plan, sceneCache, sentence, t, W, H, opts = {}) {
       quad: proj,
     });
   }
+  // Occluders for the face pass: the face canvases are opaque
+  // skin-coloured quads drawn after the 3D paint, so a face whose
+  // head sits behind a nearer prop paints OVER that prop — the
+  // final wide (shot 63) showed crowd faces over the sign board
+  // and the sign text over those faces (2026-12-10). Each prop's
+  // projected bounding box + depth is cheap (~10 props); a face
+  // whose centre falls inside a nearer prop's box is skipped.
+  // The depth test keeps far props (tower, houses) from hiding
+  // faces, and the box test only fires where the prop actually
+  // covers the face — the bench's box tops out below head
+  // height, the lamps and pole are thin, so they rarely hide one.
+  const faceOccluders = [];
+  scene.traverse((obj) => {
+    if (!obj.isGroup || !obj.userData.propSpec) return;
+    const box = new THREE.Box3().setFromObject(obj);
+    if (box.isEmpty()) return;
+    const corners = [];
+    for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {
+      corners.push(projectPoint(new THREE.Vector3(x, y, z), camera, W, H));
+    }
+    if (corners.some((p) => !p)) return;
+    const centre = new THREE.Vector3();
+    box.getCenter(centre);
+    faceOccluders.push({
+      depth: centre.distanceTo(camPosV),
+      x0: Math.min(...corners.map((p) => p.x)), x1: Math.max(...corners.map((p) => p.x)),
+      y0: Math.min(...corners.map((p) => p.y)), y1: Math.max(...corners.map((p) => p.y)),
+    });
+  });
   faceDraws.sort((a, b) => b.depth - a.depth);
-  for (const f of faceDraws) drawImageOnQuad(ctx, f.img, f.quad);
+  for (const f of faceDraws) {
+    const cx = (f.quad[0].x + f.quad[1].x + f.quad[2].x) / 3;
+    const cy = (f.quad[0].y + f.quad[1].y + f.quad[2].y) / 3;
+    if (faceOccluders.some((o) => o.depth < f.depth - 0.05 && cx > o.x0 && cx < o.x1 && cy > o.y0 && cy < o.y1)) continue;
+    drawImageOnQuad(ctx, f.img, f.quad);
+  }
   // Sign boards: draw the rule text on the white board face.
   scene.traverse((obj) => {
     if (!obj.isGroup || obj.userData.propSpec?.name !== 'sign') return;
@@ -1100,6 +1409,27 @@ function renderFrame(plan, sceneCache, sentence, t, W, H, opts = {}) {
     const cx = (proj[0].x + proj[1].x + proj[2].x) / 3 + (proj[1].x - proj[0].x) / 6;
     const cy = (proj[0].y + proj[1].y + proj[2].y) / 3;
     const angle = Math.atan2(proj[1].y - proj[0].y, proj[1].x - proj[0].x);
+    // Occluders: characters standing between the camera and the
+    // board. The text below is drawn in 2D after the 3D paint,
+    // so without this it paints OVER anyone in front of the sign
+    // — shot 13 drew "back." across the baker's face (2026-12-10).
+    // A character occludes only if nearer than the board.
+    const boardDepth = shifted.reduce((s, v) => s + v.distanceTo(camPosV), 0) / shifted.length;
+    const occluders = [];
+    for (const entry of scene.userData.characters) {
+      const p = entry.group.position;
+      const headTop = entry.spec.anchors?.headTop || 1.7;
+      if (new THREE.Vector3(p.x, headTop * 0.5, p.z).distanceTo(camPosV) >= boardDepth - 0.05) continue;
+      const pts = [
+        [p.x - 0.35, 0, p.z], [p.x + 0.35, 0, p.z],
+        [p.x - 0.35, headTop, p.z], [p.x + 0.35, headTop, p.z],
+      ].map(([x, y, z]) => projectPoint(new THREE.Vector3(x, y, z), camera, W, H));
+      if (pts.some((q) => !q)) continue;
+      occluders.push({
+        x0: Math.min(...pts.map((q) => q.x)), x1: Math.max(...pts.map((q) => q.x)),
+        y0: Math.min(...pts.map((q) => q.y)), y1: Math.max(...pts.map((q) => q.y)),
+      });
+    }
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(angle);
@@ -1109,7 +1439,15 @@ function renderFrame(plan, sceneCache, sentence, t, W, H, opts = {}) {
     const fontSize = Math.max(8, (pxH / layout.lines.length) * 0.52);
     ctx.font = `700 ${fontSize}px ${CAPTION_FONT}, sans-serif`;
     layout.lines.forEach((line, i) => {
-      ctx.fillText(line, 0, (i - (layout.lines.length - 1) / 2) * fontSize * 1.25);
+      const ly = (i - (layout.lines.length - 1) / 2) * fontSize * 1.25;
+      // Skip a line a nearer character stands in front of — the
+      // text would paint over their face or body. (The line rect
+      // is axis-aligned in screen space; the sign is upright, so
+      // its rotation is ~0 and the approximation holds.)
+      const lw = ctx.measureText(line).width;
+      const rect = { x0: cx - lw / 2, x1: cx + lw / 2, y0: cy + ly - fontSize * 0.62, y1: cy + ly + fontSize * 0.62 };
+      if (occluders.some((o) => rect.x0 < o.x1 && rect.x1 > o.x0 && rect.y0 < o.y1 && rect.y1 > o.y0)) return;
+      ctx.fillText(line, 0, ly);
     });
     ctx.restore();
   });
@@ -1127,12 +1465,16 @@ function renderFrame(plan, sceneCache, sentence, t, W, H, opts = {}) {
     const y = H * 0.82;
     ctx.strokeStyle = '#000000';
     ctx.lineWidth = Math.max(6, size * 0.14);
-    // P6: a fixed-size "I" renders as a thin vertical bar. Widen
-    // one-letter words so they read as a letter, not a glitch.
+    // D5: a one-letter word whose glyph is a narrow stem ("I")
+    // draws in the serif font so it reads as a letter, not a bar
+    // (see captionStyleFor above). The width is measured in the
+    // caption font first; the style decision is shared with lint.
+    const style = captionStyleFor(word, ctx.measureText(word).width, size);
+    if (style.font !== CAPTION_FONT) ctx.font = `800 ${size}px ${style.font}, sans-serif`;
     ctx.save();
-    if (word.length === 1) {
+    if (style.scaleX !== 1) {
       ctx.translate(W / 2, y);
-      ctx.scale(1.6, 1);
+      ctx.scale(style.scaleX, 1);
       ctx.translate(-W / 2, -y);
     }
     ctx.strokeText(word, W / 2, y);
@@ -1219,9 +1561,47 @@ export function analyseShot(plan, sentence, t, W = 1080, H = 1920, opts = {}) {
   const captionOverlapsHead = heads.some((hd) =>
     hd.inFrame && hd.x < caption.x + caption.w && hd.x + hd.w > caption.x &&
     hd.y < caption.y + caption.h && hd.y + hd.h > caption.y);
+  // Whole-body rects for named characters (heads alone cannot catch
+  // a giant-slab two-shot: the stranger's head was 15.6% while his
+  // coat filled ~60% of the frame, S53 2026-12-10). The world-space
+  // bounding box of the posed group, projected through the camera.
+  // Crowd members are skipped — only named characters must read.
+  const bodies = [];
+  for (const entry of scene.userData.characters) {
+    if (entry.group.userData.crowdFace !== undefined) continue;
+    const id = entry.placement.character || entry.placement.id || entry.spec.name;
+    const box = new THREE.Box3().setFromObject(entry.group);
+    if (box.isEmpty()) continue;
+    const corners = [];
+    for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {
+      corners.push(new THREE.Vector3(x, y, z));
+    }
+    const proj = corners.map((v) => projectPoint(v, camera, W, H));
+    if (proj.some((p) => !p)) {
+      bodies.push({ id, unprojectable: true, inFrame: false, x: 0, y: 0, w: 0, h: 0, heightPct: 0, widthPct: 0, visibleFrac: 0 });
+      continue;
+    }
+    const xs = proj.map((p) => p.x), ys = proj.map((p) => p.y);
+    const bx = Math.min(...xs), by = Math.min(...ys);
+    const bw = Math.max(...xs) - bx, bh = Math.max(...ys) - by;
+    const ox = Math.max(0, Math.min(bx + bw, W) - Math.max(bx, 0));
+    const oy = Math.max(0, Math.min(by + bh, H) - Math.max(by, 0));
+    bodies.push({
+      id, unprojectable: false,
+      x: bx, y: by, w: bw, h: bh,
+      heightPct: (bh / H) * 100, widthPct: (bw / W) * 100,
+      visibleFrac: bw > 0 && bh > 0 ? (ox * oy) / (bw * bh) : 0,
+      inFrame: bx < W && bx + bw > 0 && by < H && by + bh > 0,
+    });
+  }
   return {
     sentence: sentence.id, t, fov, move,
-    heads, peopleInFrame: heads.filter((h) => h.inFrame).length,
+    heads, bodies, peopleInFrame: heads.filter((h) => h.inFrame).length,
+    // Exact crowd counts for this shot: spoken = the story's
+    // number, rendered = members actually placed, cap = the
+    // --crowd-max / CROWD cap in force. Heads in frame is the
+    // stricter visible count (heads are the countable unit).
+    crowd: scene.userData.crowd || null,
     button, caption, captionOverlapsHead,
     cameraDistance: camera.position.distanceTo(new THREE.Vector3(0, 1.2, 0)),
   };
@@ -1285,6 +1665,12 @@ export async function renderStory(plan, outDir, opts = {}) {
   const sceneCache = new Map();
   let currentKey = null;
   let maxRssMB = 0;
+  // Exact crowd counts for the render log + manifest: spoken =
+  // the largest crowd the story asks for, rendered = the most
+  // members actually placed in any one shot (lane skips in
+  // person shots place a few less), cap = the cap in force.
+  let crowdSpoken = 0, crowdRendered = 0;
+  const crowdCap = Math.min(opts.crowdMax ?? CROWD.defaultMax, CROWD.maxVisible);
   const t0 = Date.now();
   for (let i = 0; i < totalFrames; i++) {
     const t = i / fps;
@@ -1297,6 +1683,11 @@ export async function renderStory(plan, outDir, opts = {}) {
     }
     currentKey = key;
     const canvas = renderFrame(plan, sceneCache, sentence, t, SW, SH, { ...opts, canvas: frameCanvas });
+    const sceneCrowd = sceneCache.get(currentKey)?.userData.crowd;
+    if (sceneCrowd) {
+      crowdSpoken = Math.max(crowdSpoken, sceneCrowd.spoken);
+      crowdRendered = Math.max(crowdRendered, sceneCrowd.rendered);
+    }
     let outCanvas = canvas;
     if (smallCanvas) {
       smallCanvas.getContext('2d').drawImage(canvas, 0, 0, W, H);
@@ -1318,11 +1709,13 @@ export async function renderStory(plan, outDir, opts = {}) {
     title: plan.title || plan.name || '', width: W, height: H, fps,
     duration, frames: totalFrames, profile: opts.profile || null, supersample,
     sentences: plan.sentences.map((s) => ({ id: s.id, start: s.start, end: s.end, text: s.text, set: s.set })),
+    crowd: crowdSpoken ? { spoken: crowdSpoken, rendered: crowdRendered, cap: crowdCap } : null,
     renderer: 'three.js scene + 2D-canvas rasteriser (headless-GL fallback — see engine/README.md)',
     seconds: ((Date.now() - t0) / 1000).toFixed(1),
     maxRssMB: Math.round(maxRssMB),
   };
   fs.writeFileSync(path.join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2));
+  if (crowdSpoken) console.log(`  crowd: spoken ${crowdSpoken}, rendered up to ${crowdRendered} (cap ${crowdCap})`);
   return manifest;
 }
 

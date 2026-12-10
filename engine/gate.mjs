@@ -16,7 +16,7 @@ import path from 'node:path';
 import { normalisePlan } from './render.mjs';
 import { CHARACTERS } from '../assets/characters.mjs';
 import { FACE_NAMES, isFace } from '../assets/faces.mjs';
-import { SETS } from '../assets/sets.mjs';
+import { SETS, CROWD } from '../assets/sets.mjs';
 import { PROP_BUILDERS } from '../assets/props.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -59,6 +59,22 @@ export function assetGate(plan, opts = {}) {
     || (s.crowd && (s.crowd.count || 0) > 0));
   add('cast', 'at least one character in the plan', anyCast,
     anyCast ? '' : 'no sentence names a character or a crowd — the render would be an empty square');
+  // Crowd: the story's spoken count vs what the renderer will
+  // place (cap CROWD.maxVisible, assets/sets.mjs). A cap below
+  // the spoken count is a known, logged limit — not a missing
+  // asset — so it is recorded here, not failed. The exact
+  // per-shot placed counts (lane skips in person shots place a
+  // few fewer) are in the render log and the frame manifest.
+  const crowdCounts = [...new Set(plan.sentences
+    .filter((s) => s.crowd && (s.crowd.count || 0) > 0)
+    .map((s) => s.crowd.count))];
+  for (const spoken of crowdCounts) {
+    const rendered = Math.min(spoken, CROWD.maxVisible);
+    add('crowd', `crowd: spoken ${spoken}, rendered up to ${rendered} (cap ${CROWD.maxVisible})`, true,
+      rendered < spoken
+        ? `${spoken - rendered} beyond the cap — the spoken number carries the count; exact placed counts are in the render log / manifest`
+        : 'rendered count matches the spoken count');
+  }
   // Sets + props.
   for (const setId of [...new Set(plan.sentences.map((s) => s.set))]) {
     add('set', setId, !!SETS[setId], SETS[setId] ? SETS[setId].name : 'unknown set');

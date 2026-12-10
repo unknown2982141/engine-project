@@ -1,0 +1,461 @@
+{
+  "title": "In This Town, Nobody Touches The Red BUTTON",
+  "width": 1080,
+  "height": 1920,
+  "fps": 24,
+  "duration": 77.561,
+  "frames": 1861,
+  "profile": "high",
+  "supersample": 1,
+  "sentences": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 1.303,
+      "text": "In this town there is",
+      "set": "town-square-day"
+    },
+    {
+      "id": 2,
+      "start": 1.303,
+      "end": 2.328,
+      "text": "one big red button",
+      "set": "town-square-day"
+    },
+    {
+      "id": 3,
+      "start": 2.518,
+      "end": 3.665,
+      "text": "It sits on a pole",
+      "set": "town-square-day"
+    },
+    {
+      "id": 4,
+      "start": 3.665,
+      "end": 4.882,
+      "text": "in the middle of the",
+      "set": "town-square-day"
+    },
+    {
+      "id": 5,
+      "start": 4.882,
+      "end": 5.191,
+      "text": "square",
+      "set": "town-square-day"
+    },
+    {
+      "id": 6,
+      "start": 5.381,
+      "end": 6.708,
+      "text": "Once a year at exactly",
+      "set": "town-square-day"
+    },
+    {
+      "id": 7,
+      "start": 6.708,
+      "end": 8.29,
+      "text": "6 o'clock everyone gathers around",
+      "set": "town-square-day"
+    },
+    {
+      "id": 8,
+      "start": 8.29,
+      "end": 8.505,
+      "text": "it",
+      "set": "town-square-day"
+    },
+    {
+      "id": 9,
+      "start": 8.696,
+      "end": 10.312,
+      "text": "Nobody presses it Nobody even",
+      "set": "town-square-day"
+    },
+    {
+      "id": 10,
+      "start": 10.312,
+      "end": 11.313,
+      "text": "leans on the pole",
+      "set": "town-square-day"
+    },
+    {
+      "id": 11,
+      "start": 11.503,
+      "end": 12.883,
+      "text": "The mayor wears gloves just",
+      "set": "town-square-day"
+    },
+    {
+      "id": 12,
+      "start": 12.883,
+      "end": 13.838,
+      "text": "to walk past it",
+      "set": "town-square-day"
+    },
+    {
+      "id": 13,
+      "start": 14.028,
+      "end": 15.291,
+      "text": "The baker hangs a sign",
+      "set": "town-square-day"
+    },
+    {
+      "id": 14,
+      "start": 15.355,
+      "end": 16.356,
+      "text": "Stay 3 steps back",
+      "set": "town-square-day"
+    },
+    {
+      "id": 15,
+      "start": 16.546,
+      "end": 17.879,
+      "text": "Kids learn to count those",
+      "set": "town-square-day"
+    },
+    {
+      "id": 16,
+      "start": 17.879,
+      "end": 19.235,
+      "text": "steps before they learn to",
+      "set": "town-square-day"
+    },
+    {
+      "id": 17,
+      "start": 19.235,
+      "end": 19.497,
+      "text": "read",
+      "set": "town-square-day"
+    },
+    {
+      "id": 18,
+      "start": 19.688,
+      "end": 21.067,
+      "text": "Grandpa Ned says the button",
+      "set": "town-square-day"
+    },
+    {
+      "id": 19,
+      "start": 21.067,
+      "end": 22.045,
+      "text": "is 100 years old",
+      "set": "town-square-day"
+    },
+    {
+      "id": 20,
+      "start": 22.235,
+      "end": 23.661,
+      "text": "He also says nobody remembers",
+      "set": "town-square-day"
+    },
+    {
+      "id": 21,
+      "start": 23.661,
+      "end": 24.401,
+      "text": "what it does",
+      "set": "town-square-day"
+    },
+    {
+      "id": 22,
+      "start": 24.591,
+      "end": 26.04,
+      "text": "That never stopped anyone from",
+      "set": "town-square-day"
+    },
+    {
+      "id": 23,
+      "start": 26.04,
+      "end": 27.065,
+      "text": "being afraid of it",
+      "set": "town-square-day"
+    },
+    {
+      "id": 24,
+      "start": 27.255,
+      "end": 28.611,
+      "text": "People cross the street so",
+      "set": "town-square-day"
+    },
+    {
+      "id": 25,
+      "start": 28.611,
+      "end": 30.014,
+      "text": "their shadows won't touch it",
+      "set": "town-square-day"
+    },
+    {
+      "id": 26,
+      "start": 30.204,
+      "end": 31.635,
+      "text": "Then there is Mia She",
+      "set": "town-square-day"
+    },
+    {
+      "id": 27,
+      "start": 31.635,
+      "end": 32.566,
+      "text": "is 9 years old",
+      "set": "town-square-day"
+    },
+    {
+      "id": 28,
+      "start": 32.756,
+      "end": 33.95,
+      "text": "Mia is the only kid",
+      "set": "town-square-day"
+    },
+    {
+      "id": 29,
+      "start": 33.95,
+      "end": 34.782,
+      "text": "who isn't scared",
+      "set": "town-square-day"
+    },
+    {
+      "id": 30,
+      "start": 34.972,
+      "end": 36.213,
+      "text": "She sits on the bench",
+      "set": "town-square-day"
+    },
+    {
+      "id": 31,
+      "start": 36.213,
+      "end": 37.4,
+      "text": "beside it every afternoon",
+      "set": "town-square-day"
+    },
+    {
+      "id": 32,
+      "start": 37.59,
+      "end": 38.974,
+      "text": "She waves at it She",
+      "set": "town-square-day"
+    },
+    {
+      "id": 33,
+      "start": 38.974,
+      "end": 40.26,
+      "text": "says good morning to it",
+      "set": "town-square-day"
+    },
+    {
+      "id": 34,
+      "start": 40.451,
+      "end": 41.714,
+      "text": "The town thinks she is",
+      "set": "town-square-day"
+    },
+    {
+      "id": 35,
+      "start": 41.714,
+      "end": 42.546,
+      "text": "a little strange",
+      "set": "town-square-day"
+    },
+    {
+      "id": 36,
+      "start": 42.736,
+      "end": 44.116,
+      "text": "Mia thinks the button looks",
+      "set": "town-square-day"
+    },
+    {
+      "id": 37,
+      "start": 44.116,
+      "end": 44.424,
+      "text": "lonely",
+      "set": "town-square-day"
+    },
+    {
+      "id": 38,
+      "start": 44.615,
+      "end": 45.831,
+      "text": "On the last night of",
+      "set": "town-square-night"
+    },
+    {
+      "id": 39,
+      "start": 45.831,
+      "end": 47.228,
+      "text": "the year the square fills",
+      "set": "town-square-night"
+    },
+    {
+      "id": 40,
+      "start": 47.228,
+      "end": 47.443,
+      "text": "up",
+      "set": "town-square-night"
+    },
+    {
+      "id": 41,
+      "start": 47.633,
+      "end": 48.99,
+      "text": "200 people stand exactly 3",
+      "set": "town-square-night"
+    },
+    {
+      "id": 42,
+      "start": 48.99,
+      "end": 50.526,
+      "text": "steps back shoulder to shoulder",
+      "set": "town-square-night"
+    },
+    {
+      "id": 43,
+      "start": 50.716,
+      "end": 52.049,
+      "text": "The clock tower begins to",
+      "set": "town-square-night"
+    },
+    {
+      "id": 44,
+      "start": 52.049,
+      "end": 52.288,
+      "text": "hum",
+      "set": "town-square-night"
+    },
+    {
+      "id": 45,
+      "start": 52.478,
+      "end": 53.967,
+      "text": "The lights flicker one street",
+      "set": "town-square-night"
+    },
+    {
+      "id": 46,
+      "start": 53.967,
+      "end": 54.637,
+      "text": "at a time",
+      "set": "town-square-night"
+    },
+    {
+      "id": 47,
+      "start": 54.827,
+      "end": 56.397,
+      "text": "The fountain stops The wind",
+      "set": "town-square-night"
+    },
+    {
+      "id": 48,
+      "start": 56.397,
+      "end": 57.92,
+      "text": "stops Even the birds stop",
+      "set": "town-square-night"
+    },
+    {
+      "id": 49,
+      "start": 58.11,
+      "end": 59.443,
+      "text": "All 200 people hold their",
+      "set": "town-square-night"
+    },
+    {
+      "id": 50,
+      "start": 59.443,
+      "end": 60.106,
+      "text": "breath together",
+      "set": "town-square-night"
+    },
+    {
+      "id": 51,
+      "start": 60.297,
+      "end": 61.843,
+      "text": "Mia walks forward One step",
+      "set": "town-square-night"
+    },
+    {
+      "id": 52,
+      "start": 62.033,
+      "end": 63.318,
+      "text": "Two steps Three steps",
+      "set": "town-square-night"
+    },
+    {
+      "id": 53,
+      "start": 63.508,
+      "end": 64.725,
+      "text": "A stranger in a long",
+      "set": "town-square-night"
+    },
+    {
+      "id": 54,
+      "start": 64.725,
+      "end": 66.104,
+      "text": "grey coat kneels beside her",
+      "set": "town-square-night"
+    },
+    {
+      "id": 55,
+      "start": 66.294,
+      "end": 67.621,
+      "text": "He whispers It must be",
+      "set": "town-square-night"
+    },
+    {
+      "id": 56,
+      "start": 67.621,
+      "end": 69.024,
+      "text": "pressed before the last bell",
+      "set": "town-square-night"
+    },
+    {
+      "id": 57,
+      "start": 69.214,
+      "end": 70.285,
+      "text": "Not one second later",
+      "set": "town-square-night"
+    },
+    {
+      "id": 58,
+      "start": 70.475,
+      "end": 71.855,
+      "text": "Everyone gasps as the clock",
+      "set": "town-square-night"
+    },
+    {
+      "id": 59,
+      "start": 71.855,
+      "end": 72.879,
+      "text": "begins to strike 6",
+      "set": "town-square-night"
+    },
+    {
+      "id": 60,
+      "start": 73.07,
+      "end": 74.379,
+      "text": "Mia reaches out her hand",
+      "set": "town-square-red-sky"
+    },
+    {
+      "id": 61,
+      "start": 74.443,
+      "end": 75.729,
+      "text": "and the whole sky turns",
+      "set": "town-square-red-sky"
+    },
+    {
+      "id": 62,
+      "start": 75.729,
+      "end": 75.968,
+      "text": "red",
+      "set": "town-square-red-sky"
+    },
+    {
+      "id": 63,
+      "start": 76.158,
+      "end": 77.561,
+      "text": "but someone pressed it first",
+      "set": "town-square-red-sky"
+    }
+  ],
+  "crowd": {
+    "spoken": 200,
+    "rendered": 200,
+    "cap": 200
+  },
+  "renderer": "three.js scene + 2D-canvas rasteriser (headless-GL fallback — see engine/README.md)",
+  "seconds": "343.8",
+  "maxRssMB": 530
+}

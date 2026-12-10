@@ -11,7 +11,7 @@ What goes in:
                so the mix can still be tested before real narration exists.
     music      audio/music.mp3 if you dropped an instrumental there,
                otherwise the generated placeholder audio/music-bed.wav
-               (8 s, loopable, labelled placeholder — see audio/README.md).
+               (32 s, loopable, labelled placeholder — see audio/README.md).
                Looped under the voice at -20 dB (volume 0.10) and ducked
                to -28 dB (0.04) for the last 10 seconds, where the
                red-sky beat plays near-silently.
@@ -30,6 +30,11 @@ LOUDNESS. After the mix, the file is measured and normalised to
 −14 LUFS (playlikemen target; laSenu's measured range is −14 to
 −16 LUFS) with ffmpeg's loudnorm filter, unless --no-loudnorm is
 passed. The measured integrated loudness before and after is printed.
+Real narration is peaky, so a plain linear loudnorm pass cannot
+always reach the target — the true-peak ceiling caps the gain
+(see normalize_loudness: it tries the single-pass first, then
+limiter + two-pass dynamic loudnorm, gentlest first, and says
+plainly when no candidate lands within 0.7 LUFS of the target).
 If ffmpeg has no loudnorm filter, the step is skipped with a warning
 and the mix is left as-is — the target is then UNVERIFIED, and no
 loudness number is printed or claimed. Never fake a measurement.
@@ -43,6 +48,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import subprocess
 import sys
@@ -122,7 +128,7 @@ def default_cues(timings_path: str | None) -> list[dict]:
                             ("Two", "footstep-thud.wav", -6),
                             ("Three", "footstep-thud.wav", -6),
                             ("strike", "clock-bell.wav", -6),
-                            ("gasps", "gasp-breath-placeholder.wav", -3),
+                            ("gasps", "gasp-crowd.wav", -3),
                             ("red", "red-sky-drone.wav", -10)):
         times = starts.get(word)
         if times:
@@ -202,20 +208,84 @@ def measure_loudness(path: str, target_lufs: float = TARGET_LUFS) -> dict | None
         return None
 
 
+def _loudnorm_filter(target_lufs: float, measured: dict | None = None,
+                     linear: bool = True) -> str:
+    """loudnorm filter string. With ``measured`` (an analysis-pass
+    dict from measure_loudness) this is the second pass of a
+    two-pass normalisation (measured_* + offset, dynamic unless
+    linear=True); without it, a single-pass normalisation."""
+    filt = (f"loudnorm=I={target_lufs}:TP={TARGET_TP_DB}:"
+            f"LRA={TARGET_LRA}")
+    if measured is not None:
+        filt += (f":measured_I={measured['input_i']}"
+                 f":measured_TP={measured['input_tp']}"
+                 f":measured_LRA={measured['input_lra']}"
+                 f":measured_thresh={measured['input_thresh']}"
+                 f":offset={measured['target_offset']}")
+    filt += f":linear={'true' if linear else 'false'}"
+    return filt
+
+
+def _run_loudnorm(src: str, dst: str, target_lufs: float,
+                  measured: dict | None = None, linear: bool = True) -> bool:
+    """One loudnorm encode of ``src`` to ``dst``. Returns True when
+    ffmpeg succeeded."""
+    filt = _loudnorm_filter(target_lufs, measured, linear)
+    cmd = ["ffmpeg", "-y", "-v", "error", "-i", src, "-af", filt,
+           *_codec_for(dst)]
+    if dst.endswith(".mp3"):
+        cmd += ["-b:a", "192k"]
+    cmd += [dst]
+    try:
+        subprocess.run(cmd, check=True)
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return False
+    return True
+
+
+def _run_limiter(src: str, dst: str, limiter: float) -> bool:
+    """Limiter-only encode of ``src`` to ``dst`` (no loudnorm).
+    Returns True when ffmpeg succeeded."""
+    cmd = ["ffmpeg", "-y", "-v", "error", "-i", src, "-af",
+           f"alimiter=limit={limiter}:attack=5:release=50:level=false",
+           *_codec_for(dst)]
+    if dst.endswith(".mp3"):
+        cmd += ["-b:a", "192k"]
+    cmd += [dst]
+    try:
+        subprocess.run(cmd, check=True)
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return False
+    return True
+
+
 def normalize_loudness(path: str, target_lufs: float = TARGET_LUFS) -> dict | None:
     """Normalise ``path`` in place to ``target_lufs`` LUFS.
 
-    Single-pass loudnorm (linear=true), re-encoded with the same
-    codec as the file's extension — so an MP3 mix is re-encoded once,
-    with a small quality cost; that is the price of the step, and it
-    is stated here rather than hidden. The file is replaced via a
-    temp file, so a failed ffmpeg run leaves the original untouched.
+    Real narration is peaky (Kokoro Red Button: -22.6 LUFS
+    integrated with -2.8 dBTP peaks — ~20 dB crest), so a plain
+    single-pass linear loudnorm cannot reach -14 LUFS: the -1.5
+    dBTP ceiling caps the gain and the run lands near -16.7 LUFS
+    (measured 2026-12-10). This function therefore tries, in
+    order, the gentlest processing that lands within 0.7 LUFS of
+    the target:
 
-    Returns the post-normalisation measurement dict, or None when
-    the step could not run (no loudnorm filter / ffmpeg missing /
-    measurement failed after the pass). Prints what it did; when it
-    returns None it also prints a warning that the target is
-    unverified — the caller must not claim −14 LUFS in that case.
+        1. single-pass linear loudnorm (the old behaviour — used
+           when it already lands, e.g. the silent-placeholder mix
+           at -14.1 LUFS);
+        2. two-pass dynamic loudnorm with a limiter first
+           (alimiter 0.4 / 0.25 / 0.15 = -8 / -12 / -16.5 dB),
+           which tames the plosive peaks so the gain can lift the
+           body of the voice to the target.
+
+    Each candidate is built in its own temp file; the file is
+    replaced only by the accepted (or closest) candidate, so a
+    failed ffmpeg run leaves the original untouched. Returns the
+    post-normalisation measurement dict, or None when the step
+    could not run (no loudnorm filter / ffmpeg missing / every
+    candidate failed). When no candidate lands within tolerance,
+    the closest result is kept and the warning says the actual
+    LUFS — the target is then NOT claimed.
     """
     if not loudnorm_available():
         print(f"mix: WARNING ffmpeg has no loudnorm filter — "
@@ -227,34 +297,82 @@ def normalize_loudness(path: str, target_lufs: float = TARGET_LUFS) -> dict | No
         print(f"mix: loudness before normalisation: "
               f"{before.get('input_i')} LUFS integrated, "
               f"true peak {before.get('input_tp')} dBTP")
-    tmp = path + ".loudnorm-tmp" + (".mp3" if path.endswith(".mp3") else ".wav")
-    cmd = ["ffmpeg", "-y", "-v", "error", "-i", path, "-af",
-           f"loudnorm=I={target_lufs}:TP={TARGET_TP_DB}:LRA={TARGET_LRA}"
-           ":linear=true",
-           *_codec_for(path)]
-    if path.endswith(".mp3"):
-        cmd += ["-b:a", "192k"]
-    cmd += [tmp]
-    try:
-        subprocess.run(cmd, check=True)
-    except (subprocess.CalledProcessError, FileNotFoundError) as exc:
-        print(f"mix: WARNING loudness normalisation failed ({exc}) — "
-              f"loudness target {target_lufs:g} LUFS NOT verified, "
-              f"mix left as-is: {path}")
-        if os.path.exists(tmp):
-            os.unlink(tmp)
-        return None
-    os.replace(tmp, path)
-    after = measure_loudness(path, target_lufs)
-    if after is not None:
+    suffix = ".mp3" if path.endswith(".mp3") else ".wav"
+    temps: list[str] = []
+
+    def _tmp(tag: str) -> str:
+        p = f"{path}.loudnorm-{tag}{suffix}"
+        temps.append(p)
+        return p
+
+    def _measure_candidate(candidate: str) -> tuple[dict | None, float]:
+        """Measure a candidate file; returns (measurement, |delta|)."""
+        after = measure_loudness(candidate, target_lufs)
+        if after is None:
+            return None, float("inf")
         print(f"mix: loudness after normalisation: "
               f"{after.get('input_i')} LUFS integrated, "
               f"true peak {after.get('input_tp')} dBTP "
               f"(target {target_lufs:g} LUFS)")
-    else:
-        print(f"mix: WARNING could not re-measure loudness after "
-              f"normalisation — target {target_lufs:g} LUFS NOT verified")
-    return after
+        return after, abs(float(after["input_i"]) - target_lufs)
+
+    best: tuple[float, str, dict] | None = None
+
+    def _consider(candidate: str) -> dict | None:
+        """Keep the candidate if it is the best so far; accept and
+        install it when it is within tolerance. Returns the
+        measurement when accepted, else None."""
+        nonlocal best
+        after, delta = _measure_candidate(candidate)
+        if after is None:
+            return None
+        if delta <= 0.7:
+            os.replace(candidate, path)
+            return after
+        if best is None or delta < best[0]:
+            best = (delta, candidate, after)
+        return None
+
+    # Candidate 1: single-pass linear (previous behaviour).
+    cand = _tmp("linear")
+    if _run_loudnorm(path, cand, target_lufs):
+        accepted = _consider(cand)
+        if accepted is not None:
+            return accepted
+    # Candidates 2+: limiter, then two-pass dynamic loudnorm
+    # measured on the limited signal. Gentlest limiter first.
+    for limiter in (0.4, 0.25, 0.15):
+        limited = _tmp(f"limited-{limiter}")
+        if not _run_limiter(path, limited, limiter):
+            continue
+        measured = measure_loudness(limited, target_lufs)
+        if measured is None:
+            continue
+        cand = _tmp(f"twopass-{limiter}")
+        if _run_loudnorm(limited, cand, target_lufs,
+                         measured=measured, linear=False):
+            accepted = _consider(cand)
+            if accepted is not None:
+                print(f"mix: reached target with limiter {limiter} "
+                      f"({20 * math.log10(limiter):.0f} dB) + two-pass "
+                      f"dynamic loudnorm")
+                for t in temps:
+                    if os.path.exists(t) and t != cand:
+                        os.unlink(t)
+                return accepted
+    for t in temps:
+        if os.path.exists(t) and (best is None or t != best[1]):
+            os.unlink(t)
+    if best is not None:
+        print(f"mix: WARNING no candidate reached {target_lufs:g} LUFS "
+              f"(closest is {best[0]:.2f} LUFS off) — mix kept at "
+              f"closest result, target NOT claimed")
+        os.replace(best[1], path)
+        return measure_loudness(path, target_lufs)
+    print(f"mix: WARNING loudness normalisation failed — "
+          f"loudness target {target_lufs:g} LUFS NOT verified, "
+          f"mix left as-is: {path}")
+    return None
 
 
 def build_command(narration: str, music: str, cues: list[dict],

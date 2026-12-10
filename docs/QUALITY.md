@@ -307,3 +307,63 @@ separate document nobody reads.
 - No claiming a Short is finished, or v3 is "100% better",
   before the checklist passes in full and a real render is
   watched frame by frame.
+
+---
+
+## 14. Opus-5.5 quality bar — measurable, evidence-backed
+
+"Opus 5.5" here means factual accuracy and agentic coding
+quality: **no invented numbers, every QA claim backed by a
+real render or test run.** A number that was not measured in
+this run does not go in a report, a doc, or a claim — it goes
+in as UNVERIFIED with its source named, or not at all. Every
+number in a QA report must cite the file and the command that
+produced it, with the date. Numbers copied from an earlier
+report are not evidence; re-measure them.
+
+### 14.1 The bars (all measurable, all must pass)
+
+| # | Bar | How it is measured | Pass threshold |
+| --- | --- | --- | --- |
+| B-1 | Clean-checkout setup | `python3 setup_check.py` on a fresh checkout | Exit 0, `READY`; node ≥ 20, ffmpeg present, python ≥ 3.10, 3 bundled fonts |
+| B-2 | Demo end to end | `time python3 make_video.py demo` | Wall < 2 min, exit 0, 314 frames, 1080×1920/24fps MP4, QA 0 errors |
+| B-3 | Pilot full render | `node --expose-gc engine/render.mjs --story bounce/clips/red-button/plan.json --out <dir> --profile high` | All 1861 frames complete, no OOM kill, max RSS < 1 GB (6 GB cgroup) |
+| B-4 | Stitch + export | `engine/export.mjs` on the rendered frames | MP4 1080×1920/24fps, duration = 77.56 s ± 0.1 s, plays, not silent when narration exists |
+| B-5 | Lint | `node engine/lint.mjs --story <plan>` | 0 errors. Warnings are counted, listed, and each is either fixed or logged with a reason — a warning count is never quoted without its list |
+| B-6 | Asset Gate | `node engine/gate.mjs --story <plan> --clip <clip-dir>` | Verdict `pass`, 0 blocking misses. Advisory items listed by name |
+| B-7 | Frame QA | `node engine/qa.mjs --frames <dir> --story <plan>` | 0 errors. Every frozen-run warning is named with its frame range and justified (deliberate still beat or real defect) |
+| B-8 | Captions never cover a face | Lint `caption band overlaps a head` warnings on the shipped plan + visual check of inspected frames | 0 such warnings; no inspected frame shows a caption over a face |
+| B-9 | No floating characters | Visual check of inspected frames | Feet/shoes visibly on the ground in every frame where feet should show; no character hovering |
+| B-10 | No unprojectable heads | Lint: `head cannot be projected` errors | 0. A camera inside/through a subject is an error, never a silent skip |
+| B-11 | Crowd count is honest | Render log line `crowd N in story, rendering M visible` + plan `crowd.count` | Rendered count equals the spoken count, OR the cap is logged in the run output and the QA report states the cap (e.g. "200 spoken, 40 visible, cap `--crowd-max 40`") |
+| B-12 | Prop states actually change on the word | Plan carries `propStates` for every line that names a prop-state change (e.g. "the fountain stops"); lint enforces a stopped prop never runs again | Any line naming a state change has a matching `propStates` entry, and the rendered frames show the change |
+| B-13 | No placeholder presented as finished | Audio inventory: narration, music bed, SFX | A Short whose MP4 uses placeholder/silent narration or a synth bed is labelled placeholder in every report and is not called "finished"; real voice and real music are separate, named gaps until they exist |
+| B-14 | Frame inspection | QA watches rendered frames, not just gate output | ≥ 10 frames watched across demo + pilot, including crowd, Mia on the bench, the stranger, and the red-sky finale; every defect listed with a frame number |
+| B-15 | No "perfect" / "100% better" | The claim itself | Forbidden unless B-1–B-14 all pass AND the full final render has been watched frame by frame at the cuts |
+
+### 14.2 Numbers that are UNVERIFIED — never state them as fact
+
+- **Render samples 16 vs 64.** The tutorial says 16 (spoken /
+  annotated list) and a screenshot shows 64 (Viewport 16).
+  Unresolved. Record both, cite the conflict, do not pick one.
+- **SensBlox earnings $14–17K/month.** Unverified. Never
+  quoted as the channel's earnings; at most "claimed in the
+  tutorial, unverified".
+- **Any timing, count, or size not measured in the current run.**
+  If it was measured before and not re-measured, cite the
+  original run (file + command + date) and say so — do not
+  present it as this run's result.
+
+### 14.3 What a QA report must contain
+
+1. The verdict (READY / NOT READY) with the blocking items
+   named — never a verdict without evidence.
+2. For every command run: the exact command, wall time, exit
+   code, and the real numbers it produced (frames, errors,
+   warnings, sizes, durations, max RSS).
+3. The frame-inspection table: frame number, time/shot, what
+   was seen, defects found.
+4. A list of what still fails and what is still placeholder.
+5. Anything the fixer claimed that the fresh run did NOT
+   reproduce, named as a discrepancy — a fix is verified by
+   re-running, not by reading the fix report.

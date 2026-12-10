@@ -59,7 +59,7 @@ export function listAvatars(root = ROOT) {
  */
 export function avatarToCharacterDef(avatar) {
   const accessory = avatar.acc
-    ? { type: avatar.acc, color: avatar.acc === 'coat' ? '#4b5563' : undefined }
+    ? { type: avatar.acc, color: avatar.acc === 'coat' ? '#6b7280' : undefined }
     : null;
   const def = {
     name: avatar.name,

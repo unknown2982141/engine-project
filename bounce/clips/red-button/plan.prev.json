@@ -1,0 +1,3572 @@
+{
+  "title": "In This Town, Nobody Touches The Red BUTTON",
+  "slug": "red-button",
+  "name": "red-button",
+  "shape": "E",
+  "note": "Per-phrase plan for the Red Button pilot, converted from scripts/red-button.json (30 lines, 265 words) by tools/convert_red_button.py: each line split into 2-5-word shots on exact word timings, structured characters/crowd carried through (QA B2/B3 fix, 2026-12-09). Script words and timings unchanged.",
+  "timings": {
+    "wpm": 213.5,
+    "note": "MEASURED with 2-word repair (see repair_note). Word timings from audio/timings/red-button-words.json (faster-whisper base on audio/narration.mp3, Kokoro af_bella +4 semitones, 265 words, 0.00-74.24 s). Two unstressed words ('In', 'That') were dropped by Whisper and repaired from a control run \u2014 see audio/timings/red-button-words.provenance.json.",
+    "source": "audio/timings/red-button-words.json"
+  },
+  "cast": {
+    "mia": {
+      "avatar": "mia",
+      "face": "neutral",
+      "position": [
+        1.7,
+        0,
+        0.6
+      ]
+    },
+    "mayor": {
+      "avatar": "mayor",
+      "face": "worried",
+      "position": [
+        1.5,
+        0,
+        2.0
+      ]
+    },
+    "baker": {
+      "avatar": "baker",
+      "face": "worried",
+      "position": [
+        -1.3,
+        0,
+        3.3
+      ]
+    },
+    "grandpaNed": {
+      "avatar": "grandpa-ned",
+      "face": "calm",
+      "position": [
+        -2.0,
+        0,
+        1.0
+      ]
+    },
+    "stranger": {
+      "avatar": "stranger",
+      "face": "hidden",
+      "position": [
+        1.4,
+        0,
+        1.3
+      ]
+    },
+    "crowd": {
+      "avatar": "crowd",
+      "count": 200,
+      "face": "worried",
+      "position": [
+        0,
+        0,
+        3.5
+      ]
+    }
+  },
+  "defaultSet": "town-square-day",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 24
+  },
+  "sentences": [
+    {
+      "id": 1,
+      "line": 1,
+      "beat": 1,
+      "text": "In this town there is",
+      "words": [
+        {
+          "word": "In",
+          "start": 0.0,
+          "end": 0.06
+        },
+        {
+          "word": "this",
+          "start": 0.06,
+          "end": 0.14
+        },
+        {
+          "word": "town",
+          "start": 0.14,
+          "end": 0.38
+        },
+        {
+          "word": "there",
+          "start": 0.38,
+          "end": 0.58
+        },
+        {
+          "word": "is",
+          "start": 0.58,
+          "end": 0.72
+        }
+      ],
+      "start": 0.0,
+      "end": 0.72,
+      "duration": 0.72,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "wide",
+        "move": "static",
+        "lensMm": 24,
+        "angle": "low, eye-level",
+        "light": "day, warm sun"
+      },
+      "characters": [],
+      "face": "neutral",
+      "sound": "Town hum",
+      "emptyOk": true
+    },
+    {
+      "id": 2,
+      "line": 1,
+      "beat": 1,
+      "text": "one big red button",
+      "words": [
+        {
+          "word": "one",
+          "start": 0.72,
+          "end": 0.88
+        },
+        {
+          "word": "big",
+          "start": 0.88,
+          "end": 1.12
+        },
+        {
+          "word": "red",
+          "start": 1.12,
+          "end": 1.34
+        },
+        {
+          "word": "button",
+          "start": 1.34,
+          "end": 1.68
+        }
+      ],
+      "start": 0.72,
+      "end": 1.68,
+      "duration": 0.96,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "wide",
+        "move": "static",
+        "lensMm": 24,
+        "angle": "low, eye-level",
+        "light": "day, warm sun"
+      },
+      "characters": [],
+      "face": "neutral",
+      "sound": "Town hum",
+      "emptyOk": true
+    },
+    {
+      "id": 3,
+      "line": 2,
+      "beat": 1,
+      "text": "It sits on a pole",
+      "words": [
+        {
+          "word": "It",
+          "start": 2.06,
+          "end": 2.14
+        },
+        {
+          "word": "sits",
+          "start": 2.14,
+          "end": 2.22
+        },
+        {
+          "word": "on",
+          "start": 2.22,
+          "end": 2.38
+        },
+        {
+          "word": "a",
+          "start": 2.38,
+          "end": 2.48
+        },
+        {
+          "word": "pole",
+          "start": 2.48,
+          "end": 2.62
+        }
+      ],
+      "start": 2.06,
+      "end": 2.62,
+      "duration": 0.56,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "pushIn",
+        "move": "push-in",
+        "lensMm": 35,
+        "angle": "eye-level",
+        "light": "day, warm sun",
+        "moveEnd": [
+          0,
+          1.4,
+          3.5
+        ]
+      },
+      "characters": [],
+      "face": "neutral",
+      "sound": "Town hum",
+      "emptyOk": true
+    },
+    {
+      "id": 4,
+      "line": 2,
+      "beat": 1,
+      "text": "in the middle of the",
+      "words": [
+        {
+          "word": "in",
+          "start": 2.62,
+          "end": 2.82
+        },
+        {
+          "word": "the",
+          "start": 2.82,
+          "end": 2.9
+        },
+        {
+          "word": "middle",
+          "start": 2.9,
+          "end": 3.06
+        },
+        {
+          "word": "of",
+          "start": 3.06,
+          "end": 3.2
+        },
+        {
+          "word": "the",
+          "start": 3.2,
+          "end": 3.26
+        }
+      ],
+      "start": 2.62,
+      "end": 3.26,
+      "duration": 0.64,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "pushIn",
+        "move": "push-in",
+        "lensMm": 35,
+        "angle": "eye-level",
+        "light": "day, warm sun",
+        "moveEnd": [
+          0,
+          1.4,
+          3.5
+        ]
+      },
+      "characters": [],
+      "face": "neutral",
+      "sound": "Town hum",
+      "emptyOk": true
+    },
+    {
+      "id": 5,
+      "line": 2,
+      "beat": 1,
+      "text": "square",
+      "words": [
+        {
+          "word": "square",
+          "start": 3.26,
+          "end": 3.5
+        }
+      ],
+      "start": 3.26,
+      "end": 3.5,
+      "duration": 0.24,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "pushIn",
+        "move": "push-in",
+        "lensMm": 35,
+        "angle": "eye-level",
+        "light": "day, warm sun",
+        "moveEnd": [
+          0,
+          1.4,
+          3.5
+        ]
+      },
+      "characters": [],
+      "face": "neutral",
+      "sound": "Town hum",
+      "emptyOk": true
+    },
+    {
+      "id": 6,
+      "line": 3,
+      "beat": 2,
+      "text": "Once a year at exactly",
+      "words": [
+        {
+          "word": "Once",
+          "start": 4.04,
+          "end": 4.14
+        },
+        {
+          "word": "a",
+          "start": 4.14,
+          "end": 4.26
+        },
+        {
+          "word": "year",
+          "start": 4.26,
+          "end": 4.4
+        },
+        {
+          "word": "at",
+          "start": 4.54,
+          "end": 4.56
+        },
+        {
+          "word": "exactly",
+          "start": 4.56,
+          "end": 4.94
+        }
+      ],
+      "start": 4.04,
+      "end": 4.94,
+      "duration": 0.9,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "wide",
+        "move": "static",
+        "lensMm": 24,
+        "angle": "low, eye-level",
+        "light": "day, warm sun"
+      },
+      "characters": [],
+      "face": "curious",
+      "sound": "Footsteps",
+      "crowd": {
+        "count": 200,
+        "face": "curious"
+      }
+    },
+    {
+      "id": 7,
+      "line": 3,
+      "beat": 2,
+      "text": "6 o'clock everyone gathers around",
+      "words": [
+        {
+          "word": "6",
+          "start": 4.94,
+          "end": 5.2
+        },
+        {
+          "word": "o'clock",
+          "start": 5.2,
+          "end": 5.5
+        },
+        {
+          "word": "everyone",
+          "start": 5.5,
+          "end": 6.0
+        },
+        {
+          "word": "gathers",
+          "start": 6.0,
+          "end": 6.34
+        },
+        {
+          "word": "around",
+          "start": 6.34,
+          "end": 6.66
+        }
+      ],
+      "start": 4.94,
+      "end": 6.66,
+      "duration": 1.72,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "wide",
+        "move": "static",
+        "lensMm": 24,
+        "angle": "low, eye-level",
+        "light": "day, warm sun"
+      },
+      "characters": [],
+      "face": "curious",
+      "sound": "Footsteps",
+      "crowd": {
+        "count": 200,
+        "face": "curious"
+      }
+    },
+    {
+      "id": 8,
+      "line": 3,
+      "beat": 2,
+      "text": "it",
+      "words": [
+        {
+          "word": "it",
+          "start": 6.66,
+          "end": 6.88
+        }
+      ],
+      "start": 6.66,
+      "end": 6.88,
+      "duration": 0.22,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "wide",
+        "move": "static",
+        "lensMm": 24,
+        "angle": "low, eye-level",
+        "light": "day, warm sun"
+      },
+      "characters": [],
+      "face": "curious",
+      "sound": "Footsteps",
+      "crowd": {
+        "count": 200,
+        "face": "curious"
+      }
+    },
+    {
+      "id": 9,
+      "line": 4,
+      "beat": 2,
+      "text": "Nobody presses it Nobody even",
+      "words": [
+        {
+          "word": "Nobody",
+          "start": 7.16,
+          "end": 7.38
+        },
+        {
+          "word": "presses",
+          "start": 7.38,
+          "end": 7.72
+        },
+        {
+          "word": "it",
+          "start": 7.72,
+          "end": 7.98
+        },
+        {
+          "word": "Nobody",
+          "start": 8.24,
+          "end": 8.44
+        },
+        {
+          "word": "even",
+          "start": 8.44,
+          "end": 8.74
+        }
+      ],
+      "start": 7.16,
+      "end": 8.74,
+      "duration": 1.58,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "medium",
+        "move": "static",
+        "lensMm": 35,
+        "angle": "eye-level",
+        "light": "day, warm sun"
+      },
+      "characters": [],
+      "face": "worried",
+      "sound": "Town hum",
+      "crowd": {
+        "count": 200,
+        "face": "worried"
+      }
+    },
+    {
+      "id": 10,
+      "line": 4,
+      "beat": 2,
+      "text": "leans on the pole",
+      "words": [
+        {
+          "word": "leans",
+          "start": 8.74,
+          "end": 9.0
+        },
+        {
+          "word": "on",
+          "start": 9.0,
+          "end": 9.16
+        },
+        {
+          "word": "the",
+          "start": 9.16,
+          "end": 9.26
+        },
+        {
+          "word": "pole",
+          "start": 9.26,
+          "end": 9.48
+        }
+      ],
+      "start": 8.74,
+      "end": 9.48,
+      "duration": 0.74,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "medium",
+        "move": "static",
+        "lensMm": 35,
+        "angle": "eye-level",
+        "light": "day, warm sun"
+      },
+      "characters": [],
+      "face": "worried",
+      "sound": "Town hum",
+      "crowd": {
+        "count": 200,
+        "face": "worried"
+      }
+    },
+    {
+      "id": 11,
+      "line": 5,
+      "beat": 2,
+      "text": "The mayor wears gloves just",
+      "words": [
+        {
+          "word": "The",
+          "start": 9.92,
+          "end": 10.0
+        },
+        {
+          "word": "mayor",
+          "start": 10.0,
+          "end": 10.2
+        },
+        {
+          "word": "wears",
+          "start": 10.2,
+          "end": 10.56
+        },
+        {
+          "word": "gloves",
+          "start": 10.56,
+          "end": 10.82
+        },
+        {
+          "word": "just",
+          "start": 10.82,
+          "end": 11.06
+        }
+      ],
+      "start": 9.92,
+      "end": 11.06,
+      "duration": 1.14,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "closeHands",
+        "move": "static",
+        "lensMm": 50,
+        "angle": "low, eye-level",
+        "light": "day, warm sun",
+        "targetCharacter": "mayor"
+      },
+      "characters": [
+        {
+          "id": "mayor",
+          "position": [
+            1.5,
+            0,
+            2.0
+          ],
+          "face": "worried",
+          "action": "idle"
+        }
+      ],
+      "face": "worried",
+      "sound": "Footsteps"
+    },
+    {
+      "id": 12,
+      "line": 5,
+      "beat": 2,
+      "text": "to walk past it",
+      "words": [
+        {
+          "word": "to",
+          "start": 11.06,
+          "end": 11.2
+        },
+        {
+          "word": "walk",
+          "start": 11.2,
+          "end": 11.38
+        },
+        {
+          "word": "past",
+          "start": 11.38,
+          "end": 11.66
+        },
+        {
+          "word": "it",
+          "start": 11.66,
+          "end": 11.88
+        }
+      ],
+      "start": 11.06,
+      "end": 11.88,
+      "duration": 0.82,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "closeHands",
+        "move": "static",
+        "lensMm": 50,
+        "angle": "low, eye-level",
+        "light": "day, warm sun",
+        "targetCharacter": "mayor"
+      },
+      "characters": [
+        {
+          "id": "mayor",
+          "position": [
+            1.5,
+            0,
+            2.0
+          ],
+          "face": "worried",
+          "action": "Walks past the pole"
+        }
+      ],
+      "face": "worried",
+      "sound": "Footsteps"
+    },
+    {
+      "id": 13,
+      "line": 6,
+      "beat": 3,
+      "text": "The baker hangs a sign",
+      "words": [
+        {
+          "word": "The",
+          "start": 12.26,
+          "end": 12.34
+        },
+        {
+          "word": "baker",
+          "start": 12.34,
+          "end": 12.54
+        },
+        {
+          "word": "hangs",
+          "start": 12.54,
+          "end": 12.84
+        },
+        {
+          "word": "a",
+          "start": 12.84,
+          "end": 12.96
+        },
+        {
+          "word": "sign",
+          "start": 12.96,
+          "end": 13.24
+        }
+      ],
+      "start": 12.26,
+      "end": 13.24,
+      "duration": 0.98,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "signClose",
+        "move": "static",
+        "lensMm": 50,
+        "angle": "eye-level",
+        "light": "day, warm sun"
+      },
+      "characters": [
+        {
+          "id": "baker",
+          "position": [
+            -1.3,
+            0,
+            3.3
+          ],
+          "face": "worried",
+          "action": "Hangs the sign"
+        }
+      ],
+      "face": "worried",
+      "sound": "Town music, tick"
+    },
+    {
+      "id": 14,
+      "line": 6,
+      "beat": 3,
+      "text": "Stay 3 steps back",
+      "words": [
+        {
+          "word": "Stay",
+          "start": 13.68,
+          "end": 13.9
+        },
+        {
+          "word": "3",
+          "start": 13.9,
+          "end": 14.16
+        },
+        {
+          "word": "steps",
+          "start": 14.16,
+          "end": 14.44
+        },
+        {
+          "word": "back",
+          "start": 14.44,
+          "end": 14.74
+        }
+      ],
+      "start": 13.68,
+      "end": 14.74,
+      "duration": 1.06,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "signClose",
+        "move": "static",
+        "lensMm": 50,
+        "angle": "eye-level",
+        "light": "day, warm sun"
+      },
+      "characters": [
+        {
+          "id": "baker",
+          "position": [
+            -1.3,
+            0,
+            3.3
+          ],
+          "face": "worried",
+          "action": "Hangs the sign"
+        }
+      ],
+      "face": "worried",
+      "sound": "Town music, tick"
+    },
+    {
+      "id": 15,
+      "line": 7,
+      "beat": 3,
+      "text": "Kids learn to count those",
+      "words": [
+        {
+          "word": "Kids",
+          "start": 15.24,
+          "end": 15.44
+        },
+        {
+          "word": "learn",
+          "start": 15.44,
+          "end": 15.62
+        },
+        {
+          "word": "to",
+          "start": 15.62,
+          "end": 15.78
+        },
+        {
+          "word": "count",
+          "start": 15.78,
+          "end": 15.96
+        },
+        {
+          "word": "those",
+          "start": 15.96,
+          "end": 16.16
+        }
+      ],
+      "start": 15.24,
+      "end": 16.16,
+      "duration": 0.92,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "low",
+        "move": "static",
+        "lensMm": 35,
+        "angle": "low, ground level",
+        "light": "day, warm sun"
+      },
+      "characters": [],
+      "face": "curious",
+      "sound": "Soft tick, footsteps",
+      "crowd": {
+        "count": 200,
+        "face": "curious"
+      }
+    },
+    {
+      "id": 16,
+      "line": 7,
+      "beat": 3,
+      "text": "steps before they learn to",
+      "words": [
+        {
+          "word": "steps",
+          "start": 16.16,
+          "end": 16.42
+        },
+        {
+          "word": "before",
+          "start": 16.42,
+          "end": 16.74
+        },
+        {
+          "word": "they",
+          "start": 16.74,
+          "end": 16.9
+        },
+        {
+          "word": "learn",
+          "start": 16.9,
+          "end": 17.1
+        },
+        {
+          "word": "to",
+          "start": 17.1,
+          "end": 17.3
+        }
+      ],
+      "start": 16.16,
+      "end": 17.3,
+      "duration": 1.14,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "low",
+        "move": "static",
+        "lensMm": 35,
+        "angle": "low, ground level",
+        "light": "day, warm sun"
+      },
+      "characters": [],
+      "face": "curious",
+      "sound": "Soft tick, footsteps",
+      "crowd": {
+        "count": 200,
+        "face": "curious"
+      }
+    },
+    {
+      "id": 17,
+      "line": 7,
+      "beat": 3,
+      "text": "read",
+      "words": [
+        {
+          "word": "read",
+          "start": 17.3,
+          "end": 17.5
+        }
+      ],
+      "start": 17.3,
+      "end": 17.5,
+      "duration": 0.2,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "low",
+        "move": "static",
+        "lensMm": 35,
+        "angle": "low, ground level",
+        "light": "day, warm sun"
+      },
+      "characters": [],
+      "face": "curious",
+      "sound": "Soft tick, footsteps",
+      "crowd": {
+        "count": 200,
+        "face": "curious"
+      }
+    },
+    {
+      "id": 18,
+      "line": 8,
+      "beat": 4,
+      "text": "Grandpa Ned says the button",
+      "words": [
+        {
+          "word": "Grandpa",
+          "start": 18.22,
+          "end": 18.36
+        },
+        {
+          "word": "Ned",
+          "start": 18.36,
+          "end": 18.74
+        },
+        {
+          "word": "says",
+          "start": 18.74,
+          "end": 18.98
+        },
+        {
+          "word": "the",
+          "start": 18.98,
+          "end": 19.16
+        },
+        {
+          "word": "button",
+          "start": 19.16,
+          "end": 19.36
+        }
+      ],
+      "start": 18.22,
+      "end": 19.36,
+      "duration": 1.14,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "medium",
+        "move": "static",
+        "lensMm": 35,
+        "angle": "eye-level",
+        "light": "day, warm sun",
+        "targetCharacter": "grandpaNed"
+      },
+      "characters": [
+        {
+          "id": "grandpaNed",
+          "position": [
+            -2.0,
+            0,
+            1.0
+          ],
+          "face": "calm",
+          "action": "Tells the kids, stick in hand"
+        }
+      ],
+      "face": "calm",
+      "sound": "Town music"
+    },
+    {
+      "id": 19,
+      "line": 8,
+      "beat": 4,
+      "text": "is 100 years old",
+      "words": [
+        {
+          "word": "is",
+          "start": 19.36,
+          "end": 19.48
+        },
+        {
+          "word": "100",
+          "start": 19.48,
+          "end": 19.8
+        },
+        {
+          "word": "years",
+          "start": 19.8,
+          "end": 20.02
+        },
+        {
+          "word": "old",
+          "start": 20.02,
+          "end": 20.34
+        }
+      ],
+      "start": 19.36,
+      "end": 20.34,
+      "duration": 0.98,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "medium",
+        "move": "static",
+        "lensMm": 35,
+        "angle": "eye-level",
+        "light": "day, warm sun",
+        "targetCharacter": "grandpaNed"
+      },
+      "characters": [
+        {
+          "id": "grandpaNed",
+          "position": [
+            -2.0,
+            0,
+            1.0
+          ],
+          "face": "calm",
+          "action": "Tells the kids, stick in hand"
+        }
+      ],
+      "face": "calm",
+      "sound": "Town music"
+    },
+    {
+      "id": 20,
+      "line": 9,
+      "beat": 4,
+      "text": "He also says nobody remembers",
+      "words": [
+        {
+          "word": "He",
+          "start": 20.64,
+          "end": 20.78
+        },
+        {
+          "word": "also",
+          "start": 20.78,
+          "end": 21.04
+        },
+        {
+          "word": "says",
+          "start": 21.04,
+          "end": 21.26
+        },
+        {
+          "word": "nobody",
+          "start": 21.26,
+          "end": 21.52
+        },
+        {
+          "word": "remembers",
+          "start": 21.52,
+          "end": 21.94
+        }
+      ],
+      "start": 20.64,
+      "end": 21.94,
+      "duration": 1.3,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "close",
+        "move": "static",
+        "lensMm": 50,
+        "angle": "eye-level",
+        "light": "day, warm sun",
+        "targetCharacter": "grandpaNed"
+      },
+      "characters": [
+        {
+          "id": "grandpaNed",
+          "position": [
+            -2.0,
+            0,
+            1.0
+          ],
+          "face": "calm",
+          "action": "Tells the kids"
+        }
+      ],
+      "face": "curious",
+      "sound": "Town music",
+      "crowd": {
+        "count": 200,
+        "face": "curious"
+      }
+    },
+    {
+      "id": 21,
+      "line": 9,
+      "beat": 4,
+      "text": "what it does",
+      "words": [
+        {
+          "word": "what",
+          "start": 21.94,
+          "end": 22.2
+        },
+        {
+          "word": "it",
+          "start": 22.2,
+          "end": 22.3
+        },
+        {
+          "word": "does",
+          "start": 22.3,
+          "end": 22.46
+        }
+      ],
+      "start": 21.94,
+      "end": 22.46,
+      "duration": 0.52,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "close",
+        "move": "static",
+        "lensMm": 50,
+        "angle": "eye-level",
+        "light": "day, warm sun",
+        "targetCharacter": "grandpaNed"
+      },
+      "characters": [
+        {
+          "id": "grandpaNed",
+          "position": [
+            -2.0,
+            0,
+            1.0
+          ],
+          "face": "calm",
+          "action": "Tells the kids"
+        }
+      ],
+      "face": "curious",
+      "sound": "Town music",
+      "crowd": {
+        "count": 200,
+        "face": "curious"
+      }
+    },
+    {
+      "id": 22,
+      "line": 10,
+      "beat": 4,
+      "text": "That never stopped anyone from",
+      "words": [
+        {
+          "word": "That",
+          "start": 23.28,
+          "end": 23.46
+        },
+        {
+          "word": "never",
+          "start": 23.46,
+          "end": 23.74
+        },
+        {
+          "word": "stopped",
+          "start": 23.74,
+          "end": 24.02
+        },
+        {
+          "word": "anyone",
+          "start": 24.02,
+          "end": 24.34
+        },
+        {
+          "word": "from",
+          "start": 24.34,
+          "end": 24.52
+        }
+      ],
+      "start": 23.28,
+      "end": 24.52,
+      "duration": 1.24,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "wide",
+        "move": "static",
+        "lensMm": 24,
+        "angle": "low, eye-level",
+        "light": "day, warm sun"
+      },
+      "characters": [],
+      "face": "scared",
+      "sound": "Footsteps",
+      "crowd": {
+        "count": 200,
+        "face": "scared"
+      }
+    },
+    {
+      "id": 23,
+      "line": 10,
+      "beat": 4,
+      "text": "being afraid of it",
+      "words": [
+        {
+          "word": "being",
+          "start": 24.52,
+          "end": 24.66
+        },
+        {
+          "word": "afraid",
+          "start": 24.66,
+          "end": 24.92
+        },
+        {
+          "word": "of",
+          "start": 24.92,
+          "end": 25.08
+        },
+        {
+          "word": "it",
+          "start": 25.08,
+          "end": 25.24
+        }
+      ],
+      "start": 24.52,
+      "end": 25.24,
+      "duration": 0.72,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "wide",
+        "move": "static",
+        "lensMm": 24,
+        "angle": "low, eye-level",
+        "light": "day, warm sun"
+      },
+      "characters": [],
+      "face": "scared",
+      "sound": "Footsteps",
+      "crowd": {
+        "count": 200,
+        "face": "scared"
+      }
+    },
+    {
+      "id": 24,
+      "line": 11,
+      "beat": 4,
+      "text": "People cross the street so",
+      "words": [
+        {
+          "word": "People",
+          "start": 25.56,
+          "end": 25.72
+        },
+        {
+          "word": "cross",
+          "start": 25.72,
+          "end": 25.98
+        },
+        {
+          "word": "the",
+          "start": 25.98,
+          "end": 26.16
+        },
+        {
+          "word": "street",
+          "start": 26.16,
+          "end": 26.38
+        },
+        {
+          "word": "so",
+          "start": 26.38,
+          "end": 26.56
+        }
+      ],
+      "start": 25.56,
+      "end": 26.56,
+      "duration": 1.0,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "wideHigh",
+        "move": "static",
+        "lensMm": 24,
+        "angle": "high, looking down",
+        "light": "day, warm sun"
+      },
+      "characters": [],
+      "face": "worried",
+      "sound": "Footsteps",
+      "crowd": {
+        "count": 200,
+        "face": "worried"
+      }
+    },
+    {
+      "id": 25,
+      "line": 11,
+      "beat": 4,
+      "text": "their shadows won't touch it",
+      "words": [
+        {
+          "word": "their",
+          "start": 26.56,
+          "end": 26.7
+        },
+        {
+          "word": "shadows",
+          "start": 26.7,
+          "end": 26.96
+        },
+        {
+          "word": "won't",
+          "start": 26.96,
+          "end": 27.34
+        },
+        {
+          "word": "touch",
+          "start": 27.34,
+          "end": 27.54
+        },
+        {
+          "word": "it",
+          "start": 27.54,
+          "end": 27.74
+        }
+      ],
+      "start": 26.56,
+      "end": 27.74,
+      "duration": 1.18,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "wideHigh",
+        "move": "static",
+        "lensMm": 24,
+        "angle": "high, looking down",
+        "light": "day, warm sun"
+      },
+      "characters": [],
+      "face": "worried",
+      "sound": "Footsteps",
+      "crowd": {
+        "count": 200,
+        "face": "worried"
+      }
+    },
+    {
+      "id": 26,
+      "line": 12,
+      "beat": 5,
+      "text": "Then there is Mia She",
+      "words": [
+        {
+          "word": "Then",
+          "start": 27.74,
+          "end": 28.16
+        },
+        {
+          "word": "there",
+          "start": 28.16,
+          "end": 28.3
+        },
+        {
+          "word": "is",
+          "start": 28.3,
+          "end": 28.46
+        },
+        {
+          "word": "Mia",
+          "start": 28.46,
+          "end": 28.6
+        },
+        {
+          "word": "She",
+          "start": 29.0,
+          "end": 29.1
+        }
+      ],
+      "start": 27.74,
+      "end": 29.1,
+      "duration": 1.36,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "medium",
+        "move": "static",
+        "lensMm": 35,
+        "angle": "eye-level",
+        "light": "day, warm sun",
+        "targetCharacter": "mia"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            1.7,
+            0,
+            0.6
+          ],
+          "face": "neutral",
+          "action": "sit",
+          "faceChanges": [
+            {
+              "at": 28.46,
+              "face": "happy"
+            }
+          ]
+        }
+      ],
+      "face": "neutral",
+      "sound": "Gentle music, bird"
+    },
+    {
+      "id": 27,
+      "line": 12,
+      "beat": 5,
+      "text": "is 9 years old",
+      "words": [
+        {
+          "word": "is",
+          "start": 29.1,
+          "end": 29.24
+        },
+        {
+          "word": "9",
+          "start": 29.24,
+          "end": 29.42
+        },
+        {
+          "word": "years",
+          "start": 29.42,
+          "end": 29.64
+        },
+        {
+          "word": "old",
+          "start": 29.64,
+          "end": 29.92
+        }
+      ],
+      "start": 29.1,
+      "end": 29.92,
+      "duration": 0.82,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "medium",
+        "move": "static",
+        "lensMm": 35,
+        "angle": "eye-level",
+        "light": "day, warm sun",
+        "targetCharacter": "mia"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            1.7,
+            0,
+            0.6
+          ],
+          "face": "neutral",
+          "action": "sit"
+        }
+      ],
+      "face": "neutral",
+      "sound": "Gentle music, bird"
+    },
+    {
+      "id": 28,
+      "line": 13,
+      "beat": 5,
+      "text": "Mia is the only kid",
+      "words": [
+        {
+          "word": "Mia",
+          "start": 30.2,
+          "end": 30.34
+        },
+        {
+          "word": "is",
+          "start": 30.34,
+          "end": 30.46
+        },
+        {
+          "word": "the",
+          "start": 30.46,
+          "end": 30.54
+        },
+        {
+          "word": "only",
+          "start": 30.54,
+          "end": 30.76
+        },
+        {
+          "word": "kid",
+          "start": 30.76,
+          "end": 31.0
+        }
+      ],
+      "start": 30.2,
+      "end": 31.0,
+      "duration": 0.8,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "close",
+        "move": "static",
+        "lensMm": 50,
+        "angle": "eye-level",
+        "light": "day, warm sun",
+        "targetCharacter": "mia"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            1.7,
+            0,
+            0.6
+          ],
+          "face": "curious",
+          "action": "sit"
+        }
+      ],
+      "face": "curious",
+      "sound": "Gentle music"
+    },
+    {
+      "id": 29,
+      "line": 13,
+      "beat": 5,
+      "text": "who isn't scared",
+      "words": [
+        {
+          "word": "who",
+          "start": 31.0,
+          "end": 31.14
+        },
+        {
+          "word": "isn't",
+          "start": 31.14,
+          "end": 31.4
+        },
+        {
+          "word": "scared",
+          "start": 31.4,
+          "end": 31.74
+        }
+      ],
+      "start": 31.0,
+      "end": 31.74,
+      "duration": 0.74,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "close",
+        "move": "static",
+        "lensMm": 50,
+        "angle": "eye-level",
+        "light": "day, warm sun",
+        "targetCharacter": "mia"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            1.7,
+            0,
+            0.6
+          ],
+          "face": "curious",
+          "action": "sit"
+        }
+      ],
+      "face": "curious",
+      "sound": "Gentle music"
+    },
+    {
+      "id": 30,
+      "line": 14,
+      "beat": 5,
+      "text": "She sits on the bench",
+      "words": [
+        {
+          "word": "She",
+          "start": 32.1,
+          "end": 32.3
+        },
+        {
+          "word": "sits",
+          "start": 32.3,
+          "end": 32.42
+        },
+        {
+          "word": "on",
+          "start": 32.42,
+          "end": 32.56
+        },
+        {
+          "word": "the",
+          "start": 32.56,
+          "end": 32.66
+        },
+        {
+          "word": "bench",
+          "start": 32.66,
+          "end": 32.86
+        }
+      ],
+      "start": 32.1,
+      "end": 32.86,
+      "duration": 0.76,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "wide",
+        "move": "static",
+        "lensMm": 24,
+        "angle": "low, eye-level",
+        "light": "day, warm sun"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            1.7,
+            0,
+            0.6
+          ],
+          "face": "calm",
+          "action": "sit"
+        }
+      ],
+      "face": "calm",
+      "sound": "Gentle music, bird"
+    },
+    {
+      "id": 31,
+      "line": 14,
+      "beat": 5,
+      "text": "beside it every afternoon",
+      "words": [
+        {
+          "word": "beside",
+          "start": 32.86,
+          "end": 33.18
+        },
+        {
+          "word": "it",
+          "start": 33.18,
+          "end": 33.34
+        },
+        {
+          "word": "every",
+          "start": 33.34,
+          "end": 33.56
+        },
+        {
+          "word": "afternoon",
+          "start": 33.56,
+          "end": 34.04
+        }
+      ],
+      "start": 32.86,
+      "end": 34.04,
+      "duration": 1.18,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "wide",
+        "move": "static",
+        "lensMm": 24,
+        "angle": "low, eye-level",
+        "light": "day, warm sun"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            1.7,
+            0,
+            0.6
+          ],
+          "face": "calm",
+          "action": "sit"
+        }
+      ],
+      "face": "calm",
+      "sound": "Gentle music, bird"
+    },
+    {
+      "id": 32,
+      "line": 15,
+      "beat": 5,
+      "text": "She waves at it She",
+      "words": [
+        {
+          "word": "She",
+          "start": 34.44,
+          "end": 34.56
+        },
+        {
+          "word": "waves",
+          "start": 34.56,
+          "end": 34.82
+        },
+        {
+          "word": "at",
+          "start": 34.82,
+          "end": 34.96
+        },
+        {
+          "word": "it",
+          "start": 34.96,
+          "end": 35.08
+        },
+        {
+          "word": "She",
+          "start": 35.3,
+          "end": 35.44
+        }
+      ],
+      "start": 34.44,
+      "end": 35.44,
+      "duration": 1.0,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "close",
+        "move": "static",
+        "lensMm": 50,
+        "angle": "eye-level",
+        "light": "day, warm sun",
+        "targetCharacter": "mia"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            1.7,
+            0,
+            0.6
+          ],
+          "face": "happy",
+          "action": "sit and wave"
+        }
+      ],
+      "face": "happy",
+      "sound": "Quiet, bird"
+    },
+    {
+      "id": 33,
+      "line": 15,
+      "beat": 5,
+      "text": "says good morning to it",
+      "words": [
+        {
+          "word": "says",
+          "start": 35.44,
+          "end": 35.58
+        },
+        {
+          "word": "good",
+          "start": 35.58,
+          "end": 35.78
+        },
+        {
+          "word": "morning",
+          "start": 35.78,
+          "end": 36.1
+        },
+        {
+          "word": "to",
+          "start": 36.1,
+          "end": 36.34
+        },
+        {
+          "word": "it",
+          "start": 36.34,
+          "end": 36.5
+        }
+      ],
+      "start": 35.44,
+      "end": 36.5,
+      "duration": 1.06,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "close",
+        "move": "static",
+        "lensMm": 50,
+        "angle": "eye-level",
+        "light": "day, warm sun",
+        "targetCharacter": "mia"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            1.7,
+            0,
+            0.6
+          ],
+          "face": "happy",
+          "action": "sit"
+        }
+      ],
+      "face": "happy",
+      "sound": "Quiet, bird"
+    },
+    {
+      "id": 34,
+      "line": 16,
+      "beat": 5,
+      "text": "The town thinks she is",
+      "words": [
+        {
+          "word": "The",
+          "start": 36.88,
+          "end": 36.96
+        },
+        {
+          "word": "town",
+          "start": 36.96,
+          "end": 37.16
+        },
+        {
+          "word": "thinks",
+          "start": 37.16,
+          "end": 37.4
+        },
+        {
+          "word": "she",
+          "start": 37.4,
+          "end": 37.62
+        },
+        {
+          "word": "is",
+          "start": 37.62,
+          "end": 37.74
+        }
+      ],
+      "start": 36.88,
+      "end": 37.74,
+      "duration": 0.86,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "medium",
+        "move": "static",
+        "lensMm": 35,
+        "angle": "eye-level",
+        "light": "day, warm sun",
+        "targetCharacter": "mia"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            1.7,
+            0,
+            0.6
+          ],
+          "face": "neutral",
+          "action": "sit"
+        }
+      ],
+      "face": "curious",
+      "sound": "Gentle music",
+      "crowd": {
+        "count": 200,
+        "face": "curious"
+      }
+    },
+    {
+      "id": 35,
+      "line": 16,
+      "beat": 5,
+      "text": "a little strange",
+      "words": [
+        {
+          "word": "a",
+          "start": 37.74,
+          "end": 37.82
+        },
+        {
+          "word": "little",
+          "start": 37.82,
+          "end": 37.96
+        },
+        {
+          "word": "strange",
+          "start": 37.96,
+          "end": 38.32
+        }
+      ],
+      "start": 37.74,
+      "end": 38.32,
+      "duration": 0.58,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "medium",
+        "move": "static",
+        "lensMm": 35,
+        "angle": "eye-level",
+        "light": "day, warm sun",
+        "targetCharacter": "mia"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            1.7,
+            0,
+            0.6
+          ],
+          "face": "neutral",
+          "action": "sit"
+        }
+      ],
+      "face": "curious",
+      "sound": "Gentle music",
+      "crowd": {
+        "count": 200,
+        "face": "curious"
+      }
+    },
+    {
+      "id": 36,
+      "line": 17,
+      "beat": 5,
+      "text": "Mia thinks the button looks",
+      "words": [
+        {
+          "word": "Mia",
+          "start": 38.82,
+          "end": 38.92
+        },
+        {
+          "word": "thinks",
+          "start": 38.92,
+          "end": 39.1
+        },
+        {
+          "word": "the",
+          "start": 39.1,
+          "end": 39.32
+        },
+        {
+          "word": "button",
+          "start": 39.32,
+          "end": 39.52
+        },
+        {
+          "word": "looks",
+          "start": 39.52,
+          "end": 39.76
+        }
+      ],
+      "start": 38.82,
+      "end": 39.76,
+      "duration": 0.94,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "close",
+        "move": "static",
+        "lensMm": 50,
+        "angle": "eye-level",
+        "light": "day, warm sun",
+        "targetCharacter": "mia"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            1.7,
+            0,
+            0.6
+          ],
+          "face": "gentle",
+          "action": "sit"
+        }
+      ],
+      "face": "gentle",
+      "sound": "Gentle music"
+    },
+    {
+      "id": 37,
+      "line": 17,
+      "beat": 5,
+      "text": "lonely",
+      "words": [
+        {
+          "word": "lonely",
+          "start": 39.76,
+          "end": 40.14
+        }
+      ],
+      "start": 39.76,
+      "end": 40.14,
+      "duration": 0.38,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "close",
+        "move": "static",
+        "lensMm": 50,
+        "angle": "eye-level",
+        "light": "day, warm sun",
+        "targetCharacter": "mia"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            1.7,
+            0,
+            0.6
+          ],
+          "face": "gentle",
+          "action": "sit"
+        }
+      ],
+      "face": "gentle",
+      "sound": "Gentle music"
+    },
+    {
+      "id": 38,
+      "line": 18,
+      "beat": 7,
+      "text": "On the last night of",
+      "words": [
+        {
+          "word": "On",
+          "start": 40.68,
+          "end": 40.82
+        },
+        {
+          "word": "the",
+          "start": 40.82,
+          "end": 40.88
+        },
+        {
+          "word": "last",
+          "start": 40.88,
+          "end": 41.16
+        },
+        {
+          "word": "night",
+          "start": 41.16,
+          "end": 41.32
+        },
+        {
+          "word": "of",
+          "start": 41.32,
+          "end": 41.44
+        }
+      ],
+      "start": 40.68,
+      "end": 41.44,
+      "duration": 0.76,
+      "set": "town-square-night",
+      "place": "town-square-night",
+      "camera": {
+        "preset": "wide",
+        "move": "static",
+        "lensMm": 24,
+        "angle": "low, eye-level",
+        "light": "night, street lamps warm"
+      },
+      "characters": [],
+      "face": "neutral",
+      "sound": "Music stops, hum",
+      "crowd": {
+        "count": 200,
+        "face": "neutral"
+      }
+    },
+    {
+      "id": 39,
+      "line": 18,
+      "beat": 7,
+      "text": "the year the square fills",
+      "words": [
+        {
+          "word": "the",
+          "start": 41.44,
+          "end": 41.5
+        },
+        {
+          "word": "year",
+          "start": 41.5,
+          "end": 41.66
+        },
+        {
+          "word": "the",
+          "start": 41.76,
+          "end": 41.82
+        },
+        {
+          "word": "square",
+          "start": 41.82,
+          "end": 42.04
+        },
+        {
+          "word": "fills",
+          "start": 42.04,
+          "end": 42.36
+        }
+      ],
+      "start": 41.44,
+      "end": 42.36,
+      "duration": 0.92,
+      "set": "town-square-night",
+      "place": "town-square-night",
+      "camera": {
+        "preset": "wide",
+        "move": "static",
+        "lensMm": 24,
+        "angle": "low, eye-level",
+        "light": "night, street lamps warm"
+      },
+      "characters": [],
+      "face": "neutral",
+      "sound": "Music stops, hum",
+      "crowd": {
+        "count": 200,
+        "face": "neutral"
+      }
+    },
+    {
+      "id": 40,
+      "line": 18,
+      "beat": 7,
+      "text": "up",
+      "words": [
+        {
+          "word": "up",
+          "start": 42.36,
+          "end": 42.56
+        }
+      ],
+      "start": 42.36,
+      "end": 42.56,
+      "duration": 0.2,
+      "set": "town-square-night",
+      "place": "town-square-night",
+      "camera": {
+        "preset": "wide",
+        "move": "static",
+        "lensMm": 24,
+        "angle": "low, eye-level",
+        "light": "night, street lamps warm"
+      },
+      "characters": [],
+      "face": "neutral",
+      "sound": "Music stops, hum",
+      "crowd": {
+        "count": 200,
+        "face": "neutral"
+      }
+    },
+    {
+      "id": 41,
+      "line": 19,
+      "beat": 7,
+      "text": "200 people stand exactly 3",
+      "words": [
+        {
+          "word": "200",
+          "start": 42.98,
+          "end": 43.26
+        },
+        {
+          "word": "people",
+          "start": 43.26,
+          "end": 43.68
+        },
+        {
+          "word": "stand",
+          "start": 43.68,
+          "end": 43.9
+        },
+        {
+          "word": "exactly",
+          "start": 43.9,
+          "end": 44.4
+        },
+        {
+          "word": "3",
+          "start": 44.4,
+          "end": 44.64
+        }
+      ],
+      "start": 42.98,
+      "end": 44.64,
+      "duration": 1.66,
+      "set": "town-square-night",
+      "place": "town-square-night",
+      "camera": {
+        "preset": "drift",
+        "move": "drift",
+        "lensMm": 28,
+        "angle": "eye-level",
+        "light": "night, street lamps warm",
+        "moveEnd": [
+          5,
+          1.6,
+          5
+        ]
+      },
+      "characters": [],
+      "face": "holding-breath",
+      "sound": "Near-silence",
+      "crowd": {
+        "count": 200,
+        "face": "holding-breath"
+      }
+    },
+    {
+      "id": 42,
+      "line": 19,
+      "beat": 7,
+      "text": "steps back shoulder to shoulder",
+      "words": [
+        {
+          "word": "steps",
+          "start": 44.64,
+          "end": 44.88
+        },
+        {
+          "word": "back",
+          "start": 44.88,
+          "end": 45.28
+        },
+        {
+          "word": "shoulder",
+          "start": 45.52,
+          "end": 45.66
+        },
+        {
+          "word": "to",
+          "start": 45.66,
+          "end": 45.92
+        },
+        {
+          "word": "shoulder",
+          "start": 45.92,
+          "end": 46.18
+        }
+      ],
+      "start": 44.64,
+      "end": 46.18,
+      "duration": 1.54,
+      "set": "town-square-night",
+      "place": "town-square-night",
+      "camera": {
+        "preset": "drift",
+        "move": "drift",
+        "lensMm": 28,
+        "angle": "eye-level",
+        "light": "night, street lamps warm",
+        "moveEnd": [
+          5,
+          1.6,
+          5
+        ]
+      },
+      "characters": [],
+      "face": "holding-breath",
+      "sound": "Near-silence",
+      "crowd": {
+        "count": 200,
+        "face": "holding-breath"
+      }
+    },
+    {
+      "id": 43,
+      "line": 20,
+      "beat": 7,
+      "text": "The clock tower begins to",
+      "words": [
+        {
+          "word": "The",
+          "start": 46.96,
+          "end": 47.24
+        },
+        {
+          "word": "clock",
+          "start": 47.24,
+          "end": 47.4
+        },
+        {
+          "word": "tower",
+          "start": 47.4,
+          "end": 47.68
+        },
+        {
+          "word": "begins",
+          "start": 47.68,
+          "end": 47.96
+        },
+        {
+          "word": "to",
+          "start": 47.96,
+          "end": 48.24
+        }
+      ],
+      "start": 46.96,
+      "end": 48.24,
+      "duration": 1.28,
+      "set": "town-square-night",
+      "place": "town-square-night",
+      "camera": {
+        "preset": "towerClose",
+        "move": "static",
+        "lensMm": 50,
+        "angle": "low, looking up",
+        "light": "night, street lamps warm"
+      },
+      "characters": [],
+      "face": "neutral",
+      "sound": "Hum",
+      "emptyOk": true
+    },
+    {
+      "id": 44,
+      "line": 20,
+      "beat": 7,
+      "text": "hum",
+      "words": [
+        {
+          "word": "hum",
+          "start": 48.24,
+          "end": 48.34
+        }
+      ],
+      "start": 48.24,
+      "end": 48.34,
+      "duration": 0.1,
+      "set": "town-square-night",
+      "place": "town-square-night",
+      "camera": {
+        "preset": "towerClose",
+        "move": "static",
+        "lensMm": 50,
+        "angle": "low, looking up",
+        "light": "night, street lamps warm"
+      },
+      "characters": [],
+      "face": "neutral",
+      "sound": "Hum",
+      "emptyOk": true
+    },
+    {
+      "id": 45,
+      "line": 21,
+      "beat": 7,
+      "text": "The lights flicker one street",
+      "words": [
+        {
+          "word": "The",
+          "start": 48.76,
+          "end": 48.98
+        },
+        {
+          "word": "lights",
+          "start": 48.98,
+          "end": 49.18
+        },
+        {
+          "word": "flicker",
+          "start": 49.18,
+          "end": 49.56
+        },
+        {
+          "word": "one",
+          "start": 49.56,
+          "end": 49.76
+        },
+        {
+          "word": "street",
+          "start": 49.76,
+          "end": 50.06
+        }
+      ],
+      "start": 48.76,
+      "end": 50.06,
+      "duration": 1.3,
+      "set": "town-square-night",
+      "place": "town-square-night",
+      "camera": {
+        "preset": "wide",
+        "move": "static",
+        "lensMm": 24,
+        "angle": "low, eye-level",
+        "light": "night, street lamps warm"
+      },
+      "characters": [],
+      "face": "worried",
+      "sound": "Flicker",
+      "crowd": {
+        "count": 200,
+        "face": "worried"
+      },
+      "propStates": {
+        "lights": "flicker"
+      }
+    },
+    {
+      "id": 46,
+      "line": 21,
+      "beat": 7,
+      "text": "at a time",
+      "words": [
+        {
+          "word": "at",
+          "start": 50.06,
+          "end": 50.18
+        },
+        {
+          "word": "a",
+          "start": 50.18,
+          "end": 50.28
+        },
+        {
+          "word": "time",
+          "start": 50.28,
+          "end": 50.54
+        }
+      ],
+      "start": 50.06,
+      "end": 50.54,
+      "duration": 0.48,
+      "set": "town-square-night",
+      "place": "town-square-night",
+      "camera": {
+        "preset": "wide",
+        "move": "static",
+        "lensMm": 24,
+        "angle": "low, eye-level",
+        "light": "night, street lamps warm"
+      },
+      "characters": [],
+      "face": "worried",
+      "sound": "Flicker",
+      "crowd": {
+        "count": 200,
+        "face": "worried"
+      },
+      "propStates": {
+        "lights": "flicker"
+      }
+    },
+    {
+      "id": 47,
+      "line": 22,
+      "beat": 7,
+      "text": "The fountain stops The wind",
+      "words": [
+        {
+          "word": "The",
+          "start": 50.78,
+          "end": 50.9
+        },
+        {
+          "word": "fountain",
+          "start": 50.9,
+          "end": 51.1
+        },
+        {
+          "word": "stops",
+          "start": 51.1,
+          "end": 51.44
+        },
+        {
+          "word": "The",
+          "start": 51.72,
+          "end": 51.82
+        },
+        {
+          "word": "wind",
+          "start": 51.82,
+          "end": 51.98
+        }
+      ],
+      "start": 50.78,
+      "end": 51.98,
+      "duration": 1.2,
+      "set": "town-square-night",
+      "place": "town-square-night",
+      "camera": {
+        "preset": "fountainClose",
+        "move": "static",
+        "lensMm": 24,
+        "angle": "low, eye-level",
+        "light": "night, street lamps warm"
+      },
+      "characters": [],
+      "face": "holding-breath",
+      "sound": "Near-silence",
+      "crowd": {
+        "count": 200,
+        "face": "holding-breath"
+      },
+      "propStates": {
+        "fountain": "stopped",
+        "wind": "stopped",
+        "birds": "stopped"
+      }
+    },
+    {
+      "id": 48,
+      "line": 22,
+      "beat": 7,
+      "text": "stops Even the birds stop",
+      "words": [
+        {
+          "word": "stops",
+          "start": 51.98,
+          "end": 52.36
+        },
+        {
+          "word": "Even",
+          "start": 52.72,
+          "end": 52.9
+        },
+        {
+          "word": "the",
+          "start": 52.9,
+          "end": 53.06
+        },
+        {
+          "word": "birds",
+          "start": 53.06,
+          "end": 53.24
+        },
+        {
+          "word": "stop",
+          "start": 53.24,
+          "end": 53.6
+        }
+      ],
+      "start": 51.98,
+      "end": 53.6,
+      "duration": 1.62,
+      "set": "town-square-night",
+      "place": "town-square-night",
+      "camera": {
+        "preset": "fountainClose",
+        "move": "static",
+        "lensMm": 24,
+        "angle": "low, eye-level",
+        "light": "night, street lamps warm"
+      },
+      "characters": [],
+      "face": "holding-breath",
+      "sound": "Near-silence",
+      "crowd": {
+        "count": 200,
+        "face": "holding-breath"
+      },
+      "propStates": {
+        "fountain": "stopped",
+        "wind": "stopped",
+        "birds": "stopped"
+      }
+    },
+    {
+      "id": 49,
+      "line": 23,
+      "beat": 7,
+      "text": "All 200 people hold their",
+      "words": [
+        {
+          "word": "All",
+          "start": 54.1,
+          "end": 54.32
+        },
+        {
+          "word": "200",
+          "start": 54.32,
+          "end": 54.7
+        },
+        {
+          "word": "people",
+          "start": 54.7,
+          "end": 55.02
+        },
+        {
+          "word": "hold",
+          "start": 55.02,
+          "end": 55.26
+        },
+        {
+          "word": "their",
+          "start": 55.26,
+          "end": 55.38
+        }
+      ],
+      "start": 54.1,
+      "end": 55.38,
+      "duration": 1.28,
+      "set": "town-square-night",
+      "place": "town-square-night",
+      "camera": {
+        "preset": "close",
+        "move": "static",
+        "lensMm": 50,
+        "angle": "eye-level",
+        "light": "night, street lamps warm"
+      },
+      "characters": [],
+      "face": "holding-breath",
+      "sound": "Near-silence",
+      "crowd": {
+        "count": 200,
+        "face": "holding-breath"
+      },
+      "propStates": {
+        "wind": "stopped",
+        "fountain": "stopped",
+        "birds": "stopped"
+      }
+    },
+    {
+      "id": 50,
+      "line": 23,
+      "beat": 7,
+      "text": "breath together",
+      "words": [
+        {
+          "word": "breath",
+          "start": 55.38,
+          "end": 55.56
+        },
+        {
+          "word": "together",
+          "start": 55.56,
+          "end": 56.0
+        }
+      ],
+      "start": 55.38,
+      "end": 56.0,
+      "duration": 0.62,
+      "set": "town-square-night",
+      "place": "town-square-night",
+      "camera": {
+        "preset": "close",
+        "move": "static",
+        "lensMm": 50,
+        "angle": "eye-level",
+        "light": "night, street lamps warm"
+      },
+      "characters": [],
+      "face": "holding-breath",
+      "sound": "Near-silence",
+      "crowd": {
+        "count": 200,
+        "face": "holding-breath"
+      },
+      "propStates": {
+        "wind": "stopped",
+        "fountain": "stopped",
+        "birds": "stopped"
+      }
+    },
+    {
+      "id": 51,
+      "line": 24,
+      "beat": 8,
+      "text": "Mia walks forward One step",
+      "words": [
+        {
+          "word": "Mia",
+          "start": 56.0,
+          "end": 56.44
+        },
+        {
+          "word": "walks",
+          "start": 56.44,
+          "end": 56.72
+        },
+        {
+          "word": "forward",
+          "start": 56.72,
+          "end": 57.14
+        },
+        {
+          "word": "One",
+          "start": 57.14,
+          "end": 57.6
+        },
+        {
+          "word": "step",
+          "start": 57.6,
+          "end": 57.94
+        }
+      ],
+      "start": 56.0,
+      "end": 57.94,
+      "duration": 1.94,
+      "set": "town-square-night",
+      "place": "town-square-night",
+      "camera": {
+        "preset": "low",
+        "move": "static",
+        "lensMm": 35,
+        "angle": "low, ground level",
+        "light": "night, street lamps warm",
+        "targetCharacter": "mia"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            0.7,
+            0,
+            1.3
+          ],
+          "face": "determined",
+          "action": "Mia steps on \"One\", \"Two\", \"Three\""
+        }
+      ],
+      "face": "determined",
+      "sound": "Footsteps one, two, three \u2014 no music",
+      "crowd": {
+        "count": 200,
+        "face": "holding-breath"
+      },
+      "propStates": {
+        "wind": "stopped",
+        "fountain": "stopped",
+        "birds": "stopped"
+      }
+    },
+    {
+      "id": 52,
+      "line": 24,
+      "beat": 8,
+      "text": "Two steps Three steps",
+      "words": [
+        {
+          "word": "Two",
+          "start": 58.18,
+          "end": 58.42
+        },
+        {
+          "word": "steps",
+          "start": 58.42,
+          "end": 58.72
+        },
+        {
+          "word": "Three",
+          "start": 58.96,
+          "end": 59.14
+        },
+        {
+          "word": "steps",
+          "start": 59.14,
+          "end": 59.58
+        }
+      ],
+      "start": 58.18,
+      "end": 59.58,
+      "duration": 1.4,
+      "set": "town-square-night",
+      "place": "town-square-night",
+      "camera": {
+        "preset": "low",
+        "move": "static",
+        "lensMm": 35,
+        "angle": "low, ground level",
+        "light": "night, street lamps warm",
+        "targetCharacter": "mia"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            0.7,
+            0,
+            1.3
+          ],
+          "face": "determined",
+          "action": "Mia steps on \"One\", \"Two\", \"Three\""
+        }
+      ],
+      "face": "determined",
+      "sound": "Footsteps one, two, three \u2014 no music",
+      "crowd": {
+        "count": 200,
+        "face": "holding-breath"
+      },
+      "propStates": {
+        "wind": "stopped",
+        "fountain": "stopped",
+        "birds": "stopped"
+      }
+    },
+    {
+      "id": 53,
+      "line": 25,
+      "beat": 8,
+      "text": "A stranger in a long",
+      "words": [
+        {
+          "word": "A",
+          "start": 59.86,
+          "end": 60.1
+        },
+        {
+          "word": "stranger",
+          "start": 60.1,
+          "end": 60.46
+        },
+        {
+          "word": "in",
+          "start": 60.46,
+          "end": 60.64
+        },
+        {
+          "word": "a",
+          "start": 60.64,
+          "end": 60.72
+        },
+        {
+          "word": "long",
+          "start": 60.72,
+          "end": 61.04
+        }
+      ],
+      "start": 59.86,
+      "end": 61.04,
+      "duration": 1.18,
+      "set": "town-square-night",
+      "place": "town-square-night",
+      "camera": {
+        "preset": "medium",
+        "move": "static",
+        "lensMm": 35,
+        "angle": "eye-level",
+        "light": "night, street lamps warm",
+        "targetCharacter": "stranger"
+      },
+      "characters": [
+        {
+          "id": "stranger",
+          "position": [
+            1.4,
+            0,
+            1.3
+          ],
+          "face": "hidden",
+          "action": "idle"
+        },
+        {
+          "id": "mia",
+          "position": [
+            0.7,
+            0,
+            1.3
+          ],
+          "face": "determined",
+          "action": "idle"
+        }
+      ],
+      "face": "hidden",
+      "sound": "Quiet",
+      "propStates": {
+        "wind": "stopped",
+        "fountain": "stopped",
+        "birds": "stopped"
+      }
+    },
+    {
+      "id": 54,
+      "line": 25,
+      "beat": 8,
+      "text": "grey coat kneels beside her",
+      "words": [
+        {
+          "word": "grey",
+          "start": 61.04,
+          "end": 61.32
+        },
+        {
+          "word": "coat",
+          "start": 61.32,
+          "end": 61.64
+        },
+        {
+          "word": "kneels",
+          "start": 61.64,
+          "end": 61.96
+        },
+        {
+          "word": "beside",
+          "start": 61.96,
+          "end": 62.22
+        },
+        {
+          "word": "her",
+          "start": 62.22,
+          "end": 62.48
+        }
+      ],
+      "start": 61.04,
+      "end": 62.48,
+      "duration": 1.44,
+      "set": "town-square-night",
+      "place": "town-square-night",
+      "camera": {
+        "preset": "medium",
+        "move": "static",
+        "lensMm": 35,
+        "angle": "eye-level",
+        "light": "night, street lamps warm",
+        "targetCharacter": "stranger"
+      },
+      "characters": [
+        {
+          "id": "stranger",
+          "position": [
+            1.4,
+            0,
+            1.3
+          ],
+          "face": "hidden",
+          "action": "Kneels on \"kneels\""
+        },
+        {
+          "id": "mia",
+          "position": [
+            0.7,
+            0,
+            1.3
+          ],
+          "face": "determined",
+          "action": "Stands, listening"
+        }
+      ],
+      "face": "hidden",
+      "sound": "Quiet",
+      "propStates": {
+        "wind": "stopped",
+        "fountain": "stopped",
+        "birds": "stopped"
+      }
+    },
+    {
+      "id": 55,
+      "line": 26,
+      "beat": 8,
+      "text": "He whispers It must be",
+      "words": [
+        {
+          "word": "He",
+          "start": 62.8,
+          "end": 62.88
+        },
+        {
+          "word": "whispers",
+          "start": 62.88,
+          "end": 63.2
+        },
+        {
+          "word": "It",
+          "start": 63.6,
+          "end": 63.74
+        },
+        {
+          "word": "must",
+          "start": 63.74,
+          "end": 63.9
+        },
+        {
+          "word": "be",
+          "start": 63.9,
+          "end": 64.08
+        }
+      ],
+      "start": 62.8,
+      "end": 64.08,
+      "duration": 1.28,
+      "set": "town-square-night",
+      "place": "town-square-night",
+      "camera": {
+        "preset": "close",
+        "move": "static",
+        "lensMm": 50,
+        "angle": "eye-level",
+        "light": "night, street lamps warm",
+        "targetCharacter": "stranger"
+      },
+      "characters": [
+        {
+          "id": "stranger",
+          "position": [
+            1.4,
+            0,
+            1.3
+          ],
+          "face": "whispering",
+          "action": "Whispers on \"whispers\""
+        },
+        {
+          "id": "mia",
+          "position": [
+            0.7,
+            0,
+            1.3
+          ],
+          "face": "shocked",
+          "action": "Listens, eyes wide"
+        }
+      ],
+      "face": "whispering",
+      "sound": "Whisper, no music",
+      "propStates": {
+        "wind": "stopped",
+        "fountain": "stopped",
+        "birds": "stopped"
+      }
+    },
+    {
+      "id": 56,
+      "line": 26,
+      "beat": 8,
+      "text": "pressed before the last bell",
+      "words": [
+        {
+          "word": "pressed",
+          "start": 64.08,
+          "end": 64.34
+        },
+        {
+          "word": "before",
+          "start": 64.34,
+          "end": 64.68
+        },
+        {
+          "word": "the",
+          "start": 64.68,
+          "end": 64.86
+        },
+        {
+          "word": "last",
+          "start": 64.86,
+          "end": 65.1
+        },
+        {
+          "word": "bell",
+          "start": 65.1,
+          "end": 65.42
+        }
+      ],
+      "start": 64.08,
+      "end": 65.42,
+      "duration": 1.34,
+      "set": "town-square-night",
+      "place": "town-square-night",
+      "camera": {
+        "preset": "close",
+        "move": "static",
+        "lensMm": 50,
+        "angle": "eye-level",
+        "light": "night, street lamps warm",
+        "targetCharacter": "stranger"
+      },
+      "characters": [
+        {
+          "id": "stranger",
+          "position": [
+            1.4,
+            0,
+            1.3
+          ],
+          "face": "whispering",
+          "action": "Whispers on \"whispers\""
+        },
+        {
+          "id": "mia",
+          "position": [
+            0.7,
+            0,
+            1.3
+          ],
+          "face": "shocked",
+          "action": "Listens, eyes wide"
+        }
+      ],
+      "face": "whispering",
+      "sound": "Whisper, no music",
+      "propStates": {
+        "wind": "stopped",
+        "fountain": "stopped",
+        "birds": "stopped"
+      }
+    },
+    {
+      "id": 57,
+      "line": 27,
+      "beat": 10,
+      "text": "Not one second later",
+      "words": [
+        {
+          "word": "Not",
+          "start": 65.66,
+          "end": 65.76
+        },
+        {
+          "word": "one",
+          "start": 65.76,
+          "end": 65.98
+        },
+        {
+          "word": "second",
+          "start": 65.98,
+          "end": 66.3
+        },
+        {
+          "word": "later",
+          "start": 66.3,
+          "end": 66.66
+        }
+      ],
+      "start": 65.66,
+      "end": 66.66,
+      "duration": 1.0,
+      "set": "town-square-night",
+      "place": "town-square-night",
+      "camera": {
+        "preset": "close",
+        "move": "static",
+        "lensMm": 50,
+        "angle": "eye-level",
+        "light": "night, street lamps warm",
+        "targetCharacter": "mia"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            0.7,
+            0,
+            1.3
+          ],
+          "face": "shocked",
+          "action": "Mia listens, eyes wide, on \"later\"",
+          "faceChanges": [
+            {
+              "at": 66.3,
+              "face": "determined"
+            }
+          ]
+        },
+        {
+          "id": "stranger",
+          "position": [
+            1.4,
+            0,
+            1.3
+          ],
+          "face": "whispering",
+          "action": "Finishes the whisper"
+        }
+      ],
+      "face": "shocked",
+      "sound": "Whisper, no music",
+      "propStates": {
+        "wind": "stopped",
+        "fountain": "stopped",
+        "birds": "stopped"
+      }
+    },
+    {
+      "id": 58,
+      "line": 28,
+      "beat": 10,
+      "text": "Everyone gasps as the clock",
+      "words": [
+        {
+          "word": "Everyone",
+          "start": 66.98,
+          "end": 67.36
+        },
+        {
+          "word": "gasps",
+          "start": 67.36,
+          "end": 67.9
+        },
+        {
+          "word": "as",
+          "start": 67.9,
+          "end": 68.06
+        },
+        {
+          "word": "the",
+          "start": 68.06,
+          "end": 68.2
+        },
+        {
+          "word": "clock",
+          "start": 68.2,
+          "end": 68.36
+        }
+      ],
+      "start": 66.98,
+      "end": 68.36,
+      "duration": 1.38,
+      "set": "town-square-night",
+      "place": "town-square-night",
+      "camera": {
+        "preset": "wide",
+        "move": "static",
+        "lensMm": 24,
+        "angle": "low, eye-level",
+        "light": "night, street lamps warm"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            0.7,
+            0,
+            1.3
+          ],
+          "face": "shocked",
+          "action": "Reaches, eyes wide"
+        }
+      ],
+      "face": "gasping",
+      "sound": "Clock striking, gasp",
+      "crowd": {
+        "count": 200,
+        "face": "gasping"
+      },
+      "propStates": {
+        "wind": "stopped",
+        "fountain": "stopped",
+        "birds": "stopped"
+      }
+    },
+    {
+      "id": 59,
+      "line": 28,
+      "beat": 10,
+      "text": "begins to strike 6",
+      "words": [
+        {
+          "word": "begins",
+          "start": 68.36,
+          "end": 68.68
+        },
+        {
+          "word": "to",
+          "start": 68.68,
+          "end": 68.9
+        },
+        {
+          "word": "strike",
+          "start": 68.9,
+          "end": 69.12
+        },
+        {
+          "word": "6",
+          "start": 69.12,
+          "end": 69.58
+        }
+      ],
+      "start": 68.36,
+      "end": 69.58,
+      "duration": 1.22,
+      "set": "town-square-night",
+      "place": "town-square-night",
+      "camera": {
+        "preset": "wide",
+        "move": "static",
+        "lensMm": 24,
+        "angle": "low, eye-level",
+        "light": "night, street lamps warm"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            0.7,
+            0,
+            1.3
+          ],
+          "face": "shocked",
+          "action": "Reaches, eyes wide"
+        }
+      ],
+      "face": "gasping",
+      "sound": "Clock striking, gasp",
+      "crowd": {
+        "count": 200,
+        "face": "gasping"
+      },
+      "propStates": {
+        "wind": "stopped",
+        "fountain": "stopped",
+        "birds": "stopped"
+      }
+    },
+    {
+      "id": 60,
+      "line": 29,
+      "beat": 10,
+      "text": "Mia reaches out her hand",
+      "words": [
+        {
+          "word": "Mia",
+          "start": 70.02,
+          "end": 70.12
+        },
+        {
+          "word": "reaches",
+          "start": 70.12,
+          "end": 70.42
+        },
+        {
+          "word": "out",
+          "start": 70.42,
+          "end": 70.64
+        },
+        {
+          "word": "her",
+          "start": 70.64,
+          "end": 70.72
+        },
+        {
+          "word": "hand",
+          "start": 70.72,
+          "end": 71.06
+        }
+      ],
+      "start": 70.02,
+      "end": 71.06,
+      "duration": 1.04,
+      "set": "town-square-red-sky",
+      "place": "town-square-red-sky",
+      "camera": {
+        "preset": "medium",
+        "move": "static",
+        "lensMm": 35,
+        "angle": "eye-level",
+        "light": "red sky, low red light",
+        "targetCharacter": "mia"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            0.7,
+            0,
+            1.3
+          ],
+          "face": "shocked",
+          "action": "Mia reaches on \"reaches\"; sky turns on \"red\""
+        }
+      ],
+      "face": "shocked",
+      "sound": "Clock, gasp, low tone",
+      "crowd": {
+        "count": 200,
+        "face": "shocked"
+      },
+      "propStates": {
+        "wind": "stopped",
+        "fountain": "stopped",
+        "birds": "stopped",
+        "sky": "red"
+      }
+    },
+    {
+      "id": 61,
+      "line": 29,
+      "beat": 10,
+      "text": "and the whole sky turns",
+      "words": [
+        {
+          "word": "and",
+          "start": 71.06,
+          "end": 71.36
+        },
+        {
+          "word": "the",
+          "start": 71.36,
+          "end": 71.48
+        },
+        {
+          "word": "whole",
+          "start": 71.48,
+          "end": 71.64
+        },
+        {
+          "word": "sky",
+          "start": 71.64,
+          "end": 71.92
+        },
+        {
+          "word": "turns",
+          "start": 71.92,
+          "end": 72.32
+        }
+      ],
+      "start": 71.06,
+      "end": 72.32,
+      "duration": 1.26,
+      "set": "town-square-red-sky",
+      "place": "town-square-red-sky",
+      "camera": {
+        "preset": "close",
+        "move": "static",
+        "lensMm": 50,
+        "angle": "eye-level",
+        "light": "red sky, low red light",
+        "targetCharacter": "mia"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            0.7,
+            0,
+            1.3
+          ],
+          "face": "shocked",
+          "action": "Mia reaches on \"reaches\"; sky turns on \"red\""
+        }
+      ],
+      "face": "shocked",
+      "sound": "Clock, gasp, low tone",
+      "crowd": {
+        "count": 200,
+        "face": "shocked"
+      },
+      "propStates": {
+        "wind": "stopped",
+        "fountain": "stopped",
+        "birds": "stopped",
+        "sky": "red"
+      }
+    },
+    {
+      "id": 62,
+      "line": 29,
+      "beat": 10,
+      "text": "red",
+      "words": [
+        {
+          "word": "red",
+          "start": 72.32,
+          "end": 72.6
+        }
+      ],
+      "start": 72.32,
+      "end": 72.6,
+      "duration": 0.28,
+      "set": "town-square-red-sky",
+      "place": "town-square-red-sky",
+      "camera": {
+        "preset": "close",
+        "move": "static",
+        "lensMm": 50,
+        "angle": "eye-level",
+        "light": "red sky, low red light",
+        "targetCharacter": "mia"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            0.7,
+            0,
+            1.3
+          ],
+          "face": "shocked",
+          "action": "Mia reaches on \"reaches\"; sky turns on \"red\""
+        }
+      ],
+      "face": "shocked",
+      "sound": "Clock, gasp, low tone",
+      "crowd": {
+        "count": 200,
+        "face": "shocked"
+      },
+      "propStates": {
+        "wind": "stopped",
+        "fountain": "stopped",
+        "birds": "stopped",
+        "sky": "red"
+      }
+    },
+    {
+      "id": 63,
+      "line": 30,
+      "beat": 10,
+      "text": "but someone pressed it first",
+      "words": [
+        {
+          "word": "but",
+          "start": 73.14,
+          "end": 73.32
+        },
+        {
+          "word": "someone",
+          "start": 73.32,
+          "end": 73.6
+        },
+        {
+          "word": "pressed",
+          "start": 73.6,
+          "end": 73.9
+        },
+        {
+          "word": "it",
+          "start": 73.9,
+          "end": 74.04
+        },
+        {
+          "word": "first",
+          "start": 74.04,
+          "end": 74.24
+        }
+      ],
+      "start": 73.14,
+      "end": 74.24,
+      "duration": 1.1,
+      "set": "town-square-red-sky",
+      "place": "town-square-red-sky",
+      "camera": {
+        "preset": "wide",
+        "move": "static",
+        "lensMm": 24,
+        "angle": "low, eye-level",
+        "light": "red sky, low red light"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            0.7,
+            0,
+            1.3
+          ],
+          "face": "shocked",
+          "action": "Reach (hand out, frozen)"
+        }
+      ],
+      "face": "shocked",
+      "sound": "Low tone \u2014 hold on the red sky",
+      "crowd": {
+        "count": 200,
+        "face": "shocked"
+      },
+      "propStates": {
+        "wind": "stopped",
+        "fountain": "stopped",
+        "birds": "stopped",
+        "sky": "red",
+        "button": "pressed"
+      }
+    }
+  ],
+  "duration": 74.456,
+  "durationNote": "final shot holds 0.216s after the last word so the video runs as long as the narration audio"
+}

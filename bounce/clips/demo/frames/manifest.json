@@ -79,7 +79,12 @@
       "set": "town-square-day"
     }
   ],
+  "crowd": {
+    "spoken": 12,
+    "rendered": 12,
+    "cap": 200
+  },
   "renderer": "three.js scene + 2D-canvas rasteriser (headless-GL fallback — see engine/README.md)",
-  "seconds": "46.7",
-  "maxRssMB": 380
+  "seconds": "37.2",
+  "maxRssMB": 376
 }

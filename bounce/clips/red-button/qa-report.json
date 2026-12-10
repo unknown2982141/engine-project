@@ -1,0 +1,33 @@
+{
+  "frames": {
+    "frames": 1787,
+    "black": [],
+    "white": [],
+    "frozen": [
+      "frame_001160.png..frame_001171.png",
+      "frame_001286.png..frame_001299.png"
+    ],
+    "pops": []
+  },
+  "errors": [],
+  "warnings": [
+    "frozen run frame_001160.png..frame_001171.png (no visible change over 0.5s — HIDUP: no 3s may feel dead except a deliberate silence beat)",
+    "frozen run frame_001286.png..frame_001299.png (no visible change over 0.5s — HIDUP: no 3s may feel dead except a deliberate silence beat)",
+    "captions inside safe zone (band 1512-1636px of 1920px) — safe-zone check passed",
+    "opening: no character by 1.5s, but the rule (red button) is visible — button-only opening by design"
+  ],
+  "loudness": {
+    "input_i": "-14.23",
+    "input_tp": "-1.81",
+    "input_lra": "3.40",
+    "input_thresh": "-24.67",
+    "output_i": "-23.93",
+    "output_tp": "-11.47",
+    "output_lra": "3.30",
+    "output_thresh": "-34.39",
+    "normalization_type": "dynamic",
+    "target_offset": "-0.07"
+  },
+  "passed": true,
+  "at": "2026-12-10T03:34:06.516Z"
+}

@@ -428,15 +428,41 @@
      },
      "propStates": {
       "type": "object",
-      "description": "Prop-state continuity, monotonic: {button: 'pressed'|'unpressed', fountain: 'running'|'stopped'}. A pressed button never un-presses in a later sentence.",
+      "description": "Prop-state continuity, monotonic for fountain/wind/birds/sky/button: a state the story sets stays set (a stopped fountain never runs again, a red sky never goes back). The renderer resolves set default -> living-world rule (assets/living-world.mjs propStateAt, keyed by sentence.line) -> these sentence values, which win. Lights 'flicker' is transient (only the flicker shot). Values: see PROP_STATES in assets/props.mjs. The Red Button plan carries these explicitly from line 21 on (converter: tools/convert_red_button.py).",
       "properties": {
        "button": {
-        "type": "string"
+        "type": "string",
+        "enum": ["pressed", "unpressed"]
        },
        "fountain": {
-        "type": "string"
+        "type": "string",
+        "enum": ["running", "stopped"]
+       },
+       "lights": {
+        "type": "string",
+        "enum": ["on", "flicker", "off"],
+        "description": "Street lamps. 'flicker' = one lamp at a time, ~7 toggles/s inside its 0.65s window (assets/props.mjs lampFlickerFactor)."
+       },
+       "sky": {
+        "type": "string",
+        "enum": ["day", "night", "red"],
+        "description": "'red' re-lights the square under the red-sky setup (same props, red-sky lights/ground/sky) — a lighting change on the word, not a post filter."
+       },
+       "wind": {
+        "type": "string",
+        "enum": ["blowing", "stopped"],
+        "description": "'stopped' = trees go still."
+       },
+       "birds": {
+        "type": "string",
+        "enum": ["drifting", "stopped"],
+        "description": "'stopped' = the day-sky birds hang still. Birds only exist in the day set (they do not fly at night); at night the 'birds stop' beat is told by the fountain stopping and the trees going still."
        }
       }
+     },
+     "emptyOk": {
+      "type": "boolean",
+      "description": "The shot is deliberately empty (no characters, no crowd) — e.g. the button-only opening shots or a place shot of the clock tower. Lint skips the empty-shot warning when set; without it an empty shot warns."
      },
      "coverage": {
       "type": "string",

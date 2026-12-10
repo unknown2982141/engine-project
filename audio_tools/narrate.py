@@ -153,6 +153,32 @@ def narrate(script_path: str, name: str, provider: str = "auto",
     with open(timings_out, "w", encoding="utf-8") as fh:
         json.dump(timings, fh, indent=2)
         fh.write("\n")
+    # Provenance sidecar: the timings JSON itself must stay a bare
+    # [{word, start, end}] list (engine/direct.mjs and mix.py parse
+    # it as a list), so the ESTIMATED label lives here, next to it,
+    # instead of inside the JSON. Any step that replaces these
+    # timings with real Whisper / edge-tts WordBoundary alignment
+    # must overwrite this file with method "MEASURED" and the
+    # tool + audio file it was measured from.
+    provenance_out = os.path.splitext(timings_out)[0] + ".provenance.json"
+    with open(provenance_out, "w", encoding="utf-8") as fh:
+        json.dump({
+            "file": os.path.basename(timings_out),
+            "method": "ESTIMATED",
+            "model": f"pacing model, {wpm:g} wpm "
+                     "(word length + sentence/comma pauses, "
+                     "scaled to word count / wpm)",
+            "source": "audio_tools/narrate.py estimate_timings — "
+                      "NOT measured from audio",
+            "words": len(words),
+            "duration_s": duration,
+            "warning": "ESTIMATED timings — captions cut on them will "
+                       "drift from a real voice. Replace with real "
+                       "Whisper word alignment (or edge-tts "
+                       "WordBoundary events) on the real narration "
+                       "before the final render.",
+        }, fh, indent=2)
+        fh.write("\n")
     print(f"narrate: {len(lines)} lines, {len(words)} words, "
           f"~{duration:.1f}s at {wpm:g} wpm (ESTIMATED timings)")
     print(f"narrate: timings -> {timings_out}")

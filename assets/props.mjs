@@ -160,11 +160,17 @@ export function buildClockTower(opts = {}) {
       // Rim.
       part('cylinder', [0, 6.5, 1.30], PROP_COLORS.clockBlack,
         { radiusTop: 0.92, radiusBottom: 0.92, height: 0.04, rotation: [Math.PI / 2, 0, 0] }),
-      // Hour hand (short, thick) and minute hand (long, thin),
-      // as thin boxes rotated around the face centre.
-      part('box', [0, 6.5, 1.38], PROP_COLORS.clockBlack,
+      // Hour hand (short, thick) and minute hand (long, thin).
+      // A hand is a thin box rotated about the face centre — but
+      // the box must extend OUT from the centre only, not both
+      // ways: a centred box pokes 0.25 m above the centre too,
+      // so 5:55 read as two hands near the top. Each hand's centre
+      // sits half its length out along its direction
+      // (sin(angle), cos(angle)) from 12 o'clock, less a 0.05 m
+      // overlap at the pin.
+      part('box', [Math.sin(hourAngle) * 0.20, 6.5 + Math.cos(hourAngle) * 0.20, 1.38], PROP_COLORS.clockBlack,
         { size: [0.09, 0.5, 0.03], rotation: [0, 0, -hourAngle] }),
-      part('box', [0, 6.5, 1.39], PROP_COLORS.clockBlack,
+      part('box', [Math.sin(minuteAngle) * 0.34, 6.5 + Math.cos(minuteAngle) * 0.34, 1.39], PROP_COLORS.clockBlack,
         { size: [0.06, 0.78, 0.03], rotation: [0, 0, -minuteAngle] }),
       // Centre pin.
       part('sphere', [0, 6.5, 1.42], PROP_COLORS.clockBlack, { radius: 0.06 }),
@@ -311,6 +317,83 @@ export function buildStreetLamp() {
 }
 
 // ---------------------------------------------------------------------------
+// Bird — a small dark V in the sky (day set only). Two thin boxes;
+// the renderer drifts it along x with time, or freezes it when
+// the story says the birds stop.
+// ---------------------------------------------------------------------------
+
+export function buildBird() {
+  return {
+    name: 'bird',
+    anchor: { centre: [0, 0, 0] },
+    parts: [
+      part('box', [-0.14, 0, 0], '#1a1a1a', { size: [0.30, 0.03, 0.06], rotation: [0, 0, 0.45] }),
+      part('box', [0.14, 0, 0], '#1a1a1a', { size: [0.30, 0.03, 0.06], rotation: [0, 0, -0.45] }),
+    ],
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Prop states — what a plan sentence can say about the world.
+//
+// A sentence carries `propStates`, e.g.:
+//   { fountain: 'stopped', wind: 'stopped', birds: 'stopped' }
+//   { lights: 'flicker' }
+//   { sky: 'red' }
+// The renderer resolves set default -> living-world propStateAt
+// (line) -> sentence propStates, so a state set by the story
+// stays set afterwards (a stopped fountain never runs again).
+// Values (see PROP_STATE_DEFAULTS in assets/sets.mjs):
+//   fountain: 'running' | 'stopped' — water column on, or still water
+//   lights:   'on' | 'flicker' | 'off' — street lamps, one street at a time
+//   sky:      'day' | 'night' | 'red' — sky + sun/moon colour
+//   wind:     'blowing' | 'stopped' — tree sway on, or still trees
+//   birds:    'drifting' | 'stopped' — birds move, or hang still
+//   button:   'pressed' | 'unpressed' — the red dome sinks 0.1 m
+// ---------------------------------------------------------------------------
+export const PROP_STATES = {
+  fountain: ['running', 'stopped'],
+  lights: ['on', 'flicker', 'off'],
+  sky: ['day', 'night', 'red'],
+  wind: ['blowing', 'stopped'],
+  birds: ['drifting', 'stopped'],
+  button: ['pressed', 'unpressed'],
+};
+
+/**
+ * Lamp flicker, one street at a time (Red Button line 21: "The
+ * lights flicker, one street at a time"). The square has 4 street
+ * lamps; during a flicker shot each lamp gets a 0.65 s window in
+ * turn (lamp 0, then 1, 2, 3, then the cycle repeats) and toggles
+ * on/off ~7 times a second inside its window while the other
+ * three stay on. Deterministic: same lamp + same time → same
+ * brightness, so the flicker never strobes differently per frame.
+ * @param {number} lampIndex — 0..3, the lamp's order in SQUARE_LAMPS
+ * @param {number} t — absolute seconds
+ * @param {number} shotStart — the flicker shot's start (seconds)
+ * @returns {number} brightness factor 0 (dark) .. 1 (fully lit)
+ */
+export function lampFlickerFactor(lampIndex, t, shotStart) {
+  const WINDOW = 0.65; // seconds per lamp, one street at a time
+  const LAMPS = 4;
+  const rel = Math.max(0, t - shotStart);
+  const turn = Math.floor(rel / WINDOW) % LAMPS;
+  if (turn !== lampIndex) return 1;
+  // Inside its window the lamp toggles: on unless the seeded
+  // square wave says off — irregular enough to read as a failing
+  // lamp, regular enough to be deterministic.
+  const phase = (rel * 7 + lampIndex * 1.7) % 1;
+  return phase < 0.45 ? 0 : 1;
+}
+
+/** Brightness factor -> lamp glow colour (lit warm -> dark). */
+export function lampGlowColor(factor) {
+  if (factor >= 1) return '#ffe9a8';
+  if (factor <= 0) return '#2a2a2a';
+  return '#7a6a3a';
+}
+
+// ---------------------------------------------------------------------------
 // Registry + three.js bridge
 // ---------------------------------------------------------------------------
 
@@ -323,6 +406,7 @@ export const PROP_BUILDERS = {
   tree: buildTree,
   sign: buildSign,
   'street-lamp': buildStreetLamp,
+  bird: buildBird,
 };
 
 /** Build a prop spec by name: buildProp('bench'). Extra opts pass through. */

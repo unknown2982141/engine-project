@@ -20,7 +20,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createCanvas, GlobalFonts } from '@napi-rs/canvas';
-import { normalisePlan } from './render.mjs';
+import { normalisePlan, captionStyleFor } from './render.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 for (const [family, file] of [['Montserrat', 'Montserrat-ExtraBold.ttf'], ['Fredoka', 'Fredoka-SemiBold.ttf']]) {
@@ -66,12 +66,18 @@ export async function buildCaptionClips(plan, outDir, opts = {}) {
   const total = Math.max(1, Math.round(plan.duration * fps));
   const size = Math.round(W * 0.115);
   let n = 0;
+  // ONE reused canvas for all frames (B1 pattern): a fresh
+  // 1080x1920 canvas per frame holds a native RGBA buffer the JS
+  // GC cannot see, so 1861 frames leaked ~8 MB each and the
+  // ffmpeg child spawned after the loop was OOM-killed
+  // (spawnSync status null, "ffmpeg green failed: null").
+  const canvas = createCanvas(W, H);
+  const ctx = canvas.getContext('2d');
   for (let i = 0; i < total; i++) {
     const t = i / fps;
     const sentence = plan.sentences.find((s) => t >= s.start && t < s.end) || plan.sentences[plan.sentences.length - 1];
     const w = sentence ? wordAt(sentence, t) : null;
-    const canvas = createCanvas(W, H);
-    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, W, H);
     if (w) {
       // Stressed words (all-caps in the script, or the rule words)
       // go yellow; everything else stays white.
@@ -84,12 +90,27 @@ export async function buildCaptionClips(plan, outDir, opts = {}) {
       const y = H * 0.715;
       ctx.strokeStyle = '#000000';
       ctx.lineWidth = Math.max(6, size * 0.14);
+      // D5, same rule as the burned-in render: a narrow-stem
+      // one-letter word ("I") draws in the serif font so it reads
+      // as a letter, not a bar.
+      const style = captionStyleFor(w.word, ctx.measureText(w.word).width, size);
+      if (style.font !== 'Montserrat') ctx.font = `800 ${size}px ${style.font}, Montserrat, Fredoka, sans-serif`;
+      ctx.save();
+      if (style.scaleX !== 1) {
+        ctx.translate(W / 2, y);
+        ctx.scale(style.scaleX, 1);
+        ctx.translate(-W / 2, -y);
+      }
       ctx.strokeText(w.word, W / 2, y);
       ctx.fillStyle = stressed ? '#ffe14d' : '#ffffff';
       ctx.fillText(w.word, W / 2, y);
+      ctx.restore();
       n++;
     }
     fs.writeFileSync(path.join(framesDir, `caption_${String(i + 1).padStart(6, '0')}.png`), canvas.encodeSync('png'));
+    // Native canvas buffers are invisible to the JS GC; collect
+    // on a schedule when started with --expose-gc (see B1).
+    if (global.gc && (i + 1) % 96 === 0) global.gc();
   }
   // Green-screen MP4: composite the transparent caption frames
   // over a green background (for editors). VP9/WebM keeps alpha.
