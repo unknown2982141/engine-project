@@ -1,0 +1,2620 @@
+{
+  "title": "In This Town, Nobody Touches The Red BUTTON",
+  "slug": "red-button",
+  "shape": "E",
+  "version": 1,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 24
+  },
+  "timings": {
+    "wpm": 205,
+    "note": "ESTIMATES until real narration exists. Word timings from audio/timings/red-button-words.json (205 wpm estimate, total 77.56 s for 265 words \u2014 at SensBlox pace this script runs ~80 s, not 60 s; see scripts/red-button.md pacing flag). Do not speed up the voice to fit 60 s.",
+    "source": "audio/timings/red-button-words.json"
+  },
+  "cast": {
+    "mia": {
+      "avatar": "mia",
+      "face": "neutral",
+      "position": [
+        2.4,
+        0,
+        1.4
+      ]
+    },
+    "mayor": {
+      "avatar": "mayor",
+      "face": "worried",
+      "position": [
+        1.5,
+        0,
+        2.0
+      ]
+    },
+    "baker": {
+      "avatar": "baker",
+      "face": "worried",
+      "position": [
+        -1.8,
+        0,
+        2.6
+      ]
+    },
+    "grandpaNed": {
+      "avatar": "grandpa-ned",
+      "face": "calm",
+      "position": [
+        -2.0,
+        0,
+        1.0
+      ]
+    },
+    "stranger": {
+      "avatar": "stranger",
+      "face": "hidden",
+      "position": [
+        1.4,
+        0,
+        1.3
+      ]
+    },
+    "crowd": {
+      "avatar": "crowd",
+      "count": 200,
+      "face": "worried",
+      "position": [
+        0,
+        0,
+        3.5
+      ]
+    }
+  },
+  "defaultSet": "town-square-day",
+  "captions": {
+    "placement": "low",
+    "style": "word-at-a-time"
+  },
+  "sound": {
+    "music": "Gentle town music, stops when the world stops",
+    "notes": "Footsteps one-two-three with no music; whisper, then clock striking, a gasp, a low red-sky tone. Cut on the red sky."
+  },
+  "beats": {
+    "note": "Shape E cliffhanger. Beat 6 Wisdom: NO line supplied \u2014 do not invent one. Beats 9-10 replaced by the cliffhanger: Mia reaches but does not press; someone pressed it first. Do not explain who.",
+    "map": {
+      "1": "lines 1-2",
+      "2": "lines 3-5",
+      "3": "lines 6-7",
+      "4": "lines 8-11",
+      "5": "lines 12-17",
+      "6": "none supplied",
+      "7": "lines 18-23",
+      "8": "lines 24-27",
+      "9": "replaced by cliffhanger",
+      "10": "replaced by cliffhanger (lines 28-30)"
+    }
+  },
+  "shots": [
+    {
+      "id": 1,
+      "line": 1,
+      "beat": 1,
+      "text": "In this town, there is one big red button.",
+      "words": [
+        {
+          "word": "In",
+          "start": 0.0,
+          "end": 0.215
+        },
+        {
+          "word": "this",
+          "start": 0.215,
+          "end": 0.477
+        },
+        {
+          "word": "town",
+          "start": 0.477,
+          "end": 0.739
+        },
+        {
+          "word": "there",
+          "start": 0.803,
+          "end": 1.088
+        },
+        {
+          "word": "is",
+          "start": 1.088,
+          "end": 1.303
+        },
+        {
+          "word": "one",
+          "start": 1.303,
+          "end": 1.542
+        },
+        {
+          "word": "big",
+          "start": 1.542,
+          "end": 1.781
+        },
+        {
+          "word": "red",
+          "start": 1.781,
+          "end": 2.02
+        },
+        {
+          "word": "button",
+          "start": 2.02,
+          "end": 2.328
+        }
+      ],
+      "start": 0.0,
+      "end": 2.328,
+      "duration": 2.328,
+      "set": "town-square-day",
+      "camera": {
+        "preset": "wide"
+      },
+      "characters": [],
+      "face": "neutral",
+      "action": "\u2014",
+      "actionWord": "button",
+      "caption": "In this town, there is one big red button.",
+      "captionHighlight": [
+        "big",
+        "red",
+        "button"
+      ],
+      "sound": "Town hum"
+    },
+    {
+      "id": 2,
+      "line": 2,
+      "beat": 1,
+      "text": "It sits on a pole in the middle of the square.",
+      "words": [
+        {
+          "word": "It",
+          "start": 2.518,
+          "end": 2.734
+        },
+        {
+          "word": "sits",
+          "start": 2.734,
+          "end": 2.996
+        },
+        {
+          "word": "on",
+          "start": 2.996,
+          "end": 3.211
+        },
+        {
+          "word": "a",
+          "start": 3.211,
+          "end": 3.403
+        },
+        {
+          "word": "pole",
+          "start": 3.403,
+          "end": 3.665
+        },
+        {
+          "word": "in",
+          "start": 3.665,
+          "end": 3.881
+        },
+        {
+          "word": "the",
+          "start": 3.881,
+          "end": 4.12
+        },
+        {
+          "word": "middle",
+          "start": 4.12,
+          "end": 4.428
+        },
+        {
+          "word": "of",
+          "start": 4.428,
+          "end": 4.644
+        },
+        {
+          "word": "the",
+          "start": 4.644,
+          "end": 4.882
+        },
+        {
+          "word": "square",
+          "start": 4.882,
+          "end": 5.191
+        }
+      ],
+      "start": 2.518,
+      "end": 5.191,
+      "duration": 2.673,
+      "set": "town-square-day",
+      "camera": {
+        "preset": "pushIn"
+      },
+      "characters": [],
+      "face": "neutral",
+      "action": "\u2014",
+      "actionWord": "pole",
+      "caption": "It sits on a pole in the middle of the square.",
+      "captionHighlight": [
+        "pole"
+      ],
+      "sound": "Town hum"
+    },
+    {
+      "id": 3,
+      "line": 3,
+      "beat": 2,
+      "text": "Once a year, at exactly 6 o'clock, everyone gathers around it.",
+      "words": [
+        {
+          "word": "Once",
+          "start": 5.381,
+          "end": 5.643
+        },
+        {
+          "word": "a",
+          "start": 5.643,
+          "end": 5.835
+        },
+        {
+          "word": "year",
+          "start": 5.835,
+          "end": 6.097
+        },
+        {
+          "word": "at",
+          "start": 6.16,
+          "end": 6.376
+        },
+        {
+          "word": "exactly",
+          "start": 6.376,
+          "end": 6.708
+        },
+        {
+          "word": "6",
+          "start": 6.708,
+          "end": 6.9
+        },
+        {
+          "word": "o'clock",
+          "start": 6.9,
+          "end": 7.232
+        },
+        {
+          "word": "everyone",
+          "start": 7.295,
+          "end": 7.65
+        },
+        {
+          "word": "gathers",
+          "start": 7.65,
+          "end": 7.982
+        },
+        {
+          "word": "around",
+          "start": 7.982,
+          "end": 8.29
+        },
+        {
+          "word": "it",
+          "start": 8.29,
+          "end": 8.505
+        }
+      ],
+      "start": 5.381,
+      "end": 8.505,
+      "duration": 3.124,
+      "set": "town-square-day",
+      "camera": {
+        "preset": "wide"
+      },
+      "characters": [
+        {
+          "id": "crowd",
+          "position": [
+            0,
+            0,
+            3.5
+          ],
+          "face": "curious",
+          "action": "Crowd walks in on \"gathers\""
+        }
+      ],
+      "face": "curious",
+      "action": "Crowd walks in on \"gathers\"",
+      "actionWord": "gathers",
+      "caption": "Once a year, at exactly 6 o'clock, everyone gathers around it.",
+      "captionHighlight": [
+        "6",
+        "o'clock"
+      ],
+      "sound": "Footsteps"
+    },
+    {
+      "id": 4,
+      "line": 4,
+      "beat": 2,
+      "text": "Nobody presses it. Nobody even leans on the pole.",
+      "words": [
+        {
+          "word": "Nobody",
+          "start": 8.696,
+          "end": 9.004
+        },
+        {
+          "word": "presses",
+          "start": 9.004,
+          "end": 9.336
+        },
+        {
+          "word": "it",
+          "start": 9.336,
+          "end": 9.551
+        },
+        {
+          "word": "Nobody",
+          "start": 9.741,
+          "end": 10.05
+        },
+        {
+          "word": "even",
+          "start": 10.05,
+          "end": 10.312
+        },
+        {
+          "word": "leans",
+          "start": 10.312,
+          "end": 10.597
+        },
+        {
+          "word": "on",
+          "start": 10.597,
+          "end": 10.812
+        },
+        {
+          "word": "the",
+          "start": 10.812,
+          "end": 11.051
+        },
+        {
+          "word": "pole",
+          "start": 11.051,
+          "end": 11.313
+        }
+      ],
+      "start": 8.696,
+      "end": 11.313,
+      "duration": 2.617,
+      "set": "town-square-day",
+      "camera": {
+        "preset": "medium"
+      },
+      "characters": [
+        {
+          "id": "crowd",
+          "position": [
+            0,
+            0,
+            3.5
+          ],
+          "face": "worried",
+          "action": "Hands away, standing back"
+        }
+      ],
+      "face": "worried",
+      "action": "Hands away on \"Nobody presses it\"",
+      "actionWord": "presses",
+      "caption": "Nobody presses it. Nobody even leans on the pole.",
+      "captionHighlight": [
+        "Nobody",
+        "presses",
+        "it"
+      ],
+      "sound": "Town hum"
+    },
+    {
+      "id": 5,
+      "line": 5,
+      "beat": 2,
+      "text": "The mayor wears gloves just to walk past it.",
+      "words": [
+        {
+          "word": "The",
+          "start": 11.503,
+          "end": 11.742
+        },
+        {
+          "word": "mayor",
+          "start": 11.742,
+          "end": 12.027
+        },
+        {
+          "word": "wears",
+          "start": 12.027,
+          "end": 12.312
+        },
+        {
+          "word": "gloves",
+          "start": 12.312,
+          "end": 12.621
+        },
+        {
+          "word": "just",
+          "start": 12.621,
+          "end": 12.883
+        },
+        {
+          "word": "to",
+          "start": 12.883,
+          "end": 13.098
+        },
+        {
+          "word": "walk",
+          "start": 13.098,
+          "end": 13.36
+        },
+        {
+          "word": "past",
+          "start": 13.36,
+          "end": 13.622
+        },
+        {
+          "word": "it",
+          "start": 13.622,
+          "end": 13.838
+        }
+      ],
+      "start": 11.503,
+      "end": 13.838,
+      "duration": 2.335,
+      "set": "town-square-day",
+      "camera": {
+        "preset": "closeHands"
+      },
+      "characters": [
+        {
+          "id": "mayor",
+          "position": [
+            1.5,
+            0,
+            2.0
+          ],
+          "face": "worried",
+          "action": "Walks past the pole"
+        }
+      ],
+      "face": "worried",
+      "action": "Mayor walks past on \"walk past it\"",
+      "actionWord": "walk",
+      "caption": "The mayor wears gloves just to walk past it.",
+      "captionHighlight": [
+        "gloves"
+      ],
+      "sound": "Footsteps"
+    },
+    {
+      "id": 6,
+      "line": 6,
+      "beat": 3,
+      "text": "The baker hangs a sign: \"Stay 3 steps back.\"",
+      "words": [
+        {
+          "word": "The",
+          "start": 14.028,
+          "end": 14.267
+        },
+        {
+          "word": "baker",
+          "start": 14.267,
+          "end": 14.552
+        },
+        {
+          "word": "hangs",
+          "start": 14.552,
+          "end": 14.837
+        },
+        {
+          "word": "a",
+          "start": 14.837,
+          "end": 15.029
+        },
+        {
+          "word": "sign",
+          "start": 15.029,
+          "end": 15.291
+        },
+        {
+          "word": "Stay",
+          "start": 15.355,
+          "end": 15.617
+        },
+        {
+          "word": "3",
+          "start": 15.617,
+          "end": 15.809
+        },
+        {
+          "word": "steps",
+          "start": 15.809,
+          "end": 16.094
+        },
+        {
+          "word": "back",
+          "start": 16.094,
+          "end": 16.356
+        }
+      ],
+      "start": 14.028,
+      "end": 16.356,
+      "duration": 2.328,
+      "set": "town-square-day",
+      "camera": {
+        "preset": "signClose"
+      },
+      "characters": [
+        {
+          "id": "baker",
+          "position": [
+            -1.8,
+            0,
+            2.6
+          ],
+          "face": "worried",
+          "action": "Hangs the sign"
+        }
+      ],
+      "face": "worried",
+      "action": "Baker hangs the sign on \"hangs\"",
+      "actionWord": "hangs",
+      "caption": "The baker hangs a sign: \"Stay 3 steps back.\"",
+      "captionHighlight": [
+        "Stay",
+        "3",
+        "steps",
+        "back"
+      ],
+      "sound": "Town music, tick"
+    },
+    {
+      "id": 7,
+      "line": 7,
+      "beat": 3,
+      "text": "Kids learn to count those steps before they learn to read.",
+      "words": [
+        {
+          "word": "Kids",
+          "start": 16.546,
+          "end": 16.808
+        },
+        {
+          "word": "learn",
+          "start": 16.808,
+          "end": 17.093
+        },
+        {
+          "word": "to",
+          "start": 17.093,
+          "end": 17.309
+        },
+        {
+          "word": "count",
+          "start": 17.309,
+          "end": 17.594
+        },
+        {
+          "word": "those",
+          "start": 17.594,
+          "end": 17.879
+        },
+        {
+          "word": "steps",
+          "start": 17.879,
+          "end": 18.164
+        },
+        {
+          "word": "before",
+          "start": 18.164,
+          "end": 18.473
+        },
+        {
+          "word": "they",
+          "start": 18.473,
+          "end": 18.735
+        },
+        {
+          "word": "learn",
+          "start": 18.735,
+          "end": 19.02
+        },
+        {
+          "word": "to",
+          "start": 19.02,
+          "end": 19.235
+        },
+        {
+          "word": "read",
+          "start": 19.235,
+          "end": 19.497
+        }
+      ],
+      "start": 16.546,
+      "end": 19.497,
+      "duration": 2.951,
+      "set": "town-square-day",
+      "camera": {
+        "preset": "low"
+      },
+      "characters": [
+        {
+          "id": "crowd",
+          "position": [
+            0,
+            0,
+            2.5
+          ],
+          "face": "curious",
+          "action": "Kids count steps on fingers"
+        }
+      ],
+      "face": "curious",
+      "action": "Kids count on fingers on \"count\"",
+      "actionWord": "count",
+      "caption": "Kids learn to count those steps before they learn to read.",
+      "captionHighlight": [
+        "count",
+        "those",
+        "steps"
+      ],
+      "sound": "Soft tick, footsteps"
+    },
+    {
+      "id": 8,
+      "line": 8,
+      "beat": 4,
+      "text": "Grandpa Ned says the button is 100 years old.",
+      "words": [
+        {
+          "word": "Grandpa",
+          "start": 19.688,
+          "end": 20.019
+        },
+        {
+          "word": "Ned",
+          "start": 20.019,
+          "end": 20.258
+        },
+        {
+          "word": "says",
+          "start": 20.258,
+          "end": 20.52
+        },
+        {
+          "word": "the",
+          "start": 20.52,
+          "end": 20.759
+        },
+        {
+          "word": "button",
+          "start": 20.759,
+          "end": 21.067
+        },
+        {
+          "word": "is",
+          "start": 21.067,
+          "end": 21.283
+        },
+        {
+          "word": "100",
+          "start": 21.283,
+          "end": 21.521
+        },
+        {
+          "word": "years",
+          "start": 21.521,
+          "end": 21.807
+        },
+        {
+          "word": "old",
+          "start": 21.807,
+          "end": 22.045
+        }
+      ],
+      "start": 19.688,
+      "end": 22.045,
+      "duration": 2.357,
+      "set": "town-square-day",
+      "camera": {
+        "preset": "medium"
+      },
+      "characters": [
+        {
+          "id": "grandpaNed",
+          "position": [
+            -2.0,
+            0,
+            1.0
+          ],
+          "face": "calm",
+          "action": "Tells the kids, stick in hand"
+        }
+      ],
+      "face": "calm",
+      "action": "Ned tells on \"says\"",
+      "actionWord": "says",
+      "caption": "Grandpa Ned says the button is 100 years old.",
+      "captionHighlight": [
+        "100",
+        "years",
+        "old"
+      ],
+      "sound": "Town music"
+    },
+    {
+      "id": 9,
+      "line": 9,
+      "beat": 4,
+      "text": "He also says nobody remembers what it does.",
+      "words": [
+        {
+          "word": "He",
+          "start": 22.235,
+          "end": 22.451
+        },
+        {
+          "word": "also",
+          "start": 22.451,
+          "end": 22.713
+        },
+        {
+          "word": "says",
+          "start": 22.713,
+          "end": 22.975
+        },
+        {
+          "word": "nobody",
+          "start": 22.975,
+          "end": 23.283
+        },
+        {
+          "word": "remembers",
+          "start": 23.283,
+          "end": 23.661
+        },
+        {
+          "word": "what",
+          "start": 23.661,
+          "end": 23.923
+        },
+        {
+          "word": "it",
+          "start": 23.923,
+          "end": 24.139
+        },
+        {
+          "word": "does",
+          "start": 24.139,
+          "end": 24.401
+        }
+      ],
+      "start": 22.235,
+      "end": 24.401,
+      "duration": 2.166,
+      "set": "town-square-day",
+      "camera": {
+        "preset": "close"
+      },
+      "characters": [
+        {
+          "id": "grandpaNed",
+          "position": [
+            -2.0,
+            0,
+            1.0
+          ],
+          "face": "calm",
+          "action": "Tells the kids"
+        },
+        {
+          "id": "crowd",
+          "position": [
+            0,
+            0,
+            2.0
+          ],
+          "face": "curious",
+          "action": "Kid puzzles"
+        }
+      ],
+      "face": "curious",
+      "action": "Kid puzzles on \"nobody remembers\"",
+      "actionWord": "remembers",
+      "caption": "He also says nobody remembers what it does.",
+      "captionHighlight": [
+        "nobody",
+        "remembers"
+      ],
+      "sound": "Town music"
+    },
+    {
+      "id": 10,
+      "line": 10,
+      "beat": 4,
+      "text": "That never stopped anyone from being afraid of it.",
+      "words": [
+        {
+          "word": "That",
+          "start": 24.591,
+          "end": 24.853
+        },
+        {
+          "word": "never",
+          "start": 24.853,
+          "end": 25.138
+        },
+        {
+          "word": "stopped",
+          "start": 25.138,
+          "end": 25.47
+        },
+        {
+          "word": "anyone",
+          "start": 25.47,
+          "end": 25.778
+        },
+        {
+          "word": "from",
+          "start": 25.778,
+          "end": 26.04
+        },
+        {
+          "word": "being",
+          "start": 26.04,
+          "end": 26.325
+        },
+        {
+          "word": "afraid",
+          "start": 26.325,
+          "end": 26.634
+        },
+        {
+          "word": "of",
+          "start": 26.634,
+          "end": 26.849
+        },
+        {
+          "word": "it",
+          "start": 26.849,
+          "end": 27.065
+        }
+      ],
+      "start": 24.591,
+      "end": 27.065,
+      "duration": 2.474,
+      "set": "town-square-day",
+      "camera": {
+        "preset": "wide"
+      },
+      "characters": [
+        {
+          "id": "crowd",
+          "position": [
+            0,
+            0,
+            3.5
+          ],
+          "face": "scared",
+          "action": "Crossing the street, stepping wide"
+        }
+      ],
+      "face": "scared",
+      "action": "People cross on \"cross\"",
+      "actionWord": "cross",
+      "caption": "That never stopped anyone from being afraid of it.",
+      "captionHighlight": [
+        "afraid",
+        "of",
+        "it"
+      ],
+      "sound": "Footsteps"
+    },
+    {
+      "id": 11,
+      "line": 11,
+      "beat": 4,
+      "text": "People cross the street so their shadows won't touch it.",
+      "words": [
+        {
+          "word": "People",
+          "start": 27.255,
+          "end": 27.563
+        },
+        {
+          "word": "cross",
+          "start": 27.563,
+          "end": 27.849
+        },
+        {
+          "word": "the",
+          "start": 27.849,
+          "end": 28.087
+        },
+        {
+          "word": "street",
+          "start": 28.087,
+          "end": 28.396
+        },
+        {
+          "word": "so",
+          "start": 28.396,
+          "end": 28.611
+        },
+        {
+          "word": "their",
+          "start": 28.611,
+          "end": 28.897
+        },
+        {
+          "word": "shadows",
+          "start": 28.897,
+          "end": 29.228
+        },
+        {
+          "word": "won't",
+          "start": 29.228,
+          "end": 29.513
+        },
+        {
+          "word": "touch",
+          "start": 29.513,
+          "end": 29.799
+        },
+        {
+          "word": "it",
+          "start": 29.799,
+          "end": 30.014
+        }
+      ],
+      "start": 27.255,
+      "end": 30.014,
+      "duration": 2.759,
+      "set": "town-square-day",
+      "camera": {
+        "preset": "wideHigh"
+      },
+      "characters": [
+        {
+          "id": "crowd",
+          "position": [
+            0,
+            0,
+            3.5
+          ],
+          "face": "worried",
+          "action": "Crossing the street, stepping wide"
+        }
+      ],
+      "face": "worried",
+      "action": "People step wide on \"cross\"",
+      "actionWord": "cross",
+      "caption": "People cross the street so their shadows won't touch it.",
+      "captionHighlight": [
+        "shadows",
+        "won't",
+        "touch",
+        "it"
+      ],
+      "sound": "Footsteps"
+    },
+    {
+      "id": 12,
+      "line": 12,
+      "beat": 5,
+      "text": "Then there is Mia. She is 9 years old.",
+      "words": [
+        {
+          "word": "Then",
+          "start": 30.204,
+          "end": 30.466
+        },
+        {
+          "word": "there",
+          "start": 30.466,
+          "end": 30.751
+        },
+        {
+          "word": "is",
+          "start": 30.751,
+          "end": 30.967
+        },
+        {
+          "word": "Mia",
+          "start": 30.967,
+          "end": 31.206
+        },
+        {
+          "word": "She",
+          "start": 31.396,
+          "end": 31.635
+        },
+        {
+          "word": "is",
+          "start": 31.635,
+          "end": 31.85
+        },
+        {
+          "word": "9",
+          "start": 31.85,
+          "end": 32.042
+        },
+        {
+          "word": "years",
+          "start": 32.042,
+          "end": 32.327
+        },
+        {
+          "word": "old",
+          "start": 32.327,
+          "end": 32.566
+        }
+      ],
+      "start": 30.204,
+      "end": 32.566,
+      "duration": 2.362,
+      "set": "town-square-day",
+      "camera": {
+        "preset": "medium"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            2.4,
+            0,
+            1.4
+          ],
+          "face": "neutral",
+          "action": "Mia smiles on \"Mia\"",
+          "actionWord": "Mia",
+          "faceChanges": [
+            {
+              "at": 30.967,
+              "face": "happy"
+            }
+          ]
+        }
+      ],
+      "face": "neutral",
+      "action": "Mia smiles on \"Mia\"",
+      "actionWord": "Mia",
+      "caption": "Then there is Mia. She is 9 years old.",
+      "captionHighlight": [
+        "Mia",
+        "She",
+        "is",
+        "9"
+      ],
+      "sound": "Gentle music, bird"
+    },
+    {
+      "id": 13,
+      "line": 13,
+      "beat": 5,
+      "text": "Mia is the only kid who isn't scared.",
+      "words": [
+        {
+          "word": "Mia",
+          "start": 32.756,
+          "end": 32.995
+        },
+        {
+          "word": "is",
+          "start": 32.995,
+          "end": 33.211
+        },
+        {
+          "word": "the",
+          "start": 33.211,
+          "end": 33.449
+        },
+        {
+          "word": "only",
+          "start": 33.449,
+          "end": 33.711
+        },
+        {
+          "word": "kid",
+          "start": 33.711,
+          "end": 33.95
+        },
+        {
+          "word": "who",
+          "start": 33.95,
+          "end": 34.189
+        },
+        {
+          "word": "isn't",
+          "start": 34.189,
+          "end": 34.474
+        },
+        {
+          "word": "scared",
+          "start": 34.474,
+          "end": 34.782
+        }
+      ],
+      "start": 32.756,
+      "end": 34.782,
+      "duration": 2.026,
+      "set": "town-square-day",
+      "camera": {
+        "preset": "close"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            2.4,
+            0,
+            1.4
+          ],
+          "face": "curious",
+          "action": "Mia calm on \"isn't scared\"",
+          "actionWord": "scared"
+        }
+      ],
+      "face": "curious",
+      "action": "Mia calm on \"isn't scared\"",
+      "actionWord": "scared",
+      "caption": "Mia is the only kid who isn't scared.",
+      "captionHighlight": [
+        "isn't",
+        "scared"
+      ],
+      "sound": "Gentle music"
+    },
+    {
+      "id": 14,
+      "line": 14,
+      "beat": 5,
+      "text": "She sits on the bench beside it every afternoon.",
+      "words": [
+        {
+          "word": "She",
+          "start": 34.972,
+          "end": 35.211
+        },
+        {
+          "word": "sits",
+          "start": 35.211,
+          "end": 35.473
+        },
+        {
+          "word": "on",
+          "start": 35.473,
+          "end": 35.689
+        },
+        {
+          "word": "the",
+          "start": 35.689,
+          "end": 35.927
+        },
+        {
+          "word": "bench",
+          "start": 35.927,
+          "end": 36.213
+        },
+        {
+          "word": "beside",
+          "start": 36.213,
+          "end": 36.521
+        },
+        {
+          "word": "it",
+          "start": 36.521,
+          "end": 36.737
+        },
+        {
+          "word": "every",
+          "start": 36.737,
+          "end": 37.022
+        },
+        {
+          "word": "afternoon",
+          "start": 37.022,
+          "end": 37.4
+        }
+      ],
+      "start": 34.972,
+      "end": 37.4,
+      "duration": 2.428,
+      "set": "town-square-day",
+      "camera": {
+        "preset": "wide"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            2.4,
+            0,
+            1.4
+          ],
+          "face": "calm",
+          "action": "Mia sits, relaxed, on \"sits\"",
+          "actionWord": "sits"
+        }
+      ],
+      "face": "calm",
+      "action": "Mia sits, relaxed, on \"sits\"",
+      "actionWord": "sits",
+      "caption": "She sits on the bench beside it every afternoon.",
+      "captionHighlight": [
+        "sits",
+        "on",
+        "the",
+        "bench"
+      ],
+      "sound": "Gentle music, bird"
+    },
+    {
+      "id": 15,
+      "line": 15,
+      "beat": 5,
+      "text": "She waves at it. She says good morning to it.",
+      "words": [
+        {
+          "word": "She",
+          "start": 37.59,
+          "end": 37.829
+        },
+        {
+          "word": "waves",
+          "start": 37.829,
+          "end": 38.114
+        },
+        {
+          "word": "at",
+          "start": 38.114,
+          "end": 38.329
+        },
+        {
+          "word": "it",
+          "start": 38.329,
+          "end": 38.545
+        },
+        {
+          "word": "She",
+          "start": 38.735,
+          "end": 38.974
+        },
+        {
+          "word": "says",
+          "start": 38.974,
+          "end": 39.236
+        },
+        {
+          "word": "good",
+          "start": 39.236,
+          "end": 39.498
+        },
+        {
+          "word": "morning",
+          "start": 39.498,
+          "end": 39.829
+        },
+        {
+          "word": "to",
+          "start": 39.829,
+          "end": 40.045
+        },
+        {
+          "word": "it",
+          "start": 40.045,
+          "end": 40.26
+        }
+      ],
+      "start": 37.59,
+      "end": 40.26,
+      "duration": 2.67,
+      "set": "town-square-day",
+      "camera": {
+        "preset": "close"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            2.4,
+            0,
+            1.4
+          ],
+          "face": "happy",
+          "action": "Mia waves on \"waves\"",
+          "actionWord": "waves"
+        }
+      ],
+      "face": "happy",
+      "action": "Mia waves on \"waves\"",
+      "actionWord": "waves",
+      "caption": "She waves at it. She says good morning to it.",
+      "captionHighlight": [
+        "good",
+        "morning"
+      ],
+      "sound": "Quiet, bird"
+    },
+    {
+      "id": 16,
+      "line": 16,
+      "beat": 5,
+      "text": "The town thinks she is a little strange.",
+      "words": [
+        {
+          "word": "The",
+          "start": 40.451,
+          "end": 40.689
+        },
+        {
+          "word": "town",
+          "start": 40.689,
+          "end": 40.951
+        },
+        {
+          "word": "thinks",
+          "start": 40.951,
+          "end": 41.26
+        },
+        {
+          "word": "she",
+          "start": 41.26,
+          "end": 41.498
+        },
+        {
+          "word": "is",
+          "start": 41.498,
+          "end": 41.714
+        },
+        {
+          "word": "a",
+          "start": 41.714,
+          "end": 41.906
+        },
+        {
+          "word": "little",
+          "start": 41.906,
+          "end": 42.215
+        },
+        {
+          "word": "strange",
+          "start": 42.215,
+          "end": 42.546
+        }
+      ],
+      "start": 40.451,
+      "end": 42.546,
+      "duration": 2.095,
+      "set": "town-square-day",
+      "camera": {
+        "preset": "medium"
+      },
+      "characters": [
+        {
+          "id": "crowd",
+          "position": [
+            0,
+            0,
+            3.5
+          ],
+          "face": "curious",
+          "action": "Looking at Mia, shaking heads"
+        },
+        {
+          "id": "mia",
+          "position": [
+            2.4,
+            0,
+            1.4
+          ],
+          "face": "neutral",
+          "action": "Sits, noticed"
+        }
+      ],
+      "face": "curious",
+      "action": "Townspeople look and shake heads on \"thinks\"",
+      "actionWord": "thinks",
+      "caption": "The town thinks she is a little strange.",
+      "captionHighlight": [
+        "a",
+        "little",
+        "strange"
+      ],
+      "sound": "Gentle music"
+    },
+    {
+      "id": 17,
+      "line": 17,
+      "beat": 5,
+      "text": "Mia thinks the button looks lonely.",
+      "words": [
+        {
+          "word": "Mia",
+          "start": 42.736,
+          "end": 42.975
+        },
+        {
+          "word": "thinks",
+          "start": 42.975,
+          "end": 43.284
+        },
+        {
+          "word": "the",
+          "start": 43.284,
+          "end": 43.522
+        },
+        {
+          "word": "button",
+          "start": 43.522,
+          "end": 43.831
+        },
+        {
+          "word": "looks",
+          "start": 43.831,
+          "end": 44.116
+        },
+        {
+          "word": "lonely",
+          "start": 44.116,
+          "end": 44.424
+        }
+      ],
+      "start": 42.736,
+      "end": 44.424,
+      "duration": 1.688,
+      "set": "town-square-day",
+      "camera": {
+        "preset": "close"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            2.4,
+            0,
+            1.4
+          ],
+          "face": "gentle",
+          "action": "Mia gentle look on \"lonely\"",
+          "actionWord": "lonely"
+        }
+      ],
+      "face": "gentle",
+      "action": "Mia gentle look on \"lonely\"",
+      "actionWord": "lonely",
+      "caption": "Mia thinks the button looks lonely.",
+      "captionHighlight": [
+        "looks",
+        "lonely"
+      ],
+      "sound": "Gentle music"
+    },
+    {
+      "id": 18,
+      "line": 18,
+      "beat": 7,
+      "text": "On the last night of the year, the square fills up.",
+      "words": [
+        {
+          "word": "On",
+          "start": 44.615,
+          "end": 44.83
+        },
+        {
+          "word": "the",
+          "start": 44.83,
+          "end": 45.069
+        },
+        {
+          "word": "last",
+          "start": 45.069,
+          "end": 45.331
+        },
+        {
+          "word": "night",
+          "start": 45.331,
+          "end": 45.616
+        },
+        {
+          "word": "of",
+          "start": 45.616,
+          "end": 45.831
+        },
+        {
+          "word": "the",
+          "start": 45.831,
+          "end": 46.07
+        },
+        {
+          "word": "year",
+          "start": 46.07,
+          "end": 46.332
+        },
+        {
+          "word": "the",
+          "start": 46.395,
+          "end": 46.634
+        },
+        {
+          "word": "square",
+          "start": 46.634,
+          "end": 46.943
+        },
+        {
+          "word": "fills",
+          "start": 46.943,
+          "end": 47.228
+        },
+        {
+          "word": "up",
+          "start": 47.228,
+          "end": 47.443
+        }
+      ],
+      "start": 44.615,
+      "end": 47.443,
+      "duration": 2.828,
+      "set": "town-square-night",
+      "camera": {
+        "preset": "wide"
+      },
+      "characters": [
+        {
+          "id": "crowd",
+          "position": [
+            0,
+            0,
+            3.5
+          ],
+          "face": "neutral",
+          "action": "Crowd walks in, quiet, on \"fills up\"",
+          "actionWord": "fills"
+        }
+      ],
+      "face": "neutral",
+      "action": "Crowd walks in, quiet, on \"fills up\"",
+      "actionWord": "fills",
+      "caption": "On the last night of the year, the square fills up.",
+      "captionHighlight": [
+        "last",
+        "night",
+        "of",
+        "the",
+        "year"
+      ],
+      "sound": "Music stops, hum"
+    },
+    {
+      "id": 19,
+      "line": 19,
+      "beat": 7,
+      "text": "200 people stand exactly 3 steps back, shoulder to shoulder.",
+      "words": [
+        {
+          "word": "200",
+          "start": 47.633,
+          "end": 47.872
+        },
+        {
+          "word": "people",
+          "start": 47.872,
+          "end": 48.181
+        },
+        {
+          "word": "stand",
+          "start": 48.181,
+          "end": 48.466
+        },
+        {
+          "word": "exactly",
+          "start": 48.466,
+          "end": 48.798
+        },
+        {
+          "word": "3",
+          "start": 48.798,
+          "end": 48.99
+        },
+        {
+          "word": "steps",
+          "start": 48.99,
+          "end": 49.275
+        },
+        {
+          "word": "back",
+          "start": 49.275,
+          "end": 49.537
+        },
+        {
+          "word": "shoulder",
+          "start": 49.6,
+          "end": 49.955
+        },
+        {
+          "word": "to",
+          "start": 49.955,
+          "end": 50.171
+        },
+        {
+          "word": "shoulder",
+          "start": 50.171,
+          "end": 50.526
+        }
+      ],
+      "start": 47.633,
+      "end": 50.526,
+      "duration": 2.893,
+      "set": "town-square-night",
+      "camera": {
+        "preset": "drift"
+      },
+      "characters": [
+        {
+          "id": "crowd",
+          "position": [
+            0,
+            0,
+            3.5
+          ],
+          "face": "holding-breath",
+          "action": "Crowd stands still on \"stand\"",
+          "actionWord": "stand"
+        }
+      ],
+      "face": "holding-breath",
+      "action": "Crowd stands still on \"stand\"",
+      "actionWord": "stand",
+      "caption": "200 people stand exactly 3 steps back, shoulder to shoulder.",
+      "captionHighlight": [
+        "200",
+        "people",
+        "3",
+        "steps",
+        "back"
+      ],
+      "sound": "Near-silence"
+    },
+    {
+      "id": 20,
+      "line": 20,
+      "beat": 7,
+      "text": "The clock tower begins to hum.",
+      "words": [
+        {
+          "word": "The",
+          "start": 50.716,
+          "end": 50.955
+        },
+        {
+          "word": "clock",
+          "start": 50.955,
+          "end": 51.24
+        },
+        {
+          "word": "tower",
+          "start": 51.24,
+          "end": 51.525
+        },
+        {
+          "word": "begins",
+          "start": 51.525,
+          "end": 51.833
+        },
+        {
+          "word": "to",
+          "start": 51.833,
+          "end": 52.049
+        },
+        {
+          "word": "hum",
+          "start": 52.049,
+          "end": 52.288
+        }
+      ],
+      "start": 50.716,
+      "end": 52.288,
+      "duration": 1.572,
+      "set": "town-square-night",
+      "camera": {
+        "preset": "towerClose"
+      },
+      "characters": [],
+      "face": "neutral",
+      "action": "Hum begins on \"begins\"",
+      "actionWord": "begins",
+      "caption": "The clock tower begins to hum.",
+      "captionHighlight": [
+        "clock",
+        "tower",
+        "hum"
+      ],
+      "sound": "Hum"
+    },
+    {
+      "id": 21,
+      "line": 21,
+      "beat": 7,
+      "text": "The lights flicker, one street at a time.",
+      "words": [
+        {
+          "word": "The",
+          "start": 52.478,
+          "end": 52.716
+        },
+        {
+          "word": "lights",
+          "start": 52.716,
+          "end": 53.025
+        },
+        {
+          "word": "flicker",
+          "start": 53.025,
+          "end": 53.357
+        },
+        {
+          "word": "one",
+          "start": 53.42,
+          "end": 53.659
+        },
+        {
+          "word": "street",
+          "start": 53.659,
+          "end": 53.967
+        },
+        {
+          "word": "at",
+          "start": 53.967,
+          "end": 54.183
+        },
+        {
+          "word": "a",
+          "start": 54.183,
+          "end": 54.375
+        },
+        {
+          "word": "time",
+          "start": 54.375,
+          "end": 54.637
+        }
+      ],
+      "start": 52.478,
+      "end": 54.637,
+      "duration": 2.159,
+      "set": "town-square-night",
+      "camera": {
+        "preset": "wide"
+      },
+      "characters": [
+        {
+          "id": "crowd",
+          "position": [
+            0,
+            0,
+            3.5
+          ],
+          "face": "worried",
+          "action": "Crowd looks up on \"flicker\"",
+          "actionWord": "flicker"
+        }
+      ],
+      "face": "worried",
+      "action": "Crowd looks up on \"flicker\"",
+      "actionWord": "flicker",
+      "caption": "The lights flicker, one street at a time.",
+      "captionHighlight": [
+        "lights",
+        "flicker"
+      ],
+      "sound": "Flicker"
+    },
+    {
+      "id": 22,
+      "line": 22,
+      "beat": 7,
+      "text": "The fountain stops. The wind stops. Even the birds stop.",
+      "words": [
+        {
+          "word": "The",
+          "start": 54.827,
+          "end": 55.066
+        },
+        {
+          "word": "fountain",
+          "start": 55.066,
+          "end": 55.421
+        },
+        {
+          "word": "stops",
+          "start": 55.421,
+          "end": 55.706
+        },
+        {
+          "word": "The",
+          "start": 55.896,
+          "end": 56.135
+        },
+        {
+          "word": "wind",
+          "start": 56.135,
+          "end": 56.397
+        },
+        {
+          "word": "stops",
+          "start": 56.397,
+          "end": 56.682
+        },
+        {
+          "word": "Even",
+          "start": 56.872,
+          "end": 57.134
+        },
+        {
+          "word": "the",
+          "start": 57.134,
+          "end": 57.373
+        },
+        {
+          "word": "birds",
+          "start": 57.373,
+          "end": 57.658
+        },
+        {
+          "word": "stop",
+          "start": 57.658,
+          "end": 57.92
+        }
+      ],
+      "start": 54.827,
+      "end": 57.92,
+      "duration": 3.093,
+      "set": "town-square-night",
+      "camera": {
+        "preset": "fountainClose"
+      },
+      "characters": [
+        {
+          "id": "crowd",
+          "position": [
+            0,
+            0,
+            3.5
+          ],
+          "face": "holding-breath",
+          "action": "Everything stills on \"stops\"",
+          "actionWord": "stops"
+        }
+      ],
+      "face": "holding-breath",
+      "action": "Everything stills on \"stops\"",
+      "actionWord": "stops",
+      "caption": "The fountain stops. The wind stops. Even the birds stop.",
+      "captionHighlight": [
+        "fountain",
+        "stops"
+      ],
+      "sound": "Near-silence"
+    },
+    {
+      "id": 23,
+      "line": 23,
+      "beat": 7,
+      "text": "All 200 people hold their breath together.",
+      "words": [
+        {
+          "word": "All",
+          "start": 58.11,
+          "end": 58.349
+        },
+        {
+          "word": "200",
+          "start": 58.349,
+          "end": 58.587
+        },
+        {
+          "word": "people",
+          "start": 58.587,
+          "end": 58.896
+        },
+        {
+          "word": "hold",
+          "start": 58.896,
+          "end": 59.158
+        },
+        {
+          "word": "their",
+          "start": 59.158,
+          "end": 59.443
+        },
+        {
+          "word": "breath",
+          "start": 59.443,
+          "end": 59.752
+        },
+        {
+          "word": "together",
+          "start": 59.752,
+          "end": 60.106
+        }
+      ],
+      "start": 58.11,
+      "end": 60.106,
+      "duration": 1.996,
+      "set": "town-square-night",
+      "camera": {
+        "preset": "close"
+      },
+      "characters": [
+        {
+          "id": "crowd",
+          "position": [
+            0,
+            0,
+            3.5
+          ],
+          "face": "holding-breath",
+          "action": "Crowd holds breath on \"hold\"",
+          "actionWord": "hold"
+        }
+      ],
+      "face": "holding-breath",
+      "action": "Crowd holds breath on \"hold\"",
+      "actionWord": "hold",
+      "caption": "All 200 people hold their breath together.",
+      "captionHighlight": [
+        "hold",
+        "their",
+        "breath"
+      ],
+      "sound": "Near-silence"
+    },
+    {
+      "id": 24,
+      "line": 24,
+      "beat": 8,
+      "text": "Mia walks forward. One step. Two steps. Three steps.",
+      "words": [
+        {
+          "word": "Mia",
+          "start": 60.297,
+          "end": 60.535
+        },
+        {
+          "word": "walks",
+          "start": 60.535,
+          "end": 60.821
+        },
+        {
+          "word": "forward",
+          "start": 60.821,
+          "end": 61.152
+        },
+        {
+          "word": "One",
+          "start": 61.342,
+          "end": 61.581
+        },
+        {
+          "word": "step",
+          "start": 61.581,
+          "end": 61.843
+        },
+        {
+          "word": "Two",
+          "start": 62.033,
+          "end": 62.272
+        },
+        {
+          "word": "steps",
+          "start": 62.272,
+          "end": 62.557
+        },
+        {
+          "word": "Three",
+          "start": 62.747,
+          "end": 63.032
+        },
+        {
+          "word": "steps",
+          "start": 63.032,
+          "end": 63.318
+        }
+      ],
+      "start": 60.297,
+      "end": 63.318,
+      "duration": 3.021,
+      "set": "town-square-night",
+      "camera": {
+        "preset": "low"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            0.7,
+            0,
+            1.3
+          ],
+          "face": "determined",
+          "action": "Mia steps on \"One\", \"Two\", \"Three\"",
+          "actionWord": "One"
+        },
+        {
+          "id": "crowd",
+          "position": [
+            0,
+            0,
+            3.5
+          ],
+          "face": "holding-breath",
+          "action": "Holding breath behind her"
+        }
+      ],
+      "face": "determined",
+      "action": "Mia steps on \"One\", \"Two\", \"Three\"",
+      "actionWord": "One",
+      "caption": "Mia walks forward. One step. Two steps. Three steps.",
+      "captionHighlight": [
+        "One",
+        "step",
+        "Two",
+        "steps",
+        "Three",
+        "steps"
+      ],
+      "sound": "Footsteps one, two, three \u2014 no music"
+    },
+    {
+      "id": 25,
+      "line": 25,
+      "beat": 8,
+      "text": "A stranger in a long grey coat kneels beside her.",
+      "words": [
+        {
+          "word": "A",
+          "start": 63.508,
+          "end": 63.7
+        },
+        {
+          "word": "stranger",
+          "start": 63.7,
+          "end": 64.055
+        },
+        {
+          "word": "in",
+          "start": 64.055,
+          "end": 64.27
+        },
+        {
+          "word": "a",
+          "start": 64.27,
+          "end": 64.463
+        },
+        {
+          "word": "long",
+          "start": 64.463,
+          "end": 64.725
+        },
+        {
+          "word": "grey",
+          "start": 64.725,
+          "end": 64.987
+        },
+        {
+          "word": "coat",
+          "start": 64.987,
+          "end": 65.249
+        },
+        {
+          "word": "kneels",
+          "start": 65.249,
+          "end": 65.557
+        },
+        {
+          "word": "beside",
+          "start": 65.557,
+          "end": 65.865
+        },
+        {
+          "word": "her",
+          "start": 65.865,
+          "end": 66.104
+        }
+      ],
+      "start": 63.508,
+      "end": 66.104,
+      "duration": 2.596,
+      "set": "town-square-night",
+      "camera": {
+        "preset": "medium"
+      },
+      "characters": [
+        {
+          "id": "stranger",
+          "position": [
+            1.4,
+            0,
+            1.3
+          ],
+          "face": "hidden",
+          "action": "Kneels on \"kneels\""
+        },
+        {
+          "id": "mia",
+          "position": [
+            0.7,
+            0,
+            1.3
+          ],
+          "face": "determined",
+          "action": "Stands, listening"
+        }
+      ],
+      "face": "hidden",
+      "action": "Stranger kneels on \"kneels\"",
+      "actionWord": "kneels",
+      "caption": "A stranger in a long grey coat kneels beside her.",
+      "captionHighlight": [
+        "stranger",
+        "kneels"
+      ],
+      "sound": "Quiet"
+    },
+    {
+      "id": 26,
+      "line": 26,
+      "beat": 8,
+      "text": "He whispers, \"It must be pressed before the last bell.\"",
+      "words": [
+        {
+          "word": "He",
+          "start": 66.294,
+          "end": 66.51
+        },
+        {
+          "word": "whispers",
+          "start": 66.51,
+          "end": 66.865
+        },
+        {
+          "word": "It",
+          "start": 66.928,
+          "end": 67.144
+        },
+        {
+          "word": "must",
+          "start": 67.144,
+          "end": 67.406
+        },
+        {
+          "word": "be",
+          "start": 67.406,
+          "end": 67.621
+        },
+        {
+          "word": "pressed",
+          "start": 67.621,
+          "end": 67.953
+        },
+        {
+          "word": "before",
+          "start": 67.953,
+          "end": 68.261
+        },
+        {
+          "word": "the",
+          "start": 68.261,
+          "end": 68.5
+        },
+        {
+          "word": "last",
+          "start": 68.5,
+          "end": 68.762
+        },
+        {
+          "word": "bell",
+          "start": 68.762,
+          "end": 69.024
+        }
+      ],
+      "start": 66.294,
+      "end": 69.024,
+      "duration": 2.73,
+      "set": "town-square-night",
+      "camera": {
+        "preset": "close"
+      },
+      "characters": [
+        {
+          "id": "stranger",
+          "position": [
+            1.4,
+            0,
+            1.3
+          ],
+          "face": "whispering",
+          "action": "Whispers on \"whispers\""
+        },
+        {
+          "id": "mia",
+          "position": [
+            0.7,
+            0,
+            1.3
+          ],
+          "face": "shocked",
+          "action": "Listens, eyes wide"
+        }
+      ],
+      "face": "whispering",
+      "action": "Stranger whispers on \"whispers\"",
+      "actionWord": "whispers",
+      "caption": "He whispers, \"It must be pressed before the last bell.\"",
+      "captionHighlight": [
+        "pressed",
+        "before",
+        "the",
+        "last",
+        "bell"
+      ],
+      "sound": "Whisper, no music"
+    },
+    {
+      "id": 27,
+      "line": 27,
+      "beat": 10,
+      "text": "\"Not one second later.\"",
+      "words": [
+        {
+          "word": "Not",
+          "start": 69.214,
+          "end": 69.453
+        },
+        {
+          "word": "one",
+          "start": 69.453,
+          "end": 69.691
+        },
+        {
+          "word": "second",
+          "start": 69.691,
+          "end": 70.0
+        },
+        {
+          "word": "later",
+          "start": 70.0,
+          "end": 70.285
+        }
+      ],
+      "start": 69.214,
+      "end": 70.285,
+      "duration": 1.071,
+      "set": "town-square-night",
+      "camera": {
+        "preset": "close"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            0.7,
+            0,
+            1.3
+          ],
+          "face": "shocked",
+          "action": "Mia listens, eyes wide, on \"later\"",
+          "faceChanges": [
+            {
+              "at": 70.0,
+              "face": "determined"
+            }
+          ]
+        },
+        {
+          "id": "stranger",
+          "position": [
+            1.4,
+            0,
+            1.3
+          ],
+          "face": "whispering",
+          "action": "Finishes the whisper"
+        }
+      ],
+      "face": "shocked",
+      "action": "Mia listens, eyes wide, on \"later\"",
+      "actionWord": "later",
+      "caption": "\"Not one second later.\"",
+      "captionHighlight": [
+        "Not",
+        "one",
+        "second",
+        "later"
+      ],
+      "sound": "Whisper, no music"
+    },
+    {
+      "id": 28,
+      "line": 28,
+      "beat": 10,
+      "text": "Everyone gasps as the clock begins to strike 6.",
+      "words": [
+        {
+          "word": "Everyone",
+          "start": 70.475,
+          "end": 70.83
+        },
+        {
+          "word": "gasps",
+          "start": 70.83,
+          "end": 71.115
+        },
+        {
+          "word": "as",
+          "start": 71.115,
+          "end": 71.331
+        },
+        {
+          "word": "the",
+          "start": 71.331,
+          "end": 71.57
+        },
+        {
+          "word": "clock",
+          "start": 71.57,
+          "end": 71.855
+        },
+        {
+          "word": "begins",
+          "start": 71.855,
+          "end": 72.163
+        },
+        {
+          "word": "to",
+          "start": 72.163,
+          "end": 72.379
+        },
+        {
+          "word": "strike",
+          "start": 72.379,
+          "end": 72.687
+        },
+        {
+          "word": "6",
+          "start": 72.687,
+          "end": 72.879
+        }
+      ],
+      "start": 70.475,
+      "end": 72.879,
+      "duration": 2.404,
+      "set": "town-square-night",
+      "camera": {
+        "preset": "wide"
+      },
+      "characters": [
+        {
+          "id": "crowd",
+          "position": [
+            0,
+            0,
+            3.5
+          ],
+          "face": "gasping",
+          "action": "Gasp on \"gasps\""
+        },
+        {
+          "id": "mia",
+          "position": [
+            0.7,
+            0,
+            1.3
+          ],
+          "face": "shocked",
+          "action": "Reaches, eyes wide"
+        }
+      ],
+      "face": "gasping",
+      "action": "Crowd gasps on \"gasps\"",
+      "actionWord": "gasps",
+      "caption": "Everyone gasps as the clock begins to strike 6.",
+      "captionHighlight": [
+        "clock",
+        "begins",
+        "to",
+        "strike",
+        "6"
+      ],
+      "sound": "Clock striking, gasp"
+    },
+    {
+      "id": 29,
+      "line": 29,
+      "beat": 10,
+      "text": "Mia reaches out her hand, and the whole sky turns red...",
+      "words": [
+        {
+          "word": "Mia",
+          "start": 73.07,
+          "end": 73.308
+        },
+        {
+          "word": "reaches",
+          "start": 73.308,
+          "end": 73.64
+        },
+        {
+          "word": "out",
+          "start": 73.64,
+          "end": 73.879
+        },
+        {
+          "word": "her",
+          "start": 73.879,
+          "end": 74.117
+        },
+        {
+          "word": "hand",
+          "start": 74.117,
+          "end": 74.379
+        },
+        {
+          "word": "and",
+          "start": 74.443,
+          "end": 74.681
+        },
+        {
+          "word": "the",
+          "start": 74.681,
+          "end": 74.92
+        },
+        {
+          "word": "whole",
+          "start": 74.92,
+          "end": 75.205
+        },
+        {
+          "word": "sky",
+          "start": 75.205,
+          "end": 75.444
+        },
+        {
+          "word": "turns",
+          "start": 75.444,
+          "end": 75.729
+        },
+        {
+          "word": "red",
+          "start": 75.729,
+          "end": 75.968
+        }
+      ],
+      "start": 73.07,
+      "end": 75.968,
+      "duration": 2.898,
+      "set": "town-square-red-sky",
+      "camera": {
+        "preset": "close"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            0.7,
+            0,
+            1.3
+          ],
+          "face": "shocked",
+          "action": "Mia reaches on \"reaches\"; sky turns on \"red\"",
+          "actionWord": "red"
+        },
+        {
+          "id": "crowd",
+          "position": [
+            0,
+            0,
+            3.5
+          ],
+          "face": "shocked",
+          "action": "Shocked, hands to mouths"
+        }
+      ],
+      "face": "shocked",
+      "action": "Mia reaches on \"reaches\"; sky turns on \"red\"",
+      "actionWord": "red",
+      "caption": "Mia reaches out her hand, and the whole sky turns red...",
+      "captionHighlight": [
+        "sky",
+        "turns",
+        "red"
+      ],
+      "sound": "Clock, gasp, low tone"
+    },
+    {
+      "id": 30,
+      "line": 30,
+      "beat": 10,
+      "text": "but someone pressed it first.",
+      "words": [
+        {
+          "word": "but",
+          "start": 76.158,
+          "end": 76.397
+        },
+        {
+          "word": "someone",
+          "start": 76.397,
+          "end": 76.729
+        },
+        {
+          "word": "pressed",
+          "start": 76.729,
+          "end": 77.06
+        },
+        {
+          "word": "it",
+          "start": 77.06,
+          "end": 77.276
+        },
+        {
+          "word": "first",
+          "start": 77.276,
+          "end": 77.561
+        }
+      ],
+      "start": 76.158,
+      "end": 77.561,
+      "duration": 1.403,
+      "set": "town-square-red-sky",
+      "camera": {
+        "preset": "wide"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            0.7,
+            0,
+            1.3
+          ],
+          "face": "shocked",
+          "action": "Hand out, frozen; sky stays red"
+        },
+        {
+          "id": "crowd",
+          "position": [
+            0,
+            0,
+            3.5
+          ],
+          "face": "shocked",
+          "action": "Frozen, staring"
+        }
+      ],
+      "face": "shocked",
+      "action": "Hold: the sky stays red; do not explain who pressed it",
+      "actionWord": "first",
+      "caption": "but someone pressed it first.",
+      "captionHighlight": [
+        "pressed",
+        "it",
+        "first"
+      ],
+      "sound": "Low tone \u2014 hold on the red sky"
+    }
+  ],
+  "seed": 101
+}

@@ -1,0 +1,16 @@
+{
+  "format": {
+    "codec": "h264",
+    "width": 1080,
+    "height": 1920,
+    "fps": "24/1"
+  },
+  "duration": 2.625,
+  "hasAudio": true,
+  "openingFaceReadable": false,
+  "captionsInSync": true,
+  "qaErrors": [],
+  "qaWarnings": [],
+  "passed": true,
+  "at": "2026-12-09T12:40:06.518Z"
+}

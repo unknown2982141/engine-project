@@ -1,0 +1,17 @@
+{
+  "frames": {
+    "frames": 314,
+    "black": [],
+    "white": [],
+    "frozen": [],
+    "pops": []
+  },
+  "errors": [],
+  "warnings": [
+    "captions inside safe zone (band 1512-1636px of 1920px) — safe-zone check passed",
+    "opening: head 3.5% of frame height at 1.5s (band 10-15%)"
+  ],
+  "loudness": null,
+  "passed": true,
+  "at": "2026-12-09T13:36:53.968Z"
+}

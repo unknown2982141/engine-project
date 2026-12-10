@@ -1,0 +1,1 @@
+{"id":"doctor","name":"Doctor","role":"adult","height":1.8,"skin":"#f2c184","shirt":"#f5f0e6","pants":"#2b2b2b","hair":{"style":"short","color":"#b8b8b8"},"face":"calm","strong":"#f5f0e6","bio":"Listens twice before she says anything at all.","traits":["calm","kind"],"home":"clinic","voice":"calm woman","faceSet":["neutral","worried","happy","calm","scared"]}

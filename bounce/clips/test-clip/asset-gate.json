@@ -1,0 +1,153 @@
+{
+  "clip": "test-clip",
+  "verdict": "pass",
+  "missing": [],
+  "advisoryMissing": [],
+  "items": [
+    {
+      "kind": "character",
+      "item": "milo",
+      "present": true,
+      "note": "avatars/milo.json"
+    },
+    {
+      "kind": "expression",
+      "item": "milo:neutral",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "set",
+      "item": "town-square-day",
+      "present": true,
+      "note": "Town square — day"
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:red-button-pole",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:bench",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:sign",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:clock-tower",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:fountain",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:house",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:house",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:house",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:house",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:house",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:tree",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:tree",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:tree",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:street-lamp",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:street-lamp",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:street-lamp",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:street-lamp",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "voice-timings",
+      "item": "timings.json",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "narration",
+      "item": "narration.mp3",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "music-bed",
+      "item": "music bed (CC0 / synthesised only)",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "effect",
+      "item": "town hum",
+      "present": true,
+      "note": "synthesised SFX in audio/sfx/ or a named ambient/synth cue"
+    }
+  ],
+  "checkedAt": "2026-12-09T12:38:48.667Z"
+}

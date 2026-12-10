@@ -1,0 +1,85 @@
+{
+  "title": "In This Town, Everybody Can Turn Invisible Except Me",
+  "width": 1080,
+  "height": 1920,
+  "fps": 24,
+  "duration": 13.079,
+  "frames": 314,
+  "profile": "high",
+  "supersample": 1,
+  "sentences": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 2.634,
+      "text": "In this town, everybody can turn invisible except me.",
+      "set": "town-square-day"
+    },
+    {
+      "id": 2,
+      "start": 2.754,
+      "end": 4.217,
+      "text": "The baker vanishes to steal",
+      "set": "town-square-day"
+    },
+    {
+      "id": 3,
+      "start": 4.337,
+      "end": 5.215,
+      "text": "his own cookies.",
+      "set": "town-square-day"
+    },
+    {
+      "id": 4,
+      "start": 5.335,
+      "end": 6.798,
+      "text": "My teacher disappears every single",
+      "set": "town-square-day"
+    },
+    {
+      "id": 5,
+      "start": 6.918,
+      "end": 7.211,
+      "text": "test.",
+      "set": "town-square-day"
+    },
+    {
+      "id": 6,
+      "start": 7.331,
+      "end": 8.794,
+      "text": "At the championship, everyone turns",
+      "set": "town-square-night"
+    },
+    {
+      "id": 7,
+      "start": 8.914,
+      "end": 9.792,
+      "text": "invisible at once.",
+      "set": "town-square-night"
+    },
+    {
+      "id": 8,
+      "start": 9.912,
+      "end": 11.375,
+      "text": "I stand in the middle",
+      "set": "town-square-day"
+    },
+    {
+      "id": 9,
+      "start": 11.495,
+      "end": 12.666,
+      "text": "of the square and",
+      "set": "town-square-day"
+    },
+    {
+      "id": 10,
+      "start": 12.786,
+      "end": 13.079,
+      "text": "wave.",
+      "set": "town-square-day"
+    }
+  ],
+  "renderer": "three.js scene + 2D-canvas rasteriser (headless-GL fallback — see engine/README.md)",
+  "seconds": "46.7",
+  "maxRssMB": 380
+}

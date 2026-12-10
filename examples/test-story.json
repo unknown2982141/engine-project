@@ -1,0 +1,183 @@
+{
+  "title": "In This Town, Everybody Can Turn Invisible Except Me",
+  "slug": "test-story",
+  "shape": "A",
+  "version": 1,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 24
+  },
+  "timings": {
+    "wpm": 205,
+    "note": "ESTIMATES until real narration exists. Word timings from audio/timings/test-story-words.json.",
+    "source": "audio/timings/test-story-words.json"
+  },
+  "cast": {
+    "milo": {
+      "avatar": "milo",
+      "face": "neutral",
+      "position": [
+        0,
+        0,
+        2.0
+      ]
+    }
+  },
+  "defaultSet": "town-square-day",
+  "captions": {
+    "placement": "low",
+    "style": "word-at-a-time"
+  },
+  "shots": [
+    {
+      "id": 1,
+      "line": 1,
+      "beat": 1,
+      "text": "In this town,",
+      "words": [
+        {
+          "word": "In",
+          "start": 0.0,
+          "end": 0.409
+        },
+        {
+          "word": "this",
+          "start": 0.409,
+          "end": 0.905
+        },
+        {
+          "word": "town",
+          "start": 0.905,
+          "end": 1.402
+        }
+      ],
+      "start": 0.0,
+      "end": 1.402,
+      "duration": 1.402,
+      "set": "town-square-day",
+      "camera": {
+        "preset": "wide"
+      },
+      "characters": [
+        {
+          "id": "milo",
+          "position": [
+            0,
+            0,
+            2.0
+          ],
+          "face": "neutral",
+          "action": "Milo stands in the square, visible"
+        }
+      ],
+      "face": "neutral",
+      "action": "Milo stands in the square, visible",
+      "caption": "In this town,",
+      "captionHighlight": [
+        "town"
+      ],
+      "sound": "Town hum"
+    },
+    {
+      "id": 2,
+      "line": 2,
+      "beat": 5,
+      "text": "everybody can turn invisible",
+      "words": [
+        {
+          "word": "everybody",
+          "start": 1.522,
+          "end": 2.24
+        },
+        {
+          "word": "can",
+          "start": 2.24,
+          "end": 2.692
+        },
+        {
+          "word": "turn",
+          "start": 2.692,
+          "end": 3.189
+        },
+        {
+          "word": "invisible",
+          "start": 3.189,
+          "end": 3.906
+        }
+      ],
+      "start": 1.522,
+      "end": 3.906,
+      "duration": 2.384,
+      "set": "town-square-day",
+      "camera": {
+        "preset": "medium"
+      },
+      "characters": [
+        {
+          "id": "milo",
+          "position": [
+            0,
+            0,
+            2.0
+          ],
+          "face": "curious",
+          "action": "Milo looks around at the empty square"
+        }
+      ],
+      "face": "curious",
+      "action": "Milo looks around at the empty square",
+      "caption": "everybody can turn invisible",
+      "captionHighlight": [
+        "invisible"
+      ],
+      "sound": "Town hum"
+    },
+    {
+      "id": 3,
+      "line": 3,
+      "beat": 5,
+      "text": "except me.",
+      "words": [
+        {
+          "word": "except",
+          "start": 3.906,
+          "end": 4.491
+        },
+        {
+          "word": "me",
+          "start": 4.491,
+          "end": 4.9
+        }
+      ],
+      "start": 3.906,
+      "end": 4.9,
+      "duration": 0.994,
+      "set": "town-square-day",
+      "camera": {
+        "preset": "medium",
+        "targetCharacter": "milo"
+      },
+      "characters": [
+        {
+          "id": "milo",
+          "position": [
+            0,
+            0,
+            2.0
+          ],
+          "face": "surprised",
+          "action": "Milo waves \u2014 the only person you can see"
+        }
+      ],
+      "face": "surprised",
+      "action": "Milo waves \u2014 the only person you can see",
+      "caption": "except me.",
+      "captionHighlight": [
+        "me"
+      ],
+      "sound": "Quiet, then a wave"
+    }
+  ],
+  "seed": 7
+}

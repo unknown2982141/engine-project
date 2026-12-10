@@ -1,0 +1,131 @@
+{
+  "title": "In this town, everybody can turn invisible except me.",
+  "name": "test-clip",
+  "shape": "A",
+  "shapeName": "rule-becomes-rescue",
+  "seed": 5,
+  "hero": "milo",
+  "place": "town-square-day",
+  "freshness": {
+    "seed": 5,
+    "hero": "milo",
+    "place": "town-square-day",
+    "note": "new seed, cast assignment and place variant per video — never silently remake a clip with the same three"
+  },
+  "version": 1,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 24
+  },
+  "timings": {
+    "wpm": 205,
+    "wordsPerSecond": 3.42,
+    "source": "estimate at 205 wpm (replace with Whisper alignment on the real narration)",
+    "estimated": true
+  },
+  "cast": {
+    "milo": {
+      "avatar": "milo",
+      "face": "neutral",
+      "position": [
+        0,
+        0,
+        2
+      ]
+    }
+  },
+  "defaultSet": "town-square-day",
+  "captions": {
+    "placement": "low",
+    "style": "word-at-a-time"
+  },
+  "sentences": [
+    {
+      "id": 1,
+      "line": 1,
+      "beat": 1,
+      "beatName": "world-hook",
+      "text": "In this town, everybody can turn invisible except me.",
+      "words": [
+        {
+          "word": "In",
+          "start": 0,
+          "end": 0.221
+        },
+        {
+          "word": "this",
+          "start": 0.221,
+          "end": 0.49
+        },
+        {
+          "word": "town,",
+          "start": 0.49,
+          "end": 0.783
+        },
+        {
+          "word": "everybody",
+          "start": 0.783,
+          "end": 1.171
+        },
+        {
+          "word": "can",
+          "start": 1.171,
+          "end": 1.416
+        },
+        {
+          "word": "turn",
+          "start": 1.416,
+          "end": 1.685
+        },
+        {
+          "word": "invisible",
+          "start": 1.685,
+          "end": 2.073
+        },
+        {
+          "word": "except",
+          "start": 2.073,
+          "end": 2.389
+        },
+        {
+          "word": "me.",
+          "start": 2.389,
+          "end": 2.634
+        }
+      ],
+      "start": 0,
+      "end": 2.634,
+      "duration": 2.634,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "wide",
+        "move": "static",
+        "lensMm": 24,
+        "angle": "wide, eye level",
+        "light": "day, warm sun"
+      },
+      "shotSize": "wide",
+      "characters": [
+        {
+          "id": "milo",
+          "position": [
+            0,
+            0,
+            2
+          ],
+          "face": "neutral",
+          "action": "idle"
+        }
+      ],
+      "crowd": {
+        "count": 12,
+        "face": "worried"
+      },
+      "sound": "town hum",
+      "coverage": "wide on milo"
+    }
+  ],
+  "duration": 2.634
+}

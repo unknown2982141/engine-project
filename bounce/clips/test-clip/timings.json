@@ -1,0 +1,47 @@
+[
+  {
+    "word": "In",
+    "start": 0.0,
+    "end": 0.22
+  },
+  {
+    "word": "this",
+    "start": 0.22,
+    "end": 0.487
+  },
+  {
+    "word": "town",
+    "start": 0.487,
+    "end": 0.754
+  },
+  {
+    "word": "everybody",
+    "start": 0.818,
+    "end": 1.204
+  },
+  {
+    "word": "can",
+    "start": 1.204,
+    "end": 1.447
+  },
+  {
+    "word": "turn",
+    "start": 1.447,
+    "end": 1.714
+  },
+  {
+    "word": "invisible",
+    "start": 1.714,
+    "end": 2.1
+  },
+  {
+    "word": "except",
+    "start": 2.1,
+    "end": 2.414
+  },
+  {
+    "word": "me",
+    "start": 2.414,
+    "end": 2.634
+  }
+]

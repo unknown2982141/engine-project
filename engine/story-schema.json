@@ -1,0 +1,502 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "description": "One entry per spoken sentence: where it happens, who stands where and what they do on which word, one camera per sentence (angle, lens, light). The director (engine/direct.mjs) writes this format; the renderer (engine/render.mjs), lint, gate, stills, QA, captions and publish kit all read it. `shots` is a legacy alias for `sentences`; `sentence`/`n`/`place` are accepted as aliases for `text`/`id`/`set`.",
+ "example": {
+  "cast": {
+   "mayor": "mayor",
+   "mia": "mia",
+   "stranger": "stranger"
+  },
+  "fps": 24,
+  "height": 1920,
+  "name": "test-story",
+  "sentences": [
+   {
+    "camera": "wide",
+    "characters": [
+     {
+      "action": "walk",
+      "face": "worried",
+      "id": "mayor",
+      "position": [
+       -2.5,
+       0,
+       2.5
+      ],
+      "rotationY": 0.4
+     }
+    ],
+    "crowd": {
+     "count": 8,
+     "face": "worried"
+    },
+    "end": 2,
+    "id": 1,
+    "set": "town-square-day",
+    "start": 0,
+    "text": "In this town, there is one big red button."
+   },
+   {
+    "camera": {
+     "preset": "close",
+     "targetCharacter": "mia"
+    },
+    "characters": [
+     {
+      "action": "wave",
+      "face": "neutral",
+      "faceChanges": [
+       {
+        "at": 2.6,
+        "face": "happy"
+       },
+       {
+        "at": 3.1,
+        "face": "curious"
+       }
+      ],
+      "id": "mia",
+      "position": [
+       0,
+       0,
+       1.2
+      ],
+      "rotationY": 0
+     }
+    ],
+    "end": 3.5,
+    "id": 2,
+    "set": "town-square-day",
+    "start": 2,
+    "text": "Mia is the only kid who isn't scared."
+   },
+   {
+    "camera": {
+     "move": "push-in",
+     "moveEnd": [
+      0,
+      1.4,
+      3.5
+     ],
+     "preset": "medium",
+     "targetCharacter": "mia"
+    },
+    "characters": [
+     {
+      "action": "reach",
+      "face": "determined",
+      "id": "mia",
+      "position": [
+       0,
+       0,
+       0.8
+      ],
+      "rotationY": 0
+     },
+     {
+      "action": "kneel",
+      "face": "hidden",
+      "id": "stranger",
+      "position": [
+       1.1,
+       0,
+       1.0
+      ],
+      "rotationY": -0.5
+     }
+    ],
+    "crowd": {
+     "count": 8,
+     "face": "gasping"
+    },
+    "end": 5,
+    "id": 3,
+    "set": "town-square-red-sky",
+    "start": 3.5,
+    "text": "The sky turns red."
+   }
+  ],
+  "set": "town-square-day",
+  "title": "Renderer test \u2014 Red Button opening (5s)",
+  "width": 1080
+ },
+ "properties": {
+  "cast": {
+   "additionalProperties": {
+    "type": [
+     "string",
+     "object"
+    ]
+   },
+   "description": "Map from the id used in sentences to a named character (assets/characters.mjs: mia, mayor, baker, grandpaNed/ned, stranger) or an inline character definition object (same fields as assets/characters.mjs defs: name, height, skin, shirt, pants, shoes, hair, accessory, face).",
+   "examples": [
+    {
+     "mia": "mia",
+     "stranger": "stranger"
+    }
+   ],
+   "type": "object"
+  },
+  "duration": {
+   "description": "Seconds. Defaults to the last sentence's end.",
+   "type": "number"
+  },
+  "fps": {
+   "default": 24,
+   "type": "integer"
+  },
+  "height": {
+   "default": 1920,
+   "type": "integer"
+  },
+  "name": {
+   "description": "Clip name (folder name under bounce/clips/). Lowercase, hyphens.",
+   "type": "string"
+  },
+  "sentences": {
+   "items": {
+    "properties": {
+     "camera": {
+      "anyOf": [
+       {
+        "enum": [
+         "wide",
+         "wideHigh",
+         "medium",
+         "close",
+         "closeHands",
+         "low",
+         "pushIn",
+         "slowCreep",
+         "fastPush",
+         "drift",
+         "towerClose",
+         "fountainClose",
+         "signClose"
+        ],
+        "type": "string"
+       },
+       {
+        "properties": {
+         "fov": {
+          "type": "number"
+         },
+         "move": {
+          "enum": [
+           "static",
+           "push-in",
+           "slow-creep",
+           "fast-push",
+           "drift",
+           "whip"
+          ],
+          "type": "string"
+         },
+         "moveEnd": {
+          "items": {
+           "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+         },
+         "position": {
+          "items": {
+           "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+         },
+         "preset": {
+          "type": "string"
+         },
+         "target": {
+          "items": {
+           "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+         },
+         "targetCharacter": {
+          "description": "Point the camera at this character's head instead of a fixed target.",
+          "type": "string"
+         },
+         "angle": {
+          "type": "string",
+          "description": "Camera angle, e.g. 'wide, eye level' / 'low, feet level'."
+         },
+         "lensMm": {
+          "type": "number",
+          "description": "Lens focal length in mm (24mm sensor height); sets the field of view. Also accepts 'lens'."
+         },
+         "lens": {
+          "type": "number"
+         },
+         "light": {
+          "type": "string",
+          "description": "Light for this beat, e.g. 'day, warm sun' / 'night, street lamps warm'."
+         }
+        },
+        "type": "object"
+       }
+      ],
+      "description": "One camera per sentence: a preset name, or an object overriding it."
+     },
+     "characters": {
+      "items": {
+       "properties": {
+        "action": {
+         "description": "One small physical action for the shot.",
+         "enum": [
+          "idle",
+          "wave",
+          "walk",
+          "sit",
+          "reach",
+          "kneel",
+          "gasp",
+          "count"
+         ],
+         "type": "string"
+        },
+        "character": {
+         "description": "Named character id; defaults to id.",
+         "type": "string"
+        },
+        "face": {
+         "description": "Face name from assets/faces.mjs (neutral, happy, sad, scared, angry, surprised, shocked, worried, curious, determined, calm, gentle, whispering, holding-breath, gasping, hidden) or an alias. Unknown names fall back to neutral with a warning.",
+         "type": "string"
+        },
+        "faceChanges": {
+         "description": "Hard face cuts on the word: the face changes at `at` (absolute seconds) and never tweens.",
+         "items": {
+          "properties": {
+           "at": {
+            "type": "number"
+           },
+           "face": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "at",
+           "face"
+          ],
+          "type": "object"
+         },
+         "type": "array"
+        },
+        "id": {
+         "description": "Cast id (see top-level cast).",
+         "type": "string"
+        },
+        "position": {
+         "description": "Metres, ground y=0, origin at the button pole, +Z towards the camera's home side.",
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 3,
+         "minItems": 3,
+         "type": "array"
+        },
+        "rotationY": {
+         "description": "Radians. 0 = facing +Z (the camera).",
+         "type": "number"
+        },
+        "walkTo": {
+         "description": "With action walk: where the character ends up by the end of the sentence.",
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 3,
+         "minItems": 3,
+         "type": "array"
+        }
+       },
+       "required": [
+        "id",
+        "position"
+       ],
+       "type": "object"
+      },
+      "type": "array"
+     },
+     "crowd": {
+      "description": "The crowd as a repeatable group, not one-offs. `count` is the story number (e.g. 200); the renderer draws at most --crowd-max (default 40) visible members from 12 deterministic variants.",
+      "properties": {
+       "count": {
+        "type": "integer"
+       },
+       "face": {
+        "type": "string"
+       },
+       "faceChanges": {
+        "description": "Crowd faces change with a half-beat spread (~0.03s per person), not all at once.",
+        "items": {
+         "properties": {
+          "at": {
+           "type": "number"
+          },
+          "face": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "at",
+          "face"
+         ],
+         "type": "object"
+        },
+        "type": "array"
+       }
+      },
+      "type": "object"
+     },
+     "end": {
+      "type": "number"
+     },
+     "id": {
+      "type": [
+       "integer",
+       "string"
+      ]
+     },
+     "place": {
+      "description": "Where it happens, in plain words (for the human reader / QA).",
+      "type": "string"
+     },
+     "set": {
+      "enum": [
+       "town-square-day",
+       "town-square-night",
+       "town-square-red-sky"
+      ],
+      "type": "string"
+     },
+     "start": {
+      "description": "Seconds, absolute in the Short. First word at 0.0.",
+      "type": "number"
+     },
+     "text": {
+      "description": "The spoken line, exactly as narrated. Do not rewrite supplied scripts.",
+      "type": "string"
+     },
+     "words": {
+      "description": "Word timings (absolute seconds). Captions show one word at a time; faces change on these boundaries. If omitted, words are split evenly across start..end.",
+      "items": {
+       "properties": {
+        "end": {
+         "type": "number"
+        },
+        "start": {
+         "type": "number"
+        },
+        "word": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "word",
+        "start",
+        "end"
+       ],
+       "type": "object"
+      },
+      "type": "array"
+     },
+     "beat": {
+      "type": "integer",
+      "description": "SensBlox beat 1-10."
+     },
+     "beatName": {
+      "type": "string"
+     },
+     "shotSize": {
+      "type": "string",
+      "enum": [
+       "wide",
+       "medium",
+       "close",
+       "low"
+      ]
+     },
+     "sound": {
+      "type": "string",
+      "description": "Sound cue for this shot (music bed, footstep, tick, gasp, ...)."
+     },
+     "propStates": {
+      "type": "object",
+      "description": "Prop-state continuity, monotonic: {button: 'pressed'|'unpressed', fountain: 'running'|'stopped'}. A pressed button never un-presses in a later sentence.",
+      "properties": {
+       "button": {
+        "type": "string"
+       },
+       "fountain": {
+        "type": "string"
+       }
+      }
+     },
+     "coverage": {
+      "type": "string",
+      "description": "Coverage note, e.g. 'wide on mia'."
+     }
+    },
+    "required": [
+     "id",
+     "text",
+     "start",
+     "end"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  },
+  "set": {
+   "description": "Default set (lighting mood) for sentences that do not override it. Same square, three moods \u2014 a lighting setup, not a filter.",
+   "enum": [
+    "town-square-day",
+    "town-square-night",
+    "town-square-red-sky"
+   ],
+   "type": "string"
+  },
+  "title": {
+   "description": "Short title, shown in render logs.",
+   "type": "string"
+  },
+  "width": {
+   "default": 1080,
+   "type": "integer"
+  },
+  "seed": {
+   "type": "integer",
+   "description": "Freshness: new seed per video, with a new hero and place. make_video.py new refuses a silent remake with the same (seed, hero, place)."
+  },
+  "hero": {
+   "type": "string",
+   "description": "Cast id of the hero (first character)."
+  },
+  "shape": {
+   "type": "string",
+   "enum": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "description": "Intake shape: A rule-becomes-rescue, B greedy-gets-caught, C town-afraid-wrong, D newcomer-breaks-rule, E cliffhanger."
+  },
+  "freshness": {
+   "type": "object",
+   "description": "{seed, hero, place} \u2014 a new video changes at least one."
+  }
+ },
+ "required": [
+  "sentences"
+ ],
+ "title": "Roblox Shorts plan.json \u2014 per-sentence story plan",
+ "type": "object"
+}

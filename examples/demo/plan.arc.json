@@ -1,0 +1,68 @@
+{
+  "points": [
+    {
+      "sentence": 1,
+      "beat": 1,
+      "tension": 0.25,
+      "fortune": 0.75
+    },
+    {
+      "sentence": 2,
+      "beat": 3,
+      "tension": 0.311,
+      "fortune": 0.689
+    },
+    {
+      "sentence": 3,
+      "beat": 3,
+      "tension": 0.372,
+      "fortune": 0.628
+    },
+    {
+      "sentence": 4,
+      "beat": 6,
+      "tension": 0.433,
+      "fortune": 0.567
+    },
+    {
+      "sentence": 5,
+      "beat": 6,
+      "tension": 0.494,
+      "fortune": 0.506
+    },
+    {
+      "sentence": 6,
+      "beat": 8,
+      "tension": 0.436,
+      "fortune": 0.564
+    },
+    {
+      "sentence": 7,
+      "beat": 8,
+      "tension": 0.497,
+      "fortune": 0.503
+    },
+    {
+      "sentence": 8,
+      "beat": 10,
+      "tension": 0.458,
+      "fortune": 0.542
+    },
+    {
+      "sentence": 9,
+      "beat": 10,
+      "tension": 0.519,
+      "fortune": 0.481
+    },
+    {
+      "sentence": 10,
+      "beat": 10,
+      "tension": 0.58,
+      "fortune": 0.42
+    }
+  ],
+  "notes": [
+    "twist lands before 60% — the turn may come too early"
+  ],
+  "advisory": true
+}

@@ -1,0 +1,633 @@
+{
+  "title": "In This Town, Everybody Can Turn Invisible Except Me",
+  "name": "demo",
+  "shape": "A",
+  "shapeName": "rule-becomes-rescue",
+  "seed": 3,
+  "hero": "milo",
+  "place": "town-square-day",
+  "freshness": {
+    "seed": 3,
+    "hero": "milo",
+    "place": "town-square-day",
+    "note": "new seed, cast assignment and place variant per video \u2014 never silently remake a clip with the same three"
+  },
+  "version": 1,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 24
+  },
+  "timings": {
+    "wpm": 205,
+    "wordsPerSecond": 3.13,
+    "source": "estimate at 205 wpm (replace with Whisper alignment on the real narration)",
+    "estimated": true
+  },
+  "cast": {
+    "milo": {
+      "avatar": "milo",
+      "face": "neutral",
+      "position": [
+        0.9,
+        0,
+        2.0
+      ]
+    }
+  },
+  "defaultSet": "town-square-day",
+  "captions": {
+    "placement": "low",
+    "style": "word-at-a-time"
+  },
+  "sentences": [
+    {
+      "id": 1,
+      "line": 1,
+      "beat": 1,
+      "beatName": "world-hook",
+      "text": "In this town, everybody can turn invisible except me.",
+      "words": [
+        {
+          "word": "In",
+          "start": 0,
+          "end": 0.221
+        },
+        {
+          "word": "this",
+          "start": 0.221,
+          "end": 0.49
+        },
+        {
+          "word": "town,",
+          "start": 0.49,
+          "end": 0.783
+        },
+        {
+          "word": "everybody",
+          "start": 0.783,
+          "end": 1.171
+        },
+        {
+          "word": "can",
+          "start": 1.171,
+          "end": 1.416
+        },
+        {
+          "word": "turn",
+          "start": 1.416,
+          "end": 1.685
+        },
+        {
+          "word": "invisible",
+          "start": 1.685,
+          "end": 2.073
+        },
+        {
+          "word": "except",
+          "start": 2.073,
+          "end": 2.389
+        },
+        {
+          "word": "me.",
+          "start": 2.389,
+          "end": 2.634
+        }
+      ],
+      "start": 0,
+      "end": 2.634,
+      "duration": 2.634,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "wide",
+        "move": "static",
+        "lensMm": 24,
+        "angle": "wide, eye level",
+        "light": "day, warm sun"
+      },
+      "shotSize": "wide",
+      "characters": [
+        {
+          "id": "milo",
+          "position": [
+            0.9,
+            0,
+            2.0
+          ],
+          "face": "neutral",
+          "action": "idle"
+        }
+      ],
+      "crowd": {
+        "count": 12,
+        "face": "worried"
+      },
+      "sound": "town hum",
+      "coverage": "wide on milo"
+    },
+    {
+      "id": 2,
+      "line": 2,
+      "beat": 3,
+      "beatName": "rule",
+      "text": "The baker vanishes to steal",
+      "words": [
+        {
+          "word": "The",
+          "start": 2.754,
+          "end": 3.007
+        },
+        {
+          "word": "baker",
+          "start": 3.007,
+          "end": 3.31
+        },
+        {
+          "word": "vanishes",
+          "start": 3.31,
+          "end": 3.686
+        },
+        {
+          "word": "to",
+          "start": 3.686,
+          "end": 3.915
+        },
+        {
+          "word": "steal",
+          "start": 3.915,
+          "end": 4.217
+        }
+      ],
+      "start": 2.754,
+      "end": 4.217,
+      "duration": 1.463,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "signClose",
+        "move": "static",
+        "lensMm": 50,
+        "angle": "eye level",
+        "light": "day, warm sun"
+      },
+      "shotSize": "close",
+      "characters": [
+        {
+          "id": "milo",
+          "position": [
+            0.9,
+            0,
+            2.0
+          ],
+          "face": "neutral",
+          "action": "idle"
+        }
+      ],
+      "sound": "tick",
+      "coverage": "close on milo"
+    },
+    {
+      "id": 3,
+      "line": 2,
+      "beat": 3,
+      "beatName": "rule",
+      "text": "his own cookies.",
+      "words": [
+        {
+          "word": "his",
+          "start": 4.337,
+          "end": 4.589
+        },
+        {
+          "word": "own",
+          "start": 4.589,
+          "end": 4.841
+        },
+        {
+          "word": "cookies.",
+          "start": 4.841,
+          "end": 5.215
+        }
+      ],
+      "start": 4.337,
+      "end": 5.215,
+      "duration": 0.878,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "medium",
+        "move": "drift",
+        "lensMm": 50,
+        "angle": "eye level",
+        "light": "day, warm sun",
+        "targetCharacter": "milo"
+      },
+      "shotSize": "close",
+      "characters": [
+        {
+          "id": "milo",
+          "position": [
+            0.9,
+            0,
+            2.0
+          ],
+          "face": "neutral",
+          "action": "idle"
+        }
+      ],
+      "sound": "tick",
+      "coverage": "close on milo"
+    },
+    {
+      "id": 4,
+      "line": 3,
+      "beat": 6,
+      "beatName": "wisdom",
+      "text": "My teacher disappears every single",
+      "words": [
+        {
+          "word": "My",
+          "start": 5.335,
+          "end": 5.539
+        },
+        {
+          "word": "teacher",
+          "start": 5.539,
+          "end": 5.854
+        },
+        {
+          "word": "disappears",
+          "start": 5.854,
+          "end": 6.235
+        },
+        {
+          "word": "every",
+          "start": 6.235,
+          "end": 6.506
+        },
+        {
+          "word": "single",
+          "start": 6.506,
+          "end": 6.798
+        }
+      ],
+      "start": 5.335,
+      "end": 6.798,
+      "duration": 1.463,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "close",
+        "move": "static",
+        "lensMm": 50,
+        "angle": "eye level",
+        "light": "day, warm sun",
+        "targetCharacter": "milo"
+      },
+      "shotSize": "close",
+      "characters": [
+        {
+          "id": "milo",
+          "position": [
+            0.9,
+            0,
+            2.0
+          ],
+          "face": "neutral",
+          "action": "idle"
+        }
+      ],
+      "sound": "quiet",
+      "coverage": "close on milo"
+    },
+    {
+      "id": 5,
+      "line": 3,
+      "beat": 6,
+      "beatName": "wisdom",
+      "text": "test.",
+      "words": [
+        {
+          "word": "test.",
+          "start": 6.918,
+          "end": 7.211
+        }
+      ],
+      "start": 6.918,
+      "end": 7.211,
+      "duration": 0.293,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "medium",
+        "move": "drift",
+        "lensMm": 50,
+        "angle": "eye level",
+        "light": "day, warm sun",
+        "targetCharacter": "milo"
+      },
+      "shotSize": "close",
+      "characters": [
+        {
+          "id": "milo",
+          "position": [
+            0.9,
+            0,
+            2.0
+          ],
+          "face": "neutral",
+          "action": "idle"
+        }
+      ],
+      "sound": "quiet",
+      "coverage": "close on milo"
+    },
+    {
+      "id": 6,
+      "line": 4,
+      "beat": 8,
+      "beatName": "realisation",
+      "text": "At the championship, everyone turns",
+      "words": [
+        {
+          "word": "At",
+          "start": 7.331,
+          "end": 7.532
+        },
+        {
+          "word": "the",
+          "start": 7.532,
+          "end": 7.756
+        },
+        {
+          "word": "championship,",
+          "start": 7.756,
+          "end": 8.196
+        },
+        {
+          "word": "everyone",
+          "start": 8.196,
+          "end": 8.528
+        },
+        {
+          "word": "turns",
+          "start": 8.528,
+          "end": 8.794
+        }
+      ],
+      "start": 7.331,
+      "end": 8.794,
+      "duration": 1.463,
+      "set": "town-square-night",
+      "place": "town-square-night",
+      "camera": {
+        "preset": "low",
+        "move": "push-in",
+        "lensMm": 28,
+        "angle": "low, feet level",
+        "light": "night, street lamps warm",
+        "targetCharacter": "milo"
+      },
+      "shotSize": "low",
+      "characters": [
+        {
+          "id": "milo",
+          "position": [
+            0.9,
+            0,
+            2.0
+          ],
+          "face": "neutral",
+          "action": "idle"
+        }
+      ],
+      "sound": "footsteps, one two three",
+      "coverage": "low on milo"
+    },
+    {
+      "id": 7,
+      "line": 4,
+      "beat": 8,
+      "beatName": "realisation",
+      "text": "invisible at once.",
+      "words": [
+        {
+          "word": "invisible",
+          "start": 8.914,
+          "end": 9.292
+        },
+        {
+          "word": "at",
+          "start": 9.292,
+          "end": 9.507
+        },
+        {
+          "word": "once.",
+          "start": 9.507,
+          "end": 9.792
+        }
+      ],
+      "start": 8.914,
+      "end": 9.792,
+      "duration": 0.878,
+      "set": "town-square-night",
+      "place": "town-square-night",
+      "camera": {
+        "preset": "medium",
+        "move": "drift",
+        "lensMm": 28,
+        "angle": "low, feet level",
+        "light": "night, street lamps warm",
+        "targetCharacter": "milo"
+      },
+      "shotSize": "low",
+      "characters": [
+        {
+          "id": "milo",
+          "position": [
+            0.9,
+            0,
+            2.0
+          ],
+          "face": "neutral",
+          "action": "idle"
+        }
+      ],
+      "sound": "footsteps, one two three",
+      "coverage": "low on milo"
+    },
+    {
+      "id": 8,
+      "line": 5,
+      "beat": 10,
+      "beatName": "warm-button",
+      "text": "I stand in the middle",
+      "words": [
+        {
+          "word": "I",
+          "start": 9.912,
+          "end": 10.139
+        },
+        {
+          "word": "stand",
+          "start": 10.139,
+          "end": 10.475
+        },
+        {
+          "word": "in",
+          "start": 10.475,
+          "end": 10.73
+        },
+        {
+          "word": "the",
+          "start": 10.73,
+          "end": 11.011
+        },
+        {
+          "word": "middle",
+          "start": 11.011,
+          "end": 11.375
+        }
+      ],
+      "start": 9.912,
+      "end": 11.375,
+      "duration": 1.463,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "wide",
+        "move": "slow-creep",
+        "lensMm": 24,
+        "angle": "wide, eye level",
+        "light": "day, warm sun"
+      },
+      "shotSize": "wide",
+      "characters": [
+        {
+          "id": "milo",
+          "position": [
+            0.9,
+            0,
+            2.0
+          ],
+          "face": "neutral",
+          "action": "idle"
+        }
+      ],
+      "crowd": {
+        "count": 12,
+        "face": "worried"
+      },
+      "sound": "warm music returns",
+      "coverage": "wide on milo"
+    },
+    {
+      "id": 9,
+      "line": 5,
+      "beat": 10,
+      "beatName": "warm-button",
+      "text": "of the square and",
+      "words": [
+        {
+          "word": "of",
+          "start": 11.495,
+          "end": 11.747
+        },
+        {
+          "word": "the",
+          "start": 11.747,
+          "end": 12.026
+        },
+        {
+          "word": "square",
+          "start": 12.026,
+          "end": 12.387
+        },
+        {
+          "word": "and",
+          "start": 12.387,
+          "end": 12.666
+        }
+      ],
+      "start": 11.495,
+      "end": 12.666,
+      "duration": 1.171,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "medium",
+        "move": "drift",
+        "lensMm": 24,
+        "angle": "wide, eye level",
+        "light": "day, warm sun",
+        "targetCharacter": "milo"
+      },
+      "shotSize": "wide",
+      "characters": [
+        {
+          "id": "milo",
+          "position": [
+            0.9,
+            0,
+            2.0
+          ],
+          "face": "neutral",
+          "action": "idle"
+        }
+      ],
+      "crowd": {
+        "count": 12,
+        "face": "worried"
+      },
+      "sound": "warm music returns",
+      "coverage": "wide on milo"
+    },
+    {
+      "id": 10,
+      "line": 5,
+      "beat": 10,
+      "beatName": "warm-button",
+      "text": "wave.",
+      "words": [
+        {
+          "word": "wave.",
+          "start": 12.786,
+          "end": 13.079
+        }
+      ],
+      "start": 12.786,
+      "end": 13.079,
+      "duration": 0.293,
+      "set": "town-square-day",
+      "place": "town-square-day",
+      "camera": {
+        "preset": "wide",
+        "move": "slow-creep",
+        "lensMm": 24,
+        "angle": "wide, eye level",
+        "light": "day, warm sun"
+      },
+      "shotSize": "wide",
+      "characters": [
+        {
+          "id": "milo",
+          "position": [
+            0.9,
+            0,
+            2.0
+          ],
+          "face": "neutral",
+          "action": "idle"
+        }
+      ],
+      "crowd": {
+        "count": 12,
+        "face": "worried"
+      },
+      "sound": "warm music returns",
+      "coverage": "wide on milo"
+    }
+  ],
+  "duration": 13.079
+}

@@ -1,26 +1,26 @@
-# Blank Script Template — Roblox Shorts Engine v3
+# Blank Script Template — Roblox Shorts Engine
 
-**How to use this file:** copy it to `episodes/<slug>/script.md`
-and fill in every bracket. Do not delete a beat row — if a beat
-does not apply, write why in its row and get the person's yes.
-Do not start voice work until the script is approved (Gate G2).
+**How to use this file:** copy it to `scripts/<slug>.md` and fill
+in every bracket. Do not delete a beat row — if a beat does not
+apply, write why in its row. Do not start voice work until the
+script is approved.
 
-**Rules that apply to every script (see `FORMULA.md`):**
+**Rules that apply to every script:**
 
 - Line 1 names a rule you can see, in the town or the world.
 - The narrator is first-person, with one clear flaw or fear.
-- **Supplied-script exception:** if the person supplied the
-  script, rules the script itself breaks (first-person
-  narrator, narrator flaw) are recorded as supplied exceptions
-  at Gate 2, not failures — note them and do not rewrite the
-  script. (Red Button: third-person, no narrator flaw.)
+- **Supplied-script exception:** if the script was supplied,
+  rules the script itself breaks (first-person narrator, narrator
+  flaw) are recorded as supplied exceptions, not failures — note
+  them and do not rewrite the script. (Red Button: third-person,
+  no narrator flaw.)
 - One person is different from everyone else.
 - The town lives with the rule in 3–4 short, visible beats.
 - The rule has sizes: a small version and a big version.
 - A twist comes every 15–20 seconds, and a bigger twist at
   about 75%.
 - The last line flips the first line, or cuts off mid-event on
-  a cliffhanger the person asked for.
+  a cliffhanger that was asked for.
 - Short sentences. No line is longer than one breath.
 - Kid-safe: nobody is hurt, no brands, no game names.
 - Numbers are digits, and a number that matters comes back at
@@ -31,13 +31,11 @@ Do not start voice work until the script is approved (Gate G2).
 
 ## Header — fill in before writing
 
-- **Title:** [3–6 words plus one emoji, naming the rule or the
-  wonder — e.g. "The Button Nobody Touches 🔴"]
-- **Shape:** [A / B / C / D / E / F — see `FORMULA.md` §4]
+- **Title:** [3–6 words, naming the rule or the wonder]
+- **Shape:** [A / B / C / D / E / F]
 - **Length:** [30 s / 40 s / 60 s / ~2 min / other: ___]
-- **Word count:** [count it, do not guess — see the table below]
-- **Pace:** [~205 wpm SensBlox pace / ~250 wpm fast / ~170 wpm
-  slow cliffhanger — must match the shape]
+- **Word count:** [count it, do not guess]
+- **Pace:** [~205 wpm SensBlox pace / ~250 wpm fast / ~170 wpm slow cliffhanger — must match the shape]
 - **Narrator:** [name, age, one flaw or fear]
 - **Hero prop:** [the one prop the story turns on]
 - **Ending type:** [warm button with last-line flip / cliffhanger]
@@ -53,9 +51,9 @@ Do not start voice work until the script is approved (Gate G2).
 | 120 s | about 410 (the SensBlox format) | — |
 
 If the counted words do not match the length at the chosen pace,
-record the decision before any voice work: (a) expand with the
-person's approval, (b) keep it and accept the longer runtime,
-or (c) trim with the person's approval. Never speed up the voice.
+record the decision before any voice work: (a) expand with
+approval, (b) keep it and accept the longer runtime, or (c) trim
+with approval. Never speed up the voice.
 
 ---
 
@@ -65,8 +63,7 @@ Write every plain line in story order, one line per shot, with
 no numbering in the script itself. Put the beat each line serves
 in the beat map below, not in the script.
 
-[Line 1 — the rule, visible, in the first 2 seconds. Example
-shape: "In this town, there is one big red button."]
+[Line 1 — the rule, visible, in the first 2 seconds.]
 
 [Line 2 — the rule's place or picture.]
 
@@ -129,13 +126,12 @@ to use, and the script is not ready.
 | 9 | Underdog wins | [e.g. 15] | [one small, physical, brave act] |
 | 10 | Warm button | [e.g. 16–17] | [town changes; last line flips the first; loop] |
 
-**Cliffhanger alternative (Shape E only):** if the person asked
-for a cliffhanger, beats 9–10 are replaced by the cut-off:
-the hero reaches but does not finish, the world changes, and
-the story cuts mid-event. Write here who pressed it, or what
-happened — no: do not write it. The cliffhanger works because
-the answer is not given. Record that the ending is a
-cliffhanger and which Short will answer it: [___].
+**Cliffhanger alternative (Shape E only):** if a cliffhanger was
+asked for, beats 9–10 are replaced by the cut-off: the hero
+reaches but does not finish, the world changes, and the story
+cuts mid-event. Do not write the answer. The cliffhanger works
+because the answer is not given. Record which Short will answer
+it: [___].
 
 ---
 
@@ -149,7 +145,8 @@ cliffhanger and which Short will answer it: [___].
 | [Crowd / group] | [varied tops and hair] | [varied, muted] | [worried, gasping, … — one crowd face per beat, half-beat spread] |
 
 No two main characters share a colour. No character changes
-face, outfit, size, or colour between shots.
+face, outfit, size, or colour between shots. Each character
+needs an `avatars/<id>.json` file — see `CHARACTERS.md`.
 
 ## Places and props
 
@@ -167,7 +164,8 @@ face, outfit, size, or colour between shots.
 
 Fill one row per sentence before building. This table is what
 the stills, the render, and QA read. If it disagrees with the
-prose shot list, this table wins.
+prose shot list, this table wins. The same plan, as JSON, lives
+in the story JSON's `shots` array — see `templates/story-schema.md`.
 
 | # | Sentence (first words) | Place | Who stands where | What they do, on which word | Camera (angle · lens · light) | Caption words | Sound |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -177,22 +175,15 @@ prose shot list, this table wins.
 
 ## Voice and captions
 
-- Voice route: [local free voice / cloud AI voice signed in by
-  the person / person's own audio — person picks, Gate G3]
-- Voice settings (if cloud AI): [ElevenLabs 11 v3, Stability
-  0.5, Similarity 0.8, Style 0.3, Speed 1.05 — starting point]
-- Narrator voice: [first-person young-boy narration, unless a
-  supplied script is recorded as an exception — e.g. Red Button
-  is third-person narration]
-- First word at 0.0 seconds. Pauses cut to under 0.25 seconds.
-  Voice never sped up.
-- Captions from the same word-timing file. Numbers as digits.
+- Voice first, word timings second. First word at 0.0 seconds.
+- Captions from the same word timings. Numbers as digits.
 - Caption placement: [low / near-top — pick one, record it,
   do not mix both]
+- Pauses cut to under 0.25 seconds. Voice never sped up.
 
 ## Approval
 
-- **APPROVE OR DECLINE SCRIPT?** [person answers here — Gate G2]
+- **APPROVE OR DECLINE SCRIPT?** [answer here]
 - Length decision (if word count does not match length):
-  [expand / keep / trim — with the person's yes]
+  [expand / keep / trim — with approval]
 - Approved by: [___] Date: [___]

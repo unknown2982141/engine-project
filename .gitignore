@@ -1,0 +1,10 @@
+node_modules/
+settings.json
+keys.env
+bounce/clips/*/frames/
+bounce/clips/*/frames-draft/
+bounce/clips/*/place1/frames/
+*.log
+__pycache__/
+*.pyc
+.DS_Store

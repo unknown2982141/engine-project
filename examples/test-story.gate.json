@@ -1,0 +1,130 @@
+{
+  "slug": "test-story",
+  "story": "examples/test-story.json",
+  "status": "PASS",
+  "present": 12,
+  "missing": 0,
+  "unverified": 3,
+  "items": [
+    {
+      "kind": "character",
+      "name": "milo",
+      "status": "present",
+      "detail": "cast as milo",
+      "shots": []
+    },
+    {
+      "kind": "face",
+      "name": "milo:neutral",
+      "status": "present",
+      "detail": "in milo's face set",
+      "shots": [
+        1
+      ]
+    },
+    {
+      "kind": "set",
+      "name": "town-square-day",
+      "status": "present",
+      "detail": "lighting mood",
+      "shots": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "kind": "camera",
+      "name": "wide",
+      "status": "present",
+      "detail": "preset",
+      "shots": [
+        1
+      ]
+    },
+    {
+      "kind": "camera",
+      "name": "medium",
+      "status": "present",
+      "detail": "preset",
+      "shots": [
+        2,
+        3
+      ]
+    },
+    {
+      "kind": "face",
+      "name": "milo:curious",
+      "status": "present",
+      "detail": "in milo's face set",
+      "shots": [
+        2
+      ]
+    },
+    {
+      "kind": "face",
+      "name": "milo:surprised",
+      "status": "present",
+      "detail": "in milo's face set",
+      "shots": [
+        3
+      ]
+    },
+    {
+      "kind": "prop",
+      "name": "red-button-pole",
+      "status": "present",
+      "detail": "builder in assets/props.mjs",
+      "shots": []
+    },
+    {
+      "kind": "prop",
+      "name": "bench",
+      "status": "present",
+      "detail": "builder in assets/props.mjs",
+      "shots": []
+    },
+    {
+      "kind": "prop",
+      "name": "sign",
+      "status": "present",
+      "detail": "builder in assets/props.mjs",
+      "shots": []
+    },
+    {
+      "kind": "prop",
+      "name": "clock-tower",
+      "status": "present",
+      "detail": "builder in assets/props.mjs",
+      "shots": []
+    },
+    {
+      "kind": "prop",
+      "name": "fountain",
+      "status": "present",
+      "detail": "builder in assets/props.mjs",
+      "shots": []
+    },
+    {
+      "kind": "voice",
+      "name": "narration",
+      "status": "unverified",
+      "detail": "timings: audio/timings/test-story-words.json",
+      "shots": []
+    },
+    {
+      "kind": "music",
+      "name": "music-bed",
+      "status": "unverified",
+      "detail": "audio step confirms the bed",
+      "shots": []
+    },
+    {
+      "kind": "effect",
+      "name": "event-sfx",
+      "status": "unverified",
+      "detail": "audio step confirms the cue sheet",
+      "shots": []
+    }
+  ]
+}

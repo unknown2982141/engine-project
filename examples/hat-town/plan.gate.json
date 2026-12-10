@@ -1,0 +1,225 @@
+{
+  "slug": "hat-town",
+  "story": "examples/hat-town/plan.json",
+  "status": "PASS",
+  "present": 23,
+  "missing": 0,
+  "unverified": 3,
+  "items": [
+    {
+      "kind": "character",
+      "name": "mia",
+      "status": "present",
+      "detail": "cast as mia",
+      "shots": []
+    },
+    {
+      "kind": "face",
+      "name": "mia:neutral",
+      "status": "present",
+      "detail": "in mia's face set",
+      "shots": [
+        1
+      ]
+    },
+    {
+      "kind": "character",
+      "name": "baker",
+      "status": "present",
+      "detail": "cast as baker",
+      "shots": []
+    },
+    {
+      "kind": "face",
+      "name": "baker:worried",
+      "status": "present",
+      "detail": "in baker's face set",
+      "shots": []
+    },
+    {
+      "kind": "character",
+      "name": "teacher",
+      "status": "present",
+      "detail": "cast as teacher",
+      "shots": []
+    },
+    {
+      "kind": "face",
+      "name": "teacher:calm",
+      "status": "present",
+      "detail": "in teacher's face set",
+      "shots": [
+        2
+      ]
+    },
+    {
+      "kind": "character",
+      "name": "mayor",
+      "status": "present",
+      "detail": "cast as mayor",
+      "shots": []
+    },
+    {
+      "kind": "face",
+      "name": "mayor:worried",
+      "status": "present",
+      "detail": "in mayor's face set",
+      "shots": [
+        5
+      ]
+    },
+    {
+      "kind": "character",
+      "name": "crowd",
+      "status": "present",
+      "detail": "cast as crowd",
+      "shots": []
+    },
+    {
+      "kind": "face",
+      "name": "crowd:happy",
+      "status": "present",
+      "detail": "in crowd's face set",
+      "shots": [
+        6
+      ]
+    },
+    {
+      "kind": "set",
+      "name": "town-square-day",
+      "status": "present",
+      "detail": "lighting mood",
+      "shots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "kind": "camera",
+      "name": "wide",
+      "status": "present",
+      "detail": "preset",
+      "shots": [
+        1,
+        4,
+        6
+      ]
+    },
+    {
+      "kind": "camera",
+      "name": "medium",
+      "status": "present",
+      "detail": "preset",
+      "shots": [
+        2,
+        5
+      ]
+    },
+    {
+      "kind": "face",
+      "name": "baker:curious",
+      "status": "present",
+      "detail": "in baker's face set",
+      "shots": [
+        2
+      ]
+    },
+    {
+      "kind": "camera",
+      "name": "close",
+      "status": "present",
+      "detail": "preset",
+      "shots": [
+        3
+      ]
+    },
+    {
+      "kind": "face",
+      "name": "mia:happy",
+      "status": "present",
+      "detail": "in mia's face set",
+      "shots": [
+        3,
+        6
+      ]
+    },
+    {
+      "kind": "face",
+      "name": "crowd:surprised",
+      "status": "present",
+      "detail": "in crowd's face set",
+      "shots": [
+        4
+      ]
+    },
+    {
+      "kind": "face",
+      "name": "mia:determined",
+      "status": "present",
+      "detail": "in mia's face set",
+      "shots": [
+        5
+      ]
+    },
+    {
+      "kind": "prop",
+      "name": "red-button-pole",
+      "status": "present",
+      "detail": "builder in assets/props.mjs",
+      "shots": []
+    },
+    {
+      "kind": "prop",
+      "name": "bench",
+      "status": "present",
+      "detail": "builder in assets/props.mjs",
+      "shots": []
+    },
+    {
+      "kind": "prop",
+      "name": "sign",
+      "status": "present",
+      "detail": "builder in assets/props.mjs",
+      "shots": []
+    },
+    {
+      "kind": "prop",
+      "name": "clock-tower",
+      "status": "present",
+      "detail": "builder in assets/props.mjs",
+      "shots": []
+    },
+    {
+      "kind": "prop",
+      "name": "fountain",
+      "status": "present",
+      "detail": "builder in assets/props.mjs",
+      "shots": []
+    },
+    {
+      "kind": "voice",
+      "name": "narration",
+      "status": "unverified",
+      "detail": "timings: none \u2014 estimated in this file",
+      "shots": []
+    },
+    {
+      "kind": "music",
+      "name": "music-bed",
+      "status": "unverified",
+      "detail": "audio step confirms the bed",
+      "shots": []
+    },
+    {
+      "kind": "effect",
+      "name": "event-sfx",
+      "status": "unverified",
+      "detail": "audio step confirms the cue sheet",
+      "shots": []
+    }
+  ]
+}

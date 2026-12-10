@@ -1,0 +1,14 @@
+{
+  "points": [
+    {
+      "sentence": 1,
+      "beat": 1,
+      "tension": 0.25,
+      "fortune": 0.75
+    }
+  ],
+  "notes": [
+    "no realisation beat found — the 75% twist is missing"
+  ],
+  "advisory": true
+}

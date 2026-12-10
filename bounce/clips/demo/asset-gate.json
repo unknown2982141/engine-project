@@ -1,0 +1,302 @@
+{
+  "clip": "demo",
+  "verdict": "pass",
+  "missing": [],
+  "advisoryMissing": [
+    {
+      "kind": "voice-timings",
+      "item": "timings.json",
+      "note": "no word timings — captions/face changes will use even splits (replace with Whisper alignment)"
+    },
+    {
+      "kind": "narration",
+      "item": "narration.mp3",
+      "note": "no narration audio — the final MP4 will be silent until voice is added"
+    }
+  ],
+  "items": [
+    {
+      "kind": "character",
+      "item": "milo",
+      "present": true,
+      "note": "avatars/milo.json"
+    },
+    {
+      "kind": "expression",
+      "item": "milo:neutral",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "cast",
+      "item": "at least one character in the plan",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "set",
+      "item": "town-square-day",
+      "present": true,
+      "note": "Town square — day"
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:red-button-pole",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:bench",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:sign",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:clock-tower",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:fountain",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:house",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:house",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:house",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:house",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:house",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:tree",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:tree",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:tree",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:street-lamp",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:street-lamp",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:street-lamp",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-day:street-lamp",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "set",
+      "item": "town-square-night",
+      "present": true,
+      "note": "Town square — night"
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-night:red-button-pole",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-night:bench",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-night:sign",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-night:clock-tower",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-night:fountain",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-night:house",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-night:house",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-night:house",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-night:house",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-night:house",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-night:tree",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-night:tree",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-night:tree",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-night:street-lamp",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-night:street-lamp",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-night:street-lamp",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "prop",
+      "item": "town-square-night:street-lamp",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "voice-timings",
+      "item": "timings.json",
+      "present": false,
+      "note": "no word timings — captions/face changes will use even splits (replace with Whisper alignment)"
+    },
+    {
+      "kind": "narration",
+      "item": "narration.mp3",
+      "present": false,
+      "note": "no narration audio — the final MP4 will be silent until voice is added"
+    },
+    {
+      "kind": "music-bed",
+      "item": "music bed (CC0 / synthesised only)",
+      "present": true,
+      "note": ""
+    },
+    {
+      "kind": "effect",
+      "item": "town hum",
+      "present": true,
+      "note": "synthesised SFX in audio/sfx/ or a named ambient/synth cue"
+    },
+    {
+      "kind": "effect",
+      "item": "tick",
+      "present": true,
+      "note": "synthesised SFX in audio/sfx/ or a named ambient/synth cue"
+    },
+    {
+      "kind": "effect",
+      "item": "quiet",
+      "present": true,
+      "note": "synthesised SFX in audio/sfx/ or a named ambient/synth cue"
+    },
+    {
+      "kind": "effect",
+      "item": "footsteps, one two three",
+      "present": true,
+      "note": "synthesised SFX in audio/sfx/ or a named ambient/synth cue"
+    },
+    {
+      "kind": "effect",
+      "item": "warm music returns",
+      "present": true,
+      "note": "synthesised SFX in audio/sfx/ or a named ambient/synth cue"
+    }
+  ],
+  "checkedAt": "2026-12-09T13:35:17.689Z"
+}

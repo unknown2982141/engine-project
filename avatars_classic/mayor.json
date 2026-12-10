@@ -1,0 +1,1 @@
+{"id":"mayor","name":"Mayor","role":"adult","height":1.85,"skin":"#f2c184","shirt":"#1f3864","pants":"#2b2b2b","hair":{"style":"short","color":"#b8b8b8"},"face":"worried","strong":"#1f3864","bio":"Runs the town and walks past the button in gloves.","traits":["careful","proud"],"home":"town hall","voice":"formal man","faceSet":["worried","neutral","scared","determined","calm"]}

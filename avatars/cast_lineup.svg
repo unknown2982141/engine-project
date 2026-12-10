@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="450" viewBox="0 0 520 450">
+<rect width="520" height="450" fill="#f2e6c8"/>
+<text x="260.0" y="20" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#222">Town Square — cast lineup</text>
+<rect x="55.3" y="156.0" width="8.7" height="24.0" fill="#2e4a7a"/>
+<rect x="66.0" y="156.0" width="8.7" height="24.0" fill="#2e4a7a"/>
+<rect x="43.3" y="136.7" width="8.7" height="7.7" fill="#c0392b"/>
+<rect x="78.0" y="136.7" width="8.7" height="7.7" fill="#c0392b"/>
+<rect x="53.0" y="133.3" width="24.0" height="22.7" fill="#c0392b"/>
+<rect x="57.3" y="118.7" width="15.4" height="14.7" fill="#f5cd30" stroke="#1a1a1a" stroke-width="1"/>
+<rect x="57.3" y="118.7" width="15.4" height="4.7" fill="#5b3a1e"/>
+<circle cx="61.9" cy="125.3" r="2.0" fill="#1a1a1a"/>
+<circle cx="68.1" cy="125.3" r="2.0" fill="#1a1a1a"/>
+<path d="M -12 16 L 12 16" transform="translate(65.0 127.8) scale(0.26)" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<text x="65.0" y="196.0" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#222">Mia</text>
+<rect x="184.9" y="155.0" width="9.0" height="25.0" fill="#2e4a7a"/>
+<rect x="196.1" y="155.0" width="9.0" height="25.0" fill="#2e4a7a"/>
+<rect x="172.5" y="134.9" width="9.0" height="8.0" fill="#2a8a8a"/>
+<rect x="208.5" y="134.9" width="9.0" height="8.0" fill="#2a8a8a"/>
+<rect x="182.5" y="131.4" width="25.0" height="23.6" fill="#2a8a8a"/>
+<rect x="187.0" y="116.1" width="16.0" height="15.3" fill="#f5cd30" stroke="#1a1a1a" stroke-width="1"/>
+<rect x="187.0" y="116.1" width="16.0" height="4.9" fill="#5b3a1e"/>
+<circle cx="191.8" cy="123.0" r="2.0" fill="#1a1a1a"/>
+<circle cx="198.2" cy="123.0" r="2.0" fill="#1a1a1a"/>
+<path d="M -12 16 L 12 16" transform="translate(195.0 125.6) scale(0.27)" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<text x="195.0" y="196.0" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#222">Milo</text>
+<rect x="310.0" y="143.0" width="13.4" height="37.0" fill="#2b2b2b"/>
+<rect x="326.6" y="143.0" width="13.4" height="37.0" fill="#2b2b2b"/>
+<rect x="292.1" y="113.3" width="13.4" height="11.9" fill="#1f3864"/>
+<rect x="344.5" y="113.3" width="13.4" height="11.9" fill="#1f3864"/>
+<rect x="306.5" y="108.1" width="37.0" height="34.9" fill="#1f3864"/>
+<rect x="313.1" y="85.4" width="23.7" height="22.6" fill="#f2c184" stroke="#1a1a1a" stroke-width="1"/>
+<rect x="313.1" y="85.4" width="23.7" height="7.2" fill="#b8b8b8"/>
+<circle cx="320.3" cy="95.6" r="2.0" fill="#1a1a1a"/>
+<circle cx="329.7" cy="95.6" r="2.0" fill="#1a1a1a"/>
+<path d="M -12 16 Q -6 10 0 16 Q 6 22 12 16" transform="translate(325.0 99.5) scale(0.40)" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<text x="325.0" y="196.0" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#222">Mayor</text>
+<rect x="439.6" y="142.0" width="13.7" height="38.0" fill="#2b2b2b"/>
+<rect x="456.6" y="142.0" width="13.7" height="38.0" fill="#2b2b2b"/>
+<rect x="421.3" y="111.5" width="13.7" height="12.2" fill="#4b5563"/>
+<rect x="475.0" y="111.5" width="13.7" height="12.2" fill="#4b5563"/>
+<rect x="436.0" y="106.1" width="38.0" height="35.9" fill="#4b5563"/>
+<rect x="442.8" y="82.9" width="24.4" height="23.2" fill="#e8b06a" stroke="#1a1a1a" stroke-width="1"/>
+<rect x="440.8" y="80.9" width="28.4" height="20.9" fill="none" stroke="#6b7280" stroke-width="5"/>
+<rect x="442.8" y="82.9" width="24.4" height="16.7" fill="#0a0a14" opacity="0.85"/>
+<text x="455.0" y="196.0" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#222">Stranger</text>
+<rect x="51.7" y="357.0" width="11.9" height="33.0" fill="#2b2b2b"/>
+<rect x="66.4" y="357.0" width="11.9" height="33.0" fill="#2b2b2b"/>
+<rect x="35.6" y="330.5" width="11.9" height="10.6" fill="#d88aa8"/>
+<rect x="82.5" y="330.5" width="11.9" height="10.6" fill="#d88aa8"/>
+<rect x="48.5" y="325.8" width="33.0" height="31.2" fill="#d88aa8"/>
+<rect x="54.4" y="305.7" width="21.2" height="20.2" fill="#f2c184" stroke="#1a1a1a" stroke-width="1"/>
+<rect x="54.4" y="305.7" width="21.2" height="6.5" fill="#b8b8b8"/>
+<circle cx="60.8" cy="314.7" r="2.0" fill="#1a1a1a"/>
+<circle cx="69.2" cy="314.7" r="2.0" fill="#1a1a1a"/>
+<path d="M -10 16 Q 0 22 10 16" transform="translate(65.0 318.2) scale(0.35)" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<text x="65.0" y="406.0" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#222">Grandma</text>
+<rect x="181.2" y="356.0" width="12.3" height="34.0" fill="#2b2b2b"/>
+<rect x="196.5" y="356.0" width="12.3" height="34.0" fill="#2b2b2b"/>
+<rect x="164.7" y="328.7" width="12.3" height="10.9" fill="#d87a6a"/>
+<rect x="213.0" y="328.7" width="12.3" height="10.9" fill="#d87a6a"/>
+<rect x="178.0" y="323.9" width="34.0" height="32.1" fill="#d87a6a"/>
+<rect x="184.1" y="303.1" width="21.8" height="20.8" fill="#e8b06a" stroke="#1a1a1a" stroke-width="1"/>
+<rect x="184.1" y="303.1" width="21.8" height="6.6" fill="#5b3a1e"/>
+<circle cx="190.6" cy="312.5" r="2.0" fill="#1a1a1a"/>
+<circle cx="199.4" cy="312.5" r="2.0" fill="#1a1a1a"/>
+<path d="M -14 12 Q 0 26 14 12" transform="translate(195.0 316.0) scale(0.36)" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<text x="195.0" y="406.0" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#222">Mom</text>
+<rect x="310.4" y="354.0" width="13.0" height="36.0" fill="#2b2b2b"/>
+<rect x="326.6" y="354.0" width="13.0" height="36.0" fill="#2b2b2b"/>
+<rect x="293.0" y="325.1" width="13.0" height="11.6" fill="#3a5a8a"/>
+<rect x="344.0" y="325.1" width="13.0" height="11.6" fill="#3a5a8a"/>
+<rect x="307.0" y="320.0" width="36.0" height="34.0" fill="#3a5a8a"/>
+<rect x="313.4" y="298.0" width="23.1" height="22.0" fill="#e8b06a" stroke="#1a1a1a" stroke-width="1"/>
+<rect x="313.4" y="298.0" width="23.1" height="7.0" fill="#5b3a1e"/>
+<circle cx="320.4" cy="307.9" r="2.0" fill="#1a1a1a"/>
+<circle cx="329.6" cy="307.9" r="2.0" fill="#1a1a1a"/>
+<path d="M -12 16 L 12 16" transform="translate(325.0 311.6) scale(0.39)" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<text x="325.0" y="406.0" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#222">Dad</text>
+<rect x="440.8" y="355.0" width="12.6" height="35.0" fill="#2b2b2b"/>
+<rect x="456.5" y="355.0" width="12.6" height="35.0" fill="#2b2b2b"/>
+<rect x="423.9" y="326.9" width="12.6" height="11.2" fill="#4a7a4a"/>
+<rect x="473.5" y="326.9" width="12.6" height="11.2" fill="#4a7a4a"/>
+<rect x="437.5" y="321.9" width="35.0" height="33.1" fill="#4a7a4a"/>
+<rect x="443.8" y="300.6" width="22.5" height="21.4" fill="#e8b06a" stroke="#1a1a1a" stroke-width="1"/>
+<rect x="443.8" y="300.6" width="22.5" height="6.8" fill="#5b3a1e"/>
+<circle cx="450.5" cy="310.2" r="2.0" fill="#1a1a1a"/>
+<circle cx="459.5" cy="310.2" r="2.0" fill="#1a1a1a"/>
+<path d="M -10 16 Q 0 22 10 16" transform="translate(455.0 313.8) scale(0.37)" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<text x="455.0" y="406.0" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#222">Teacher</text>
+</svg>

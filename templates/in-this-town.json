@@ -1,0 +1,217 @@
+{
+  "_how_to_use": [
+    "Copy this file to scripts/<slug>.json and replace every {{PLACEHOLDER}}.",
+    "Add one shot per script line, in story order; delete the example shot above and the _how_to_use block when the story is real.",
+    "Keep the beats in order \u2014 do not reorder them to fit a line count. A 60-second Short has about 30 lines; a 2-minute Short has about 80.",
+    "Fill the beat placeholders from the script's beat map. If a beat does not apply (e.g. no Wisdom line supplied), keep the placeholder and write why in the script's beat map \u2014 do not invent the missing line.",
+    "Word timings: replace the example words array with the real timings file (audio/timings/<slug>-words.json) before the final render. Timings are estimates until real narration exists.",
+    "Field meanings: see templates/story-schema.md. Camera presets and set ids come from assets/sets.mjs; faces from assets/faces.mjs; avatars from avatars/."
+  ],
+  "beats": [
+    {
+      "beat": 1,
+      "lines": "1-2",
+      "name": "World hook",
+      "notes": "The rule, visible at once, in the first 2 seconds. Line 1 names a rule you can see.",
+      "placeholder": "{{WORLD_HOOK}}",
+      "camera": {
+        "angle": "wide, low",
+        "lensMm": 24,
+        "light": "day sun, high right, warm"
+      },
+      "living": "HIDUP always on: breathing, blinking, ambient motion, breathing camera. See assets/living-world.mjs."
+    },
+    {
+      "beat": 2,
+      "lines": "3-5",
+      "name": "Wonder",
+      "notes": "3-4 short beats of the town living with the rule.",
+      "placeholder": "{{WONDER}}",
+      "camera": {
+        "angle": "wide to medium",
+        "lensMm": 28,
+        "light": "day sun, warm"
+      },
+      "living": "HIDUP always on: breathing, blinking, ambient motion, breathing camera. See assets/living-world.mjs."
+    },
+    {
+      "beat": 3,
+      "lines": "6",
+      "name": "Rule",
+      "notes": "The rule made plain \u2014 a sign in the world, or the rule said out loud. Numbers as digits.",
+      "placeholder": "{{RULE_MADE_PLAIN}}",
+      "camera": {
+        "angle": "close on the sign",
+        "lensMm": 50,
+        "light": "day sun, warm"
+      },
+      "living": "HIDUP always on: breathing, blinking, ambient motion, breathing camera. See assets/living-world.mjs."
+    },
+    {
+      "beat": 4,
+      "lines": "7",
+      "name": "Omen",
+      "notes": "Something small goes wrong first; a warning sign.",
+      "placeholder": "{{OMEN}}",
+      "camera": {
+        "angle": "medium",
+        "lensMm": 35,
+        "light": "day sun, cooling"
+      },
+      "living": "HIDUP always on: breathing, blinking, ambient motion, breathing camera. See assets/living-world.mjs."
+    },
+    {
+      "beat": 5,
+      "lines": "8-9",
+      "name": "Underdog",
+      "notes": "One person is different from everyone else. Name, age, flaw or fear. First-person narrator in the standard formula; a supplied third-person script is recorded as an exception, not rewritten.",
+      "placeholder": "{{UNDERDOG}}",
+      "camera": {
+        "angle": "medium, hero small in frame",
+        "lensMm": 35,
+        "light": "day sun, warm on hero"
+      },
+      "living": "HIDUP always on: breathing, blinking, ambient motion, breathing camera. See assets/living-world.mjs."
+    },
+    {
+      "beat": 6,
+      "lines": "10",
+      "name": "Wisdom",
+      "notes": "A piece of advice, planted early, that sounds small. The ending must use it. If no wisdom line is supplied, leave this placeholder in place and record it \u2014 do NOT invent one.",
+      "placeholder": "{{WISDOM}}",
+      "camera": {
+        "angle": "close, two-shot",
+        "lensMm": 50,
+        "light": "soft, warm"
+      },
+      "living": "HIDUP always on: breathing, blinking, ambient motion, breathing camera. See assets/living-world.mjs."
+    },
+    {
+      "beat": 7,
+      "lines": "11-12",
+      "name": "Disaster",
+      "notes": "The rule is broken, or about to be. The world stops: sound drops, the crowd reacts.",
+      "placeholder": "{{DISASTER}}",
+      "camera": {
+        "angle": "wide, then drift",
+        "lensMm": 28,
+        "light": "night, lamp pools + cold moon"
+      },
+      "living": "HIDUP always on: breathing, blinking, ambient motion, breathing camera. See assets/living-world.mjs."
+    },
+    {
+      "beat": 8,
+      "lines": "13-14",
+      "name": "Realisation",
+      "notes": "The twist at about 75%: the scary thing is not what it seemed.",
+      "placeholder": "{{REALISATION}}",
+      "camera": {
+        "angle": "low, then up to face",
+        "lensMm": 35,
+        "light": "night, lamp pools"
+      },
+      "living": "HIDUP always on: breathing, blinking, ambient motion, breathing camera. See assets/living-world.mjs."
+    },
+    {
+      "beat": 9,
+      "lines": "15",
+      "name": "Underdog wins",
+      "notes": "One small, physical, brave act, using the planted wisdom. Shape E (cliffhanger): replaced by the cut-off \u2014 the hero reaches but does not finish.",
+      "placeholder": "{{UNDERDOG_WINS}}",
+      "camera": {
+        "angle": "close on the brave act",
+        "lensMm": 50,
+        "light": "warm key on hero"
+      },
+      "living": "HIDUP always on: breathing, blinking, ambient motion, breathing camera. See assets/living-world.mjs."
+    },
+    {
+      "beat": 10,
+      "lines": "16-17",
+      "name": "Warm button",
+      "notes": "The town changes; the last line flips the first line, or loops. Shape E: replaced by the cliffhanger \u2014 the world changes and the story cuts mid-event. Do not explain the answer; that is the next Short.",
+      "placeholder": "{{WARM_BUTTON}}",
+      "camera": {
+        "angle": "wide, hold",
+        "lensMm": 24,
+        "light": "warm button light / red sky for Shape E"
+      },
+      "living": "HIDUP always on: breathing, blinking, ambient motion, breathing camera. See assets/living-world.mjs."
+    }
+  ],
+  "captions": {
+    "placement": "low",
+    "style": "word-at-a-time"
+  },
+  "cast": {
+    "crowd": {
+      "avatar": "crowd",
+      "count": 200,
+      "face": "worried"
+    },
+    "{{hero_id}}": {
+      "avatar": "{{hero_id}}",
+      "face": "neutral",
+      "position": [
+        2.4,
+        0,
+        1.4
+      ]
+    },
+    "{{second_id}}": {
+      "avatar": "{{second_id}}",
+      "face": "worried"
+    }
+  },
+  "defaultSet": "town-square-day",
+  "format": {
+    "fps": 24,
+    "height": 1920,
+    "width": 1080
+  },
+  "shape": "{{SHAPE_A_B_C_D_E_F}}",
+  "shots": [
+    {
+      "action": "{{WHAT_HAPPENS}}",
+      "actionWord": "{{WORD_IT_HAPPENS_ON}}",
+      "beat": 1,
+      "camera": {
+        "preset": "wide"
+      },
+      "caption": "{{LINE_1_RULE_VISIBLE}}",
+      "captionHighlight": [
+        "{{KEY_WORD}}"
+      ],
+      "characters": [],
+      "duration": 0.3,
+      "end": 0.3,
+      "face": "neutral",
+      "id": 1,
+      "line": 1,
+      "set": "town-square-day",
+      "sound": "Town hum",
+      "start": 0.0,
+      "text": "{{LINE_1_RULE_VISIBLE}}",
+      "words": [
+        {
+          "end": 0.3,
+          "start": 0.0,
+          "word": "{{WORD}}"
+        }
+      ]
+    }
+  ],
+  "slug": "{{slug}}",
+  "sound": {
+    "music": "gentle town music, stops when the world stops",
+    "notes": "Footsteps on the counted steps; clock on the strike."
+  },
+  "timings": {
+    "note": "ESTIMATES until real narration exists. Replace with the real word-timings file before rendering the final Short; do not speed up the voice to fit a length.",
+    "source": "audio/timings/{{slug}}-words.json",
+    "wpm": 205
+  },
+  "title": "In This Town, {{RULE_TITLE}}",
+  "version": 1,
+  "seed": "{{SEED}}"
+}

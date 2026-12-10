@@ -1,0 +1,286 @@
+{
+  "baker": [
+    "worried",
+    "happy",
+    "neutral",
+    "calm",
+    "scared",
+    "curious"
+  ],
+  "ben": [
+    "neutral",
+    "happy",
+    "curious",
+    "scared",
+    "determined"
+  ],
+  "bigred": [
+    "neutral",
+    "happy",
+    "curious",
+    "scared",
+    "determined"
+  ],
+  "builderman": [
+    "neutral",
+    "worried",
+    "happy",
+    "calm",
+    "scared"
+  ],
+  "crowd": [
+    "worried",
+    "scared",
+    "curious",
+    "gasping",
+    "holding-breath",
+    "neutral",
+    "shocked",
+    "happy",
+    "surprised"
+  ],
+  "dad": [
+    "neutral",
+    "worried",
+    "happy",
+    "calm",
+    "scared"
+  ],
+  "dad_rain": [
+    "neutral",
+    "worried",
+    "happy",
+    "calm",
+    "scared"
+  ],
+  "dex": [
+    "neutral",
+    "happy",
+    "curious",
+    "scared",
+    "determined"
+  ],
+  "doctor": [
+    "neutral",
+    "worried",
+    "happy",
+    "calm",
+    "scared"
+  ],
+  "doctor_suit": [
+    "neutral",
+    "worried",
+    "happy",
+    "calm",
+    "scared"
+  ],
+  "fogg": [
+    "hidden",
+    "worried",
+    "neutral",
+    "scared",
+    "whispering"
+  ],
+  "gary": [
+    "neutral",
+    "worried",
+    "happy",
+    "calm",
+    "scared"
+  ],
+  "grandma": [
+    "calm",
+    "happy",
+    "worried",
+    "neutral",
+    "gentle"
+  ],
+  "grandpa-ned": [
+    "calm",
+    "curious",
+    "happy",
+    "worried",
+    "neutral"
+  ],
+  "holly": [
+    "neutral",
+    "happy",
+    "curious",
+    "scared",
+    "determined"
+  ],
+  "ivy": [
+    "neutral",
+    "happy",
+    "curious",
+    "scared",
+    "determined"
+  ],
+  "jax": [
+    "neutral",
+    "happy",
+    "curious",
+    "scared",
+    "determined"
+  ],
+  "kai": [
+    "neutral",
+    "happy",
+    "curious",
+    "scared",
+    "determined"
+  ],
+  "lily": [
+    "neutral",
+    "happy",
+    "curious",
+    "scared",
+    "determined"
+  ],
+  "lunchlady": [
+    "neutral",
+    "worried",
+    "happy",
+    "calm",
+    "scared"
+  ],
+  "mayor": [
+    "worried",
+    "neutral",
+    "scared",
+    "determined",
+    "calm"
+  ],
+  "mia": [
+    "neutral",
+    "curious",
+    "happy",
+    "determined",
+    "scared",
+    "gentle",
+    "calm",
+    "shocked",
+    "surprised"
+  ],
+  "milo": [
+    "neutral",
+    "curious",
+    "happy",
+    "determined",
+    "scared",
+    "surprised"
+  ],
+  "mom": [
+    "neutral",
+    "worried",
+    "happy",
+    "calm",
+    "scared"
+  ],
+  "mrsclaus": [
+    "happy",
+    "calm",
+    "worried",
+    "neutral",
+    "gentle"
+  ],
+  "nora": [
+    "neutral",
+    "happy",
+    "curious",
+    "scared",
+    "determined"
+  ],
+  "pip": [
+    "neutral",
+    "happy",
+    "curious",
+    "scared",
+    "determined"
+  ],
+  "pizza_guy": [
+    "neutral",
+    "worried",
+    "happy",
+    "calm",
+    "scared"
+  ],
+  "principal": [
+    "neutral",
+    "worried",
+    "happy",
+    "calm",
+    "scared",
+    "determined"
+  ],
+  "red": [
+    "neutral",
+    "happy",
+    "curious",
+    "scared",
+    "determined"
+  ],
+  "remy": [
+    "neutral",
+    "happy",
+    "curious",
+    "scared",
+    "determined"
+  ],
+  "rosa": [
+    "neutral",
+    "worried",
+    "happy",
+    "calm",
+    "scared"
+  ],
+  "santa": [
+    "happy",
+    "calm",
+    "worried",
+    "neutral",
+    "surprised"
+  ],
+  "skye": [
+    "neutral",
+    "happy",
+    "curious",
+    "scared",
+    "determined"
+  ],
+  "stranger": [
+    "hidden",
+    "whispering",
+    "worried",
+    "shocked",
+    "neutral"
+  ],
+  "teacher": [
+    "calm",
+    "curious",
+    "worried",
+    "neutral",
+    "surprised"
+  ],
+  "tess": [
+    "neutral",
+    "happy",
+    "curious",
+    "scared",
+    "determined"
+  ],
+  "theo": [
+    "neutral",
+    "happy",
+    "curious",
+    "scared",
+    "determined"
+  ],
+  "zoe": [
+    "neutral",
+    "happy",
+    "curious",
+    "scared",
+    "determined"
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "word": "In",
+    "start": 0.0,
+    "end": 0.225
+  },
+  {
+    "word": "this",
+    "start": 0.225,
+    "end": 0.499
+  },
+  {
+    "word": "town",
+    "start": 0.499,
+    "end": 0.772
+  },
+  {
+    "word": "the",
+    "start": 0.838,
+    "end": 1.088
+  },
+  {
+    "word": "baker",
+    "start": 1.088,
+    "end": 1.385
+  },
+  {
+    "word": "vanishes",
+    "start": 1.385,
+    "end": 1.756
+  }
+]

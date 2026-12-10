@@ -1,0 +1,570 @@
+{
+  "title": "Hat Town \u2014 In This Town, Everybody Wears a Hat",
+  "slug": "hat-town",
+  "shape": "A",
+  "version": 1,
+  "seed": 77,
+  "kit": "hat-street",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 24
+  },
+  "timings": {
+    "wpm": 205,
+    "note": "ESTIMATES until real narration exists. Uniform 205 wpm word timings built for this template plan only.",
+    "source": "none \u2014 estimated in this file"
+  },
+  "cast": {
+    "mia": {
+      "avatar": "mia",
+      "face": "neutral",
+      "position": [
+        0,
+        0,
+        2.0
+      ]
+    },
+    "baker": {
+      "avatar": "baker",
+      "face": "worried"
+    },
+    "teacher": {
+      "avatar": "teacher",
+      "face": "calm"
+    },
+    "mayor": {
+      "avatar": "mayor",
+      "face": "worried"
+    },
+    "crowd": {
+      "avatar": "crowd",
+      "count": 12,
+      "face": "happy"
+    }
+  },
+  "defaultSet": "town-square-day",
+  "captions": {
+    "placement": "low",
+    "style": "word-at-a-time"
+  },
+  "shots": [
+    {
+      "id": 1,
+      "line": 1,
+      "beat": 1,
+      "text": "In this town, everybody wears a hat.",
+      "words": [
+        {
+          "word": "In",
+          "start": 0.0,
+          "end": 0.293
+        },
+        {
+          "word": "this",
+          "start": 0.293,
+          "end": 0.585
+        },
+        {
+          "word": "town",
+          "start": 0.585,
+          "end": 0.878
+        },
+        {
+          "word": "everybody",
+          "start": 0.878,
+          "end": 1.171
+        },
+        {
+          "word": "wears",
+          "start": 1.171,
+          "end": 1.463
+        },
+        {
+          "word": "a",
+          "start": 1.463,
+          "end": 1.756
+        },
+        {
+          "word": "hat",
+          "start": 1.756,
+          "end": 2.049
+        }
+      ],
+      "start": 0.0,
+      "end": 2.049,
+      "duration": 2.049,
+      "set": "town-square-day",
+      "camera": {
+        "preset": "wide"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            0,
+            0,
+            2.0
+          ],
+          "face": "neutral",
+          "action": "Mia, the baker, the teacher and the mayor stand in the street, hats on"
+        }
+      ],
+      "face": "neutral",
+      "action": "Mia, the baker, the teacher and the mayor stand in the street, hats on",
+      "caption": "In this town, everybody wears a hat.",
+      "captionHighlight": [
+        "hat"
+      ],
+      "sound": "Town hum",
+      "place": "Hat Street, day",
+      "whoStandsWhere": "Mia in the middle of the street; baker, teacher, mayor and crowd around her"
+    },
+    {
+      "id": 2,
+      "line": 2,
+      "beat": 2,
+      "text": "The baker's hat is tall. The teacher's hat is flat.",
+      "words": [
+        {
+          "word": "The",
+          "start": 2.049,
+          "end": 2.341
+        },
+        {
+          "word": "baker's",
+          "start": 2.341,
+          "end": 2.634
+        },
+        {
+          "word": "hat",
+          "start": 2.634,
+          "end": 2.927
+        },
+        {
+          "word": "is",
+          "start": 2.927,
+          "end": 3.22
+        },
+        {
+          "word": "tall",
+          "start": 3.22,
+          "end": 3.512
+        },
+        {
+          "word": "The",
+          "start": 3.512,
+          "end": 3.805
+        },
+        {
+          "word": "teacher's",
+          "start": 3.805,
+          "end": 4.098
+        },
+        {
+          "word": "hat",
+          "start": 4.098,
+          "end": 4.39
+        },
+        {
+          "word": "is",
+          "start": 4.39,
+          "end": 4.683
+        },
+        {
+          "word": "flat",
+          "start": 4.683,
+          "end": 4.976
+        }
+      ],
+      "start": 2.049,
+      "end": 4.976,
+      "duration": 2.927,
+      "set": "town-square-day",
+      "camera": {
+        "preset": "medium"
+      },
+      "characters": [
+        {
+          "id": "baker",
+          "position": [
+            -1.5,
+            0,
+            2.0
+          ],
+          "face": "curious",
+          "action": "Shows his tall hat"
+        },
+        {
+          "id": "teacher",
+          "position": [
+            1.5,
+            0,
+            2.0
+          ],
+          "face": "calm",
+          "action": "Shows her flat hat"
+        }
+      ],
+      "face": "curious",
+      "action": "The baker's tall hat and the teacher's flat hat, side by side",
+      "caption": "The baker's hat is tall. The teacher's hat is flat.",
+      "captionHighlight": [
+        "tall"
+      ],
+      "sound": "Town hum",
+      "place": "Hat Street, day",
+      "whoStandsWhere": "Mia in the middle of the street; baker, teacher, mayor and crowd around her"
+    },
+    {
+      "id": 3,
+      "line": 3,
+      "beat": 5,
+      "text": "Mia's hat is red, and it never stays on.",
+      "words": [
+        {
+          "word": "Mia's",
+          "start": 4.976,
+          "end": 5.268
+        },
+        {
+          "word": "hat",
+          "start": 5.268,
+          "end": 5.561
+        },
+        {
+          "word": "is",
+          "start": 5.561,
+          "end": 5.854
+        },
+        {
+          "word": "red",
+          "start": 5.854,
+          "end": 6.146
+        },
+        {
+          "word": "and",
+          "start": 6.146,
+          "end": 6.439
+        },
+        {
+          "word": "it",
+          "start": 6.439,
+          "end": 6.732
+        },
+        {
+          "word": "never",
+          "start": 6.732,
+          "end": 7.024
+        },
+        {
+          "word": "stays",
+          "start": 7.024,
+          "end": 7.317
+        },
+        {
+          "word": "on",
+          "start": 7.317,
+          "end": 7.61
+        }
+      ],
+      "start": 4.976,
+      "end": 7.61,
+      "duration": 2.634,
+      "set": "town-square-day",
+      "camera": {
+        "preset": "close"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            0,
+            0,
+            2.0
+          ],
+          "face": "happy",
+          "action": "Mia's red hat slips on \"never stays on\""
+        }
+      ],
+      "face": "happy",
+      "action": "Mia's red hat slips on \"never stays on\"",
+      "caption": "Mia's hat is red, and it never stays on.",
+      "captionHighlight": [
+        "red"
+      ],
+      "sound": "Town hum",
+      "place": "Hat Street, day",
+      "whoStandsWhere": "Mia in the middle of the street; baker, teacher, mayor and crowd around her"
+    },
+    {
+      "id": 4,
+      "line": 4,
+      "beat": 7,
+      "text": "One windy morning, every hat in town flies off.",
+      "words": [
+        {
+          "word": "One",
+          "start": 7.61,
+          "end": 7.902
+        },
+        {
+          "word": "windy",
+          "start": 7.902,
+          "end": 8.195
+        },
+        {
+          "word": "morning",
+          "start": 8.195,
+          "end": 8.488
+        },
+        {
+          "word": "every",
+          "start": 8.488,
+          "end": 8.78
+        },
+        {
+          "word": "hat",
+          "start": 8.78,
+          "end": 9.073
+        },
+        {
+          "word": "in",
+          "start": 9.073,
+          "end": 9.366
+        },
+        {
+          "word": "town",
+          "start": 9.366,
+          "end": 9.659
+        },
+        {
+          "word": "flies",
+          "start": 9.659,
+          "end": 9.951
+        },
+        {
+          "word": "off",
+          "start": 9.951,
+          "end": 10.244
+        }
+      ],
+      "start": 7.61,
+      "end": 10.244,
+      "duration": 2.634,
+      "set": "town-square-day",
+      "camera": {
+        "preset": "wide"
+      },
+      "characters": [
+        {
+          "id": "crowd",
+          "position": [
+            0,
+            0,
+            3.5
+          ],
+          "face": "surprised",
+          "action": "Hats fly off"
+        }
+      ],
+      "face": "surprised",
+      "action": "Every hat flies off on \"flies off\" \u2014 hats in the air",
+      "caption": "One windy morning, every hat in town flies off.",
+      "captionHighlight": [
+        "flies"
+      ],
+      "sound": "Town hum",
+      "place": "Hat Street, day",
+      "whoStandsWhere": "Mia in the middle of the street; baker, teacher, mayor and crowd around her"
+    },
+    {
+      "id": 5,
+      "line": 5,
+      "beat": 9,
+      "text": "Mia catches hers, and then she catches the mayor's too.",
+      "words": [
+        {
+          "word": "Mia",
+          "start": 10.244,
+          "end": 10.537
+        },
+        {
+          "word": "catches",
+          "start": 10.537,
+          "end": 10.829
+        },
+        {
+          "word": "hers",
+          "start": 10.829,
+          "end": 11.122
+        },
+        {
+          "word": "and",
+          "start": 11.122,
+          "end": 11.415
+        },
+        {
+          "word": "then",
+          "start": 11.415,
+          "end": 11.707
+        },
+        {
+          "word": "she",
+          "start": 11.707,
+          "end": 12.0
+        },
+        {
+          "word": "catches",
+          "start": 12.0,
+          "end": 12.293
+        },
+        {
+          "word": "the",
+          "start": 12.293,
+          "end": 12.585
+        },
+        {
+          "word": "mayor's",
+          "start": 12.585,
+          "end": 12.878
+        },
+        {
+          "word": "too",
+          "start": 12.878,
+          "end": 13.171
+        }
+      ],
+      "start": 10.244,
+      "end": 13.171,
+      "duration": 2.927,
+      "set": "town-square-day",
+      "camera": {
+        "preset": "medium"
+      },
+      "characters": [
+        {
+          "id": "mia",
+          "position": [
+            0,
+            0,
+            2.0
+          ],
+          "face": "determined",
+          "action": "Mia catches her hat, then the mayor's, on \"catches\""
+        },
+        {
+          "id": "mayor",
+          "position": [
+            1.5,
+            0,
+            2.0
+          ],
+          "face": "worried",
+          "action": "Reaches for his hat"
+        }
+      ],
+      "face": "determined",
+      "action": "Mia catches her hat, then the mayor's, on \"catches\"",
+      "caption": "Mia catches hers, and then she catches the mayor's too.",
+      "captionHighlight": [
+        "catches"
+      ],
+      "sound": "Town hum",
+      "place": "Hat Street, day",
+      "whoStandsWhere": "Mia in the middle of the street; baker, teacher, mayor and crowd around her"
+    },
+    {
+      "id": 6,
+      "line": 6,
+      "beat": 10,
+      "text": "Now the town wears two hats, just in case.",
+      "words": [
+        {
+          "word": "Now",
+          "start": 13.171,
+          "end": 13.463
+        },
+        {
+          "word": "the",
+          "start": 13.463,
+          "end": 13.756
+        },
+        {
+          "word": "town",
+          "start": 13.756,
+          "end": 14.049
+        },
+        {
+          "word": "wears",
+          "start": 14.049,
+          "end": 14.341
+        },
+        {
+          "word": "two",
+          "start": 14.341,
+          "end": 14.634
+        },
+        {
+          "word": "hats",
+          "start": 14.634,
+          "end": 14.927
+        },
+        {
+          "word": "just",
+          "start": 14.927,
+          "end": 15.22
+        },
+        {
+          "word": "in",
+          "start": 15.22,
+          "end": 15.512
+        },
+        {
+          "word": "case",
+          "start": 15.512,
+          "end": 15.805
+        }
+      ],
+      "start": 13.171,
+      "end": 15.805,
+      "duration": 2.634,
+      "set": "town-square-day",
+      "camera": {
+        "preset": "wide"
+      },
+      "characters": [
+        {
+          "id": "crowd",
+          "position": [
+            0,
+            0,
+            3.5
+          ],
+          "face": "happy",
+          "action": "Everyone wears two hats"
+        },
+        {
+          "id": "mia",
+          "position": [
+            0,
+            0,
+            2.0
+          ],
+          "face": "happy",
+          "action": "Wears two hats"
+        }
+      ],
+      "face": "happy",
+      "action": "Everyone wears two hats on \"two hats\"",
+      "caption": "Now the town wears two hats, just in case.",
+      "captionHighlight": [
+        "two"
+      ],
+      "sound": "Town hum",
+      "place": "Hat Street, day",
+      "whoStandsWhere": "Mia in the middle of the street; baker, teacher, mayor and crowd around her"
+    }
+  ],
+  "note": "Template project \u2014 copy this folder, change the story, keep the machinery. See README.md."
+}

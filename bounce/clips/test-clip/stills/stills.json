@@ -1,0 +1,36 @@
+{
+  "stills": [
+    {
+      "sentence": 1,
+      "mark": "start",
+      "t": 0.02,
+      "file": "shot-01-start.png"
+    },
+    {
+      "sentence": 1,
+      "mark": "middle",
+      "t": 1.32,
+      "file": "shot-01-middle.png"
+    },
+    {
+      "sentence": 1,
+      "mark": "end",
+      "t": 2.59,
+      "file": "shot-01-end.png"
+    }
+  ],
+  "strip": [
+    "first3s-00.png",
+    "first3s-01.png",
+    "first3s-02.png",
+    "first3s-03.png",
+    "first3s-04.png",
+    "first3s-05.png",
+    "first3s-06.png",
+    "first3s-07.png",
+    "first3s-08.png",
+    "first3s-09.png",
+    "first3s-10.png"
+  ],
+  "approved": false
+}

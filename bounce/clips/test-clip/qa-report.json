@@ -1,0 +1,28 @@
+{
+  "frames": {
+    "frames": 63,
+    "black": [],
+    "white": [],
+    "frozen": [],
+    "pops": []
+  },
+  "errors": [],
+  "warnings": [
+    "captions inside safe zone (band 1512-1636px of 1920px) — safe-zone check passed",
+    "opening: head 4.0% of frame height at 1.5s (band 10-15%)"
+  ],
+  "loudness": {
+    "input_i": "-inf",
+    "input_tp": "-inf",
+    "input_lra": "0.00",
+    "input_thresh": "-70.00",
+    "output_i": "-inf",
+    "output_tp": "-inf",
+    "output_lra": "0.00",
+    "output_thresh": "-70.00",
+    "normalization_type": "dynamic",
+    "target_offset": "inf"
+  },
+  "passed": true,
+  "at": "2026-12-09T12:39:32.338Z"
+}
